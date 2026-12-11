@@ -1,9 +1,9 @@
 import 'server-only';
-import { backendUrl } from '@/config/env';
+import { backendFetch } from './backend';
 import { serverApi } from './api';
 import type { Category } from './types';
 
-export const api = () => serverApi(backendUrl());
+export const api = () => serverApi('https://didaudi-api.internal', (input, init) => { const u = new URL(String(input)); return backendFetch(u.pathname + u.search, init); });
 
 const CATEGORIES: Category[] = ['food', 'cafe', 'sight', 'fun'];
 

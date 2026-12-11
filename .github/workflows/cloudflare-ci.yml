@@ -1,0 +1,20 @@
+name: Cloudflare migration checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run install:all
+      - run: npm run check
+      - run: npm --prefix be run db:local
+      - run: npm --prefix be run seed:local
+      - run: npm --prefix be run cf:dry-run
+      - run: npm --prefix web run cf:build

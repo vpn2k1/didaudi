@@ -34,8 +34,8 @@ export const clientApi = {
 };
 
 /** Gọi API từ server component. */
-export function serverApi(base: string) {
-  const get = <T>(path: string, init?: RequestInit) => fetch(`${base}/api${path}`, init).then(parse<T>);
+export function serverApi(base: string, transport: typeof fetch = fetch) {
+  const get = <T>(path: string, init?: RequestInit) => transport(`${base}/api${path}`, init).then(parse<T>);
   return {
     meta: () => get<Meta>('/meta', { next: { revalidate: 300 } }),
     provinces: () => get<{ items: Province[] }>('/provinces', { next: { revalidate: 300 } }).then((r) => r.items),

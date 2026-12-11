@@ -35,3 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
+// Server data must be resolved at request time via the Worker binding.
+export const dynamic = 'force-dynamic';

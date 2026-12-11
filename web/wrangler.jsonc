@@ -1,0 +1,23 @@
+{
+  "name": "didaudi-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "API",
+      "service": "didaudi-api"
+    },
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "didaudi-web"
+    }
+  ]
+}

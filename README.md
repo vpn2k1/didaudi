@@ -1,5 +1,7 @@
 # Đi Đâu Việt Nam – MVP bản đồ khám phá
 
+> Cloudflare migration: xem [CLOUDFLARE_SETUP.md](docs/CLOUDFLARE_SETUP.md) để chạy Hono Worker + D1. Phần Express bên dưới vẫn dùng cho local/regression.
+
 Website giúp trả lời **"Gần tôi có gì hay?"** và **"Hôm nay nên đi đâu?"**: quán ăn, cà phê, điểm du lịch, vui chơi theo vị trí người dùng hoặc theo tỉnh/thành.
 
 Cho người bảo trì: [sơ đồ kiến trúc](docs/ARCHITECTURE.md), [hướng dẫn cho agent](AGENTS.md), [skill backend](skills/maintain-be/SKILL.md), [skill frontend Vite cũ](skills/maintain-fe/SKILL.md) và [skill biên tập địa điểm](skills/curate-places/SKILL.md).

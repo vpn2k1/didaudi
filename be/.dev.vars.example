@@ -1,0 +1,5 @@
+ADMIN_PASSWORD=
+ADMIN_SESSION_SECRET=
+# Optional. Keep disabled until billing/quota is configured.
+ENABLE_GOOGLE=false
+GOOGLE_PLACES_API_KEY=
