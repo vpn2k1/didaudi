@@ -11,21 +11,25 @@ export function Logo() {
   );
 }
 
+const NAV = [
+  { href: '/', label: 'Khám phá' },
+  { href: '/tinh-thanh', label: 'Tỉnh/thành' },
+];
+
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-900/95 text-white backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 text-ink backdrop-blur">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4">
+        <Link href="/" className="flex items-center gap-2.5 text-[19px] font-extrabold tracking-tight text-brand-900">
           <Logo />
-          <span className="hidden whitespace-nowrap text-[17px] min-[360px]:inline">{brand.name}</span>
+          <span className="hidden min-[360px]:inline">{brand.name}</span>
         </Link>
-        <nav aria-label="Điều hướng chính" className="flex items-center gap-1 text-sm font-medium">
-          <Link href="/" className="hidden rounded-full px-3.5 py-2 text-gold-100/80 transition hover:bg-white/10 hover:text-white sm:block">
-            Khám phá
-          </Link>
-          <Link href="/tinh-thanh" className="whitespace-nowrap rounded-full bg-gold-400 px-3.5 py-2 font-semibold text-brand-900 shadow-sm transition hover:bg-gold-300">
-            <span className="hidden sm:inline">34 </span>tỉnh/thành
-          </Link>
+        <nav aria-label="Điều hướng chính" className="flex items-center gap-1 text-sm font-semibold text-muted">
+          {NAV.map((n, i) => (
+            <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-full px-4 py-2.5 transition hover:bg-brand-50 hover:text-brand-700 ${i === 0 ? 'bg-brand-50 text-brand-700' : ''}`}>
+              {n.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

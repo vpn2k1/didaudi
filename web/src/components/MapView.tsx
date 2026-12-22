@@ -93,7 +93,7 @@ export function MapView({
             }
           }
           m.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-          m.addLayer({ id: 'route-casing', type: 'line', source: 'route', paint: { 'line-color': '#ffcd00', 'line-width': 7, 'line-opacity': 0.85 } });
+          m.addLayer({ id: 'route-casing', type: 'line', source: 'route', paint: { 'line-color': '#ffae51', 'line-width': 7, 'line-opacity': 0.85 } });
           m.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': '#b3141c', 'line-width': 3.5, 'line-dasharray': [1.5, 1.5] } });
           setReady(true);
         });

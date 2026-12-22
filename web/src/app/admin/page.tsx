@@ -13,12 +13,15 @@ export default async function AdminPage() {
   const client = api();
   const [meta, provinces] = await Promise.all([client.meta(), client.provinces()]);
   return (
+    <div className="min-h-screen bg-canvas">
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold tracking-tight">Quản trị địa điểm</h1>
+      <p className="text-sm text-muted">‹ ĐiĐâuĐi / Quản trị</p>
+      <h1 className="mt-1 text-2xl font-bold tracking-tight">Kho địa điểm</h1>
       <p className="mt-1 text-sm text-muted">Thêm, sửa, xóa địa điểm do đội ngũ tự quản lý. Bản nháp không hiển thị công khai.</p>
       <div className="mt-6">
         <AdminApp meta={{ categories: meta.categories, tags: meta.tags }} provinces={provinces.map((p) => ({ slug: p.slug, name: p.name }))} />
       </div>
+    </div>
     </div>
   );
 }

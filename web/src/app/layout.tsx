@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { brand } from '@/config/brand';
 import { publicEnv } from '@/config/env';
 import './globals.css';
 
-const font = Be_Vietnam_Pro({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-be-vietnam', display: 'swap' });
+const font = Inter({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-be-vietnam', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: publicEnv.allowIndexing ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#5e0b10', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0f1f5c', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

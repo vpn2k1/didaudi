@@ -4,25 +4,17 @@ import type { Photo } from '@/lib/types';
 import { Icon } from './Icon';
 import { PlaceImage } from './PlaceImage';
 
-const LAYOUT: Record<string, string> = {
-  travel: 'col-span-2 lg:col-span-3 lg:row-span-2 min-h-56 lg:min-h-[23rem]',
-  date: 'col-span-2 lg:col-span-3 min-h-44',
-  food: 'min-h-40',
-  cafe: 'min-h-40',
-  family: 'col-span-2 lg:col-span-1 min-h-40',
-};
-
 /** Các lựa chọn theo nhu cầu – bấm vào để mở form gợi ý riêng. */
 export function IntentGrid({ province, photos = {} }: { province?: string; photos?: Record<string, Photo> }) {
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-6 lg:grid-rows-[auto_auto]">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
       {INTENTS.map((it) => {
-        const big = it.id === 'travel' || it.id === 'date';
+        const big = false;
         return (
           <Link
             key={it.id}
             href={`/goi-y/${it.slug}${province ? `?province=${province}` : ''}`}
-            className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-3xl p-4 text-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-gold-400 md:p-5 ${LAYOUT[it.id]}`}
+            className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-3xl p-4 text-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-gold-400 md:p-5 min-h-56`}
           >
             <PlaceImage photo={photos[it.photoSlug]} illustration={it.image} credit="none" className="absolute inset-0 -z-20" priority={big} />
             <div aria-hidden className={`absolute inset-0 -z-10 bg-gradient-to-t ${it.accent} to-transparent`} />

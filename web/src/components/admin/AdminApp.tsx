@@ -87,6 +87,22 @@ function LoginForm({ onDone }: { onDone: () => void }) {
   );
 }
 
+const TABS = [
+  { id: 'places', label: 'Hồ sơ' },
+  { id: 'csv', label: 'Nhập CSV', soon: 'Nhập hàng loạt địa điểm từ tệp CSV, kiểm tra lỗi trước khi áp dụng.' },
+  { id: 'review', label: 'Duyệt thay đổi', soon: 'Xem và duyệt các thay đổi do biên tập viên đề xuất trước khi công khai.' },
+  { id: 'history', label: 'Lịch sử', soon: 'Nhật ký ai đã sửa gì, lúc nào, để dễ đối chiếu và hoàn tác.' },
+] as const;
+
+function Stat({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-4">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1 text-3xl font-bold text-brand-600">{value}</p>
+    </div>
+  );
+}
+
 function Dashboard({ meta, provinces, onLogout }: { meta: Pick<Meta, 'categories' | 'tags'>; provinces: Pick<Province, 'slug' | 'name'>[]; onLogout: () => void }) {
   const [rows, setRows] = useState<AdminPlaceRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -94,6 +110,7 @@ function Dashboard({ meta, provinces, onLogout }: { meta: Pick<Meta, 'categories
   const [editing, setEditing] = useState<AdminPlace | 'new' | null>(null);
   const [filter, setFilter] = useState('');
   const [confirmDelete, setConfirmDelete] = useState<AdminPlaceRow | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('places');
 
   const load = useCallback(() => {
     adminApi
@@ -127,15 +144,47 @@ function Dashboard({ meta, provinces, onLogout }: { meta: Pick<Meta, 'categories
     );
   }
 
+  const published = (rows ?? []).filter((r) => r.publicationStatus === 'published').length;
+  const current = TABS.find((t) => t.id === tab)!;
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Lọc theo tên, slug, tỉnh…" aria-label="Lọc danh sách" className="h-10 flex-1 rounded-lg border border-line px-3" />
-        <button type="button" onClick={() => setEditing('new')} className="h-10 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">
-          + Thêm địa điểm
-        </button>
-        <button type="button" onClick={onLogout} className="h-10 rounded-xl border border-line px-4 text-sm font-semibold">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Stat label="Địa điểm" value={rows ? rows.length : '…'} />
+        <Stat label="Công khai" value={rows ? published : '…'} />
+        <Stat label="Bản nháp" value={rows ? rows.length - published : '…'} />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="tablist" aria-label="Quản trị" className="flex flex-wrap gap-2">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`h-10 rounded-full px-4 text-sm font-semibold ${tab === t.id ? 'bg-brand-600 text-white' : 'border border-line bg-surface text-ink hover:bg-brand-50'}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <button type="button" onClick={onLogout} className="h-10 rounded-full border border-line bg-surface px-4 text-sm font-semibold">
           Đăng xuất
+        </button>
+      </div>
+      {'soon' in current ? (
+        <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
+          <span className="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-700">Sắp có</span>
+          <h2 className="mt-3 text-lg font-semibold">{current.label}</h2>
+          <p className="mx-auto mt-1 max-w-md text-sm text-muted">{current.soon}</p>
+        </div>
+      ) : (
+        <>
+      <div className="flex flex-wrap items-center gap-2">
+        <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Lọc theo tên, slug, tỉnh…" aria-label="Lọc danh sách" className="h-10 flex-1 rounded-full border border-line px-4" />
+        <button type="button" onClick={() => setEditing('new')} className="h-10 rounded-full bg-gold-400 px-4 text-sm font-semibold text-ink hover:bg-gold-500">
+          + Thêm địa điểm
         </button>
       </div>
       {message && <Notice>{message}</Notice>}
@@ -234,6 +283,8 @@ function Dashboard({ meta, provinces, onLogout }: { meta: Pick<Meta, 'categories
             </tbody>
           </table>
         </div>
+      )}
+        </>
       )}
     </div>
   );

@@ -198,14 +198,14 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
     });
 
   return (
-    <div className="mx-auto -mt-10 grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-[400px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-[400px_minmax(0,1fr)]">
       {/* Form */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
         }}
-        className="relative z-10 h-fit space-y-6 rounded-3xl bg-surface p-5 shadow-xl shadow-ink/5 ring-1 ring-line lg:sticky lg:top-20"
+        className="relative z-10 h-fit space-y-4 lg:sticky lg:top-20"
         aria-label={`Thông tin để gợi ý ${intent.title.toLowerCase()}`}
       >
         <LocationPicker label={locField.label} modes={locField.modes} value={location} onChange={setLocation} provinces={provinces} gps={gps} />
@@ -214,8 +214,8 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
           if (f.kind === 'single') {
             if (f.key === 'radius' && location?.mode === 'province') return null;
             return (
-              <fieldset key={f.key}>
-                <legend className="text-sm font-semibold">
+              <fieldset key={f.key} className="rounded-2xl bg-brand-50 p-4">
+                <legend className="px-0 text-xs font-medium uppercase tracking-wide text-muted">
                   {f.label}
                   {f.optional && <span className="ml-1 font-normal text-muted">(tùy chọn)</span>}
                 </legend>
@@ -229,7 +229,7 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
                         role="radio"
                         aria-checked={on}
                         onClick={() => setSingle(f.key, o.value, f.optional)}
-                        className={`rounded-2xl px-3.5 py-2 text-sm font-medium transition ${on ? 'bg-brand-900 text-white shadow-md' : 'bg-canvas ring-1 ring-line hover:ring-brand-500'}`}
+                        className={`rounded-2xl px-3.5 py-2 text-sm font-medium transition ${on ? 'bg-brand-600 text-white' : 'bg-white ring-1 ring-line hover:ring-brand-500'}`}
                       >
                         {o.label}
                         {o.hint && <span className={`ml-1 text-xs ${on ? 'text-white/70' : 'text-muted'}`}>· {o.hint}</span>}
@@ -242,8 +242,8 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
           }
           if (f.kind === 'multi') {
             return (
-              <fieldset key={f.key}>
-                <legend className="text-sm font-semibold">
+              <fieldset key={f.key} className="rounded-2xl bg-brand-50 p-4">
+                <legend className="px-0 text-xs font-medium uppercase tracking-wide text-muted">
                   {f.label}
                   {f.hint && <span className="ml-1 font-normal text-muted">({f.hint})</span>}
                 </legend>
@@ -256,7 +256,7 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggleMulti(f.key, o.value)}
-                        className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${on ? 'bg-brand-600 text-white shadow-md' : 'bg-canvas ring-1 ring-line hover:ring-brand-500'}`}
+                        className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${on ? 'bg-brand-600 text-white' : 'bg-white ring-1 ring-line hover:ring-brand-500'}`}
                       >
                         {o.label}
                       </button>
@@ -277,10 +277,9 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
         <button
           type="submit"
           disabled={loading || gps.status === 'locating'}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gold-400 py-3.5 text-base font-semibold text-ink transition hover:bg-gold-500 disabled:opacity-60"
         >
-          <Icon name="sparkles" className="size-5" />
-          {loading ? 'Đang tìm gợi ý…' : intent.cta}
+          {loading ? 'Đang tìm gợi ý…' : `${intent.cta} →`}
         </button>
         <p className="text-center text-xs text-muted">Gợi ý dựa trên quy tắc rõ ràng (khoảng cách, sở thích, thời điểm, ngân sách) – không dùng đánh giá ảo.</p>
       </form>

@@ -18,25 +18,26 @@ export function Hero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-900 text-white">
+    <div className="mx-auto max-w-7xl px-4 pt-4">
+    <section className="relative isolate overflow-hidden rounded-3xl bg-brand-900 text-white">
       {/* Họa tiết nền */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(218,37,29,0.75),transparent),radial-gradient(40rem_25rem_at_0%_120%,rgba(255,205,0,0.22),transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(32,75,217,0.85),transparent),radial-gradient(40rem_25rem_at_0%_120%,rgba(255,174,81,0.25),transparent)]" />
       <svg aria-hidden className="absolute inset-0 -z-10 h-full w-full opacity-[0.09]">
         <defs>
           <pattern id="hero-dots" width="44" height="44" patternUnits="userSpaceOnUse">
-            <path d="M8 2l1.5 4 4.3.2-3.4 2.7 1.2 4.1L8 10.6 4.4 13l1.2-4.1L2.2 6.2 6.5 6z" fill="#ffcd00" />
+            <path d="M8 2l1.5 4 4.3.2-3.4 2.7 1.2 4.1L8 10.6 4.4 13l1.2-4.1L2.2 6.2 6.5 6z" fill="#ffae51" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#hero-dots)" />
       </svg>
-      <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 md:pb-24 md:pt-14">
+      <div className="px-6 pb-14 pt-10 md:px-12 md:pb-16 md:pt-14">
         {eyebrow && (
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-gold-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-300 ring-1 ring-gold-400/40">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
             <Icon name="pin" className="size-3.5" />
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.15] tracking-tight md:text-5xl">{title}</h1>
+        <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.15] tracking-tight md:text-6xl">{title}</h1>
         {subtitle && <p className="mt-3 max-w-2xl text-base text-gold-50/85 md:text-lg">{subtitle}</p>}
         {stats && stats.length > 0 && (
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
@@ -65,5 +66,6 @@ export function Hero({
         {children && <div className="mt-8">{children}</div>}
       </div>
     </section>
+    </div>
   );
 }

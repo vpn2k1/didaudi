@@ -6,7 +6,8 @@ import { PlaceCard } from '@/components/PlaceCard';
 import { DistanceFromUser, PlaceMap } from '@/components/PlaceDetailClient';
 import { PlaceImage } from '@/components/PlaceImage';
 import { PhotoAttribution } from '@/components/PhotoAttribution';
-import { CATEGORY_ICON, Icon, type IconName } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
+import { SeasonCallout, SeasonInfo } from '@/components/detail/Season';
 import { DemoBadge, Pill } from '@/components/ui';
 import { publicEnv } from '@/config/env';
 import { ApiError } from '@/lib/api';
@@ -101,49 +102,47 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
 
   return (
     <div className="pb-6">
-      {/* Banner */}
-      <div className="relative isolate overflow-hidden bg-brand-900 text-white">
-        <PlaceImage place={p} credit="none" priority className="absolute inset-0 -z-20" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-6 md:pt-10">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/80">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li>
-                <Link href="/" className="hover:text-white hover:underline">
-                  Khám phá
-                </Link>
-              </li>
-              {province && (
-                <>
-                  <li aria-hidden>
-                    <Icon name="chevron" className="size-3.5" />
-                  </li>
-                  <li>
-                    <Link href={`/${province.slug}`} className="hover:text-white hover:underline">
-                      {province.name}
-                    </Link>
-                  </li>
-                </>
-              )}
-            </ol>
-          </nav>
-          <p className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider ring-1 ring-white/25">
-            <Icon name={CATEGORY_ICON[p.category]} className="size-3.5" />
-            {cat?.label}
-            {p.area && <span className="opacity-80">· {p.area}</span>}
-          </p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight drop-shadow-sm md:text-5xl">{p.name}</h1>
+      <div className="mx-auto max-w-7xl px-4 pt-6 md:pt-10">
+        <nav aria-label="Breadcrumb" className="text-sm text-brand-600">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link href="/" className="hover:underline">
+                Khám phá
+              </Link>
+            </li>
+            {province && (
+              <>
+                <li aria-hidden>
+                  <Icon name="chevron" className="size-3.5" />
+                </li>
+                <li>
+                  <Link href={`/${province.slug}`} className="hover:underline">
+                    {province.name}
+                  </Link>
+                </li>
+              </>
+            )}
+          </ol>
+        </nav>
+        <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight md:text-5xl">{p.name}</h1>
+        <p className="mt-2 text-muted">
+          {cat?.label}
+          {p.area && <> · {p.area}</>}
           {p.latitude != null && p.longitude != null && (
-            <p className="mt-2 text-white/85">
+            <>
+              {' · '}
               {province?.name}
               <DistanceFromUser lat={p.latitude} lng={p.longitude} />
-            </p>
+            </>
           )}
+        </p>
+        <div className="relative isolate mt-5 h-56 overflow-hidden rounded-3xl bg-brand-900 md:h-96">
+          <PlaceImage place={p} credit="none" priority className="absolute inset-0" />
         </div>
+        <PhotoAttribution photo={p.photo} className="py-2" />
       </div>
-      <PhotoAttribution photo={p.photo} className="mx-auto max-w-7xl px-4 py-2" />
 
-      <div className="mx-auto mt-4 grid max-w-7xl gap-6 px-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="mx-auto mt-4 grid max-w-7xl gap-6 px-4 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <article className="relative rounded-3xl bg-surface p-5 shadow-xl shadow-ink/5 ring-1 ring-line md:p-7">
           <div className="flex flex-wrap gap-1.5">
             {p.isDemo && <DemoBadge />}
@@ -163,7 +162,7 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
           {p.description && <p className="mt-5 text-[17px] leading-relaxed text-ink/90">{p.description}</p>}
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <a href={p.googleMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3.5 font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700">
+            <a href={p.googleMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold-400 px-4 py-3.5 font-semibold text-ink shadow-md shadow-gold-400/30 transition hover:bg-gold-500">
               <Icon name="external" />
               Mở trên Google Maps
             </a>
@@ -177,14 +176,12 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
 
           <dl className="mt-6 divide-y divide-line rounded-2xl bg-canvas/60 ring-1 ring-line">
             {infoRows.map((r) => (
-              <div key={r.label} className="flex gap-3 px-4 py-3 text-sm">
-                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-surface text-brand-600 ring-1 ring-line">
-                  <Icon name={r.icon} />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">{r.label}</dt>
-                  <dd className="mt-0.5">{r.value}</dd>
-                </div>
+              <div key={r.label} className="flex justify-between gap-4 px-4 py-3 text-sm">
+                <dt className="flex shrink-0 items-center gap-2 text-muted">
+                  <Icon name={r.icon} className="size-4 text-brand-600" />
+                  {r.label}
+                </dt>
+                <dd className="min-w-0 text-right font-semibold">{r.value}</dd>
               </div>
             ))}
           </dl>
@@ -250,10 +247,13 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
           </footer>
         </article>
 
-        <div className="md:sticky md:top-20 md:self-start">
+        <div className="space-y-4 md:sticky md:top-20 md:self-start">
           <PlaceMap place={p} disabledReason={mapDisabled} />
+          <SeasonCallout />
         </div>
       </div>
+
+      <SeasonInfo updatedAt={p.updatedAt} />
 
       {nearby.length > 0 && (
         <section className="mx-auto mt-12 max-w-7xl px-4">

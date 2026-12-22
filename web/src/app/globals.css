@@ -4,27 +4,27 @@
 @theme {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 
-  /* Tông đỏ – vàng lấy cảm hứng từ cờ đỏ sao vàng */
-  --color-canvas: #fbf7f2;
+  /* Cobalt + Mango (DiDauDi). Giữ tên token cũ để toàn app đổi theo. */
+  --color-canvas: #f3f6ff;
   --color-surface: #ffffff;
-  --color-ink: #241614;
-  --color-muted: #6f5e59;
-  --color-line: #eee3dc;
+  --color-ink: #121a33;
+  --color-muted: #5b6585;
+  --color-line: #e2e7f4;
 
-  --color-brand-50: #fff1ef;
-  --color-brand-100: #ffdcd6;
-  --color-brand-500: #e0301e;
-  --color-brand-600: #da251d;
-  --color-brand-700: #b3141c;
-  --color-brand-900: #5e0b10;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dbe4ff;
+  --color-brand-500: #3a63ec;
+  --color-brand-600: #204bd9;
+  --color-brand-700: #1a3cae;
+  --color-brand-900: #0f1f5c;
 
-  --color-gold-50: #fff9e6;
-  --color-gold-100: #fff0bf;
-  --color-gold-200: #ffe38a;
-  --color-gold-300: #ffd84d;
-  --color-gold-400: #ffcd00;
-  --color-gold-500: #e6b400;
-  --color-gold-700: #8a6400;
+  --color-gold-50: #fff6ec;
+  --color-gold-100: #ffe9d1;
+  --color-gold-200: #ffd6a8;
+  --color-gold-300: #ffc27d;
+  --color-gold-400: #ffae51;
+  --color-gold-500: #f0922a;
+  --color-gold-700: #8a4a00;
 
   --color-food: #d9622b;
   --color-cafe: #8a5a3b;
@@ -86,7 +86,7 @@ body {
 .map-marker[aria-pressed='true'] {
   transform: scale(1.35);
   box-shadow:
-    0 0 0 4px rgb(255 205 0 / 0.55),
+    0 0 0 4px rgb(255 174 81 / 0.6),
     0 3px 10px rgb(0 0 0 / 0.35);
   z-index: 3;
 }

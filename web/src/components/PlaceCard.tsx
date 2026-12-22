@@ -17,9 +17,11 @@ interface Props {
   onSelect?: () => void;
   onHover?: (hovering: boolean) => void;
   variant?: 'row' | 'feature';
+  compared?: boolean;
+  onCompare?: () => void;
 }
 
-export function PlaceCard({ place: p, meta, provinceName, selected, onSelect, onHover, variant = 'row' }: Props) {
+export function PlaceCard({ place: p, meta, provinceName, selected, onSelect, onHover, variant = 'row', compared, onCompare }: Props) {
   const cat = meta.categories.find((c) => c.id === p.category);
   const style = CATEGORY_STYLE[p.category];
   // Ưu tiên giá chính xác; nếu chỉ có mức ước tính thì ghi rõ "ước tính"
@@ -82,44 +84,54 @@ export function PlaceCard({ place: p, meta, provinceName, selected, onSelect, on
       onMouseEnter={() => onHover?.(true)}
       onMouseLeave={() => onHover?.(false)}
       className={`group relative flex flex-col rounded-3xl bg-surface p-3 transition hover:shadow-lg hover:shadow-ink/5 focus-within:ring-2 focus-within:ring-brand-500 ${
-        selected ? 'shadow-lg ring-2 ring-brand-500' : 'shadow-sm ring-1 ring-line'
+        selected || compared ? 'shadow-lg ring-2 ring-brand-500' : 'shadow-sm ring-1 ring-line'
       }`}
     >
-      <div className="flex gap-4">
-        <PlaceImage place={p} credit="none" className="size-24 shrink-0 rounded-2xl sm:h-24 sm:w-32" />
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 py-0.5">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-semibold leading-snug group-hover:text-brand-700">{title}</h3>
-            {p.distanceKm != null && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">
-                <Icon name="navigation" className="size-3" />
-                {formatDistance(p.distanceKm)}
-              </span>
-            )}
-          </div>
-          <p className="truncate text-sm text-muted">
-            <span className={`font-medium ${style.text}`}>{cat?.label}</span>
-            {location && <> · {location}</>}
-            {p.mustTry && <> · {p.mustTry}</>}
-          </p>
-          {badges}
-        </div>
-        {onSelect && p.latitude != null && (
-          <button
-            type="button"
-            onClick={onSelect}
-            aria-label={`Xem ${p.name} trên bản đồ`}
-            aria-pressed={selected}
-            title="Xem trên bản đồ"
-            className={`relative z-10 hidden size-9 shrink-0 self-center place-items-center rounded-full transition lg:grid ${
-              selected ? 'bg-brand-600 text-white' : 'bg-canvas text-muted hover:bg-brand-50 hover:text-brand-700'
-            }`}
-          >
-            <Icon name="pin" />
-          </button>
+      <div className="relative h-44 overflow-hidden rounded-2xl">
+        <PlaceImage place={p} credit="none" className="absolute inset-0" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/20 to-transparent" />
+        <h3 className="absolute inset-x-4 bottom-3 text-xl font-bold leading-tight text-white">{title}</h3>
+        {p.distanceKm != null && (
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-brand-700">
+            <Icon name="navigation" className="size-3" />
+            {formatDistance(p.distanceKm)}
+          </span>
         )}
+        <div className="absolute right-3 top-3 z-10 flex gap-2">
+          {onCompare && (
+            <button
+              type="button"
+              onClick={onCompare}
+              aria-pressed={compared}
+              aria-label={`${compared ? 'Bỏ so sánh' : 'So sánh'} ${p.name}`}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${compared ? 'bg-gold-400 text-ink' : 'bg-white/90 text-brand-700 hover:bg-white'}`}
+            >
+              {compared ? 'Đã chọn' : 'So sánh'}
+            </button>
+          )}
+          {onSelect && p.latitude != null && (
+            <button
+              type="button"
+              onClick={onSelect}
+              aria-label={`Xem ${p.name} trên bản đồ`}
+              aria-pressed={selected}
+              title="Xem trên bản đồ"
+              className={`hidden size-8 place-items-center rounded-full transition lg:grid ${selected ? 'bg-brand-600 text-white' : 'bg-white/90 text-brand-700 hover:bg-white'}`}
+            >
+              <Icon name="pin" />
+            </button>
+          )}
+        </div>
       </div>
-      <PhotoAttribution photo={p.photo} className="mt-2" />
+      <div className="flex min-w-0 flex-1 flex-col gap-2 px-1 pb-1 pt-3">
+        <p className="truncate text-sm text-ink">
+          <span className={`font-medium ${style.text}`}>{cat?.label}</span>
+          {location && <> · {location}</>}
+          {p.mustTry && <> · {p.mustTry}</>}
+        </p>
+        {badges}
+      </div>
+      <PhotoAttribution photo={p.photo} className="mt-1 px-1" />
     </article>
   );
 }
