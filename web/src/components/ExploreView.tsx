@@ -83,7 +83,6 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
   const [hover, setHover] = useState<string | null>(null);
   const [view, setView] = useState<'list' | 'map'>('list');
   const provinceSelect = useRef<HTMLSelectElement>(null);
-  const resultsRef = useRef<HTMLDivElement>(null);
   const googleRequest = useRef<AbortController | null>(null);
   const skipFirst = useRef(!!initial);
 
@@ -220,7 +219,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
   return (
     <div className="mx-auto max-w-7xl px-4">
       {/* Card tìm kiếm nổi đè lên hero */}
-      <section aria-label="Tìm kiếm" className="relative z-20 -mt-10 rounded-3xl bg-surface p-3 shadow-xl shadow-brand-900/10 ring-1 ring-line md:p-4 lg:sticky lg:top-[68px]">
+      <section aria-label="Tìm kiếm" className="relative z-20 -mt-10 rounded-[20px] bg-surface p-3 shadow-xl shadow-brand-900/10 ring-1 ring-line md:p-4 lg:sticky lg:top-[68px]">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-0 md:rounded-2xl md:bg-canvas md:p-1.5 md:ring-1 md:ring-line">
           <label className="relative flex-1">
             <span className="sr-only">Tìm địa điểm</span>
@@ -307,7 +306,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
             Tìm thêm trên Google Maps ↗
           </a>
           {meta.googleSearchAvailable && provider.id === 'local' && (
-            <button type="button" onClick={searchGoogle} disabled={googleLoading} className="rounded-full bg-brand-50 px-3 py-1.5 font-semibold text-brand-700 ring-1 ring-brand-100 hover:bg-brand-100 disabled:opacity-60">
+            <button type="button" onClick={searchGoogle} disabled={googleLoading} className="h-11 rounded-[14px] border border-line bg-surface px-5 font-bold text-ink hover:border-brand-500 disabled:opacity-60">
               {googleLoading ? 'Đang tìm trên Google Maps…' : 'Xem kết quả Google Maps tại đây'}
             </button>
           )}
@@ -349,19 +348,21 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
       )}
 
       {(googleData || googleError) && (
-        <section aria-label="Kết quả Google Maps" className="mt-6 rounded-3xl bg-surface p-4 ring-1 ring-line md:p-6">
+        <section aria-label="Kết quả Google Maps" className="mt-6 rounded-[20px] border border-line bg-surface p-4 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold">Kết quả trực tiếp từ Google Maps</h2>
-            <span translate="no" className="font-sans text-sm font-normal text-[#5e5e5e]">Google Maps</span>
+            <span className="rounded-full bg-canvas px-3 py-1.5 text-xs font-bold text-muted">
+              Nguồn: <span translate="no" className="font-sans font-normal text-[#5e5e5e]">Google Maps</span> · không lưu lại
+            </span>
           </div>
-          {googleError && <p className="mt-3 text-sm text-red-700">{googleError}</p>}
+          {googleError && <div className="mt-3"><Notice tone="warn">{googleError}</Notice></div>}
           {googleData && (
             <>
               <p className="mt-1 text-xs text-muted">Tối đa 20 kết quả cho lần tìm này. Mở địa điểm trên Google Maps để xem thêm thông tin.</p>
               {googleData.items.length === 0 ? <p className="mt-4 text-sm text-muted">Không tìm thấy địa điểm phù hợp.</p> : (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {googleData.items.map((item) => (
-                    <article key={item.id} className="rounded-2xl bg-canvas p-4 ring-1 ring-line">
+                    <article key={item.id} className="rounded-[20px] border border-line bg-surface p-3.5">
                       {item.photo && (
                         <>
                           <PlaceImage place={item} className="mb-2 h-36 rounded-xl" credit="none" />
@@ -405,7 +406,22 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
         </section>
       )}
 
-      <div ref={resultsRef} className="mt-8 grid scroll-mt-16 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="mt-8 grid scroll-mt-16 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        {/* Chuyển Danh sách/Bản đồ trên mobile (frame N2 mobile) */}
+        <div role="tablist" aria-label="Chế độ xem" className="flex gap-1 rounded-[14px] bg-brand-50 p-1 lg:hidden">
+          {(['list', 'map'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={`h-10 flex-1 rounded-[10px] text-sm font-bold transition ${view === v ? 'bg-surface text-ink shadow-sm' : 'text-brand-700'}`}
+            >
+              {v === 'list' ? 'Danh sách' : 'Bản đồ'}
+            </button>
+          ))}
+        </div>
         {/* Danh sách */}
         <section aria-labelledby="results-heading" className={`min-w-0 ${view === 'map' ? 'hidden lg:block' : ''}`}>
           <div className="flex items-end justify-between gap-3">
@@ -442,7 +458,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
             )}
             {loading && Array.from({ length: 6 }, (_, i) => <PlaceCardSkeleton key={i} />)}
             {!loading && !error && items.length === 0 && (
-              <div className="rounded-3xl bg-surface p-10 text-center ring-1 ring-line">
+              <div className="rounded-[20px] border border-line bg-surface p-10 text-center">
                 <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
                   <Icon name="map" className="size-7" />
                 </div>
@@ -523,7 +539,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
                 highlightSlug={hover}
                 onSelect={selectPlace}
                 disabledReason={mapDisabled}
-                className="h-[calc(100dvh-180px)] min-h-[380px] rounded-3xl shadow-sm ring-1 ring-line lg:h-[calc(100dvh-260px)]"
+                className="h-[calc(100dvh-180px)] min-h-[380px] rounded-[20px] ring-1 ring-line lg:h-[calc(100dvh-260px)]"
               />
             )}
             {selectedPlace && (
@@ -535,20 +551,6 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
         </section>
       </div>
 
-      {/* Nút nổi chuyển Danh sách/Bản đồ trên mobile */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center lg:hidden">
-        <button
-          type="button"
-          onClick={() => {
-            setView(view === 'list' ? 'map' : 'list');
-            requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-          }}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-brand-900 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-brand-900/30"
-        >
-          <Icon name={view === 'list' ? 'map' : 'list'} className="size-4" />
-          {view === 'list' ? 'Xem bản đồ' : 'Xem danh sách'}
-        </button>
-      </div>
     </div>
   );
 }

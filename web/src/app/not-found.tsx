@@ -1,21 +1,23 @@
 import Link from 'next/link';
+import { StatusCard } from '@/components/StatusCard';
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-lg px-4 py-20 text-center">
-      <p className="text-5xl" aria-hidden>
-        🧭
-      </p>
-      <h1 className="mt-4 text-2xl font-bold">Không tìm thấy trang</h1>
-      <p className="mt-2 text-muted">Địa điểm hoặc tỉnh/thành này không tồn tại, hoặc chưa được công bố.</p>
-      <div className="mt-6 flex justify-center gap-2">
-        <Link href="/" className="rounded-xl bg-brand-600 px-4 py-2.5 font-semibold text-white hover:bg-brand-700">
-          Về trang khám phá
-        </Link>
-        <Link href="/tinh-thanh" className="rounded-xl border border-line px-4 py-2.5 font-semibold hover:border-brand-500">
-          Chọn tỉnh/thành
-        </Link>
-      </div>
-    </div>
+    <StatusCard
+      icon="🧭"
+      title="Không tìm thấy trang"
+      actions={
+        <>
+          <Link href="/" className="inline-flex h-[54px] items-center justify-center rounded-[14px] bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">
+            Về trang khám phá
+          </Link>
+          <Link href="/tinh-thanh" className="inline-flex h-[54px] items-center justify-center rounded-[14px] border border-line bg-surface px-6 font-bold hover:border-brand-500">
+            Chọn tỉnh/thành
+          </Link>
+        </>
+      }
+    >
+      Địa điểm hoặc tỉnh/thành này không tồn tại, hoặc chưa được công bố.
+    </StatusCard>
   );
 }

@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Repo có nhiều lockfile (be/, web/, root) → chỉ định rõ thư mục app
   outputFileTracingRoot: path.join(__dirname),
-  // Trình duyệt chỉ gọi /api trên cùng domain → cookie admin SameSite=Strict hoạt động, không cần CORS
+  // Trình duyệt chỉ gọi /api trên cùng domain → không cần CORS
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${backend}/api/:path*` }];
   },
@@ -23,7 +23,6 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy', value: 'geolocation=(self), camera=(), microphone=()' },
         ],
       },
-      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
 };

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "didaudi-web-dev",
+  "account_id": "78e17e901dda7f783332d950e6e8004b",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "vars": {
+    "BACKEND_URL": "https://didaudi-api.love-days.workers.dev",
+    "NEXT_PUBLIC_ALLOW_INDEXING": "false"
+  }
+}

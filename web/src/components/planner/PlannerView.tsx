@@ -205,7 +205,7 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
           e.preventDefault();
           void submit();
         }}
-        className="relative z-10 h-fit space-y-4 lg:sticky lg:top-20"
+        className="relative z-10 h-fit space-y-5 rounded-[20px] border border-line bg-surface p-4 md:p-6 lg:sticky lg:top-20"
         aria-label={`Thông tin để gợi ý ${intent.title.toLowerCase()}`}
       >
         <LocationPicker label={locField.label} modes={locField.modes} value={location} onChange={setLocation} provinces={provinces} gps={gps} />
@@ -214,8 +214,8 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
           if (f.kind === 'single') {
             if (f.key === 'radius' && location?.mode === 'province') return null;
             return (
-              <fieldset key={f.key} className="rounded-2xl bg-brand-50 p-4">
-                <legend className="px-0 text-xs font-medium uppercase tracking-wide text-muted">
+              <fieldset key={f.key}>
+                <legend className="px-0 text-[15px] font-bold text-ink">
                   {f.label}
                   {f.optional && <span className="ml-1 font-normal text-muted">(tùy chọn)</span>}
                 </legend>
@@ -229,10 +229,10 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
                         role="radio"
                         aria-checked={on}
                         onClick={() => setSingle(f.key, o.value, f.optional)}
-                        className={`rounded-2xl px-3.5 py-2 text-sm font-medium transition ${on ? 'bg-brand-600 text-white' : 'bg-white ring-1 ring-line hover:ring-brand-500'}`}
+                        className={`rounded-full px-3.5 py-2.5 text-[13px] font-bold transition ${on ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700 hover:bg-brand-100'}`}
                       >
                         {o.label}
-                        {o.hint && <span className={`ml-1 text-xs ${on ? 'text-white/70' : 'text-muted'}`}>· {o.hint}</span>}
+                        {o.hint && <span className={`ml-1 text-xs font-medium ${on ? 'text-white/75' : 'text-brand-700/70'}`}>· {o.hint}</span>}
                       </button>
                     );
                   })}
@@ -242,8 +242,8 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
           }
           if (f.kind === 'multi') {
             return (
-              <fieldset key={f.key} className="rounded-2xl bg-brand-50 p-4">
-                <legend className="px-0 text-xs font-medium uppercase tracking-wide text-muted">
+              <fieldset key={f.key}>
+                <legend className="px-0 text-[15px] font-bold text-ink">
                   {f.label}
                   {f.hint && <span className="ml-1 font-normal text-muted">({f.hint})</span>}
                 </legend>
@@ -256,7 +256,7 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggleMulti(f.key, o.value)}
-                        className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${on ? 'bg-brand-600 text-white' : 'bg-white ring-1 ring-line hover:ring-brand-500'}`}
+                        className={`rounded-full px-3.5 py-2.5 text-[13px] font-bold transition ${on ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700 hover:bg-brand-100'}`}
                       >
                         {o.label}
                       </button>
@@ -277,7 +277,7 @@ export function PlannerView({ intent, meta, provinces }: { intent: IntentConfig;
         <button
           type="submit"
           disabled={loading || gps.status === 'locating'}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gold-400 py-3.5 text-base font-semibold text-ink transition hover:bg-gold-500 disabled:opacity-60"
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-[14px] bg-gold-400 text-[15px] font-bold text-brand-900 transition hover:bg-gold-300 disabled:opacity-60"
         >
           {loading ? 'Đang tìm gợi ý…' : `${intent.cta} →`}
         </button>
@@ -406,10 +406,10 @@ function StopCard({ stop: s, meta, selected, canSwap, onSwap, isList, last }: { 
     <div className="relative flex gap-3 md:gap-4">
       {/* Cột số thứ tự + đường nối */}
       <div className="flex flex-col items-center">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-700 text-base font-extrabold text-white shadow-md ring-4 ring-brand-50">{s.order}</span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-600 text-base font-extrabold text-white shadow-md ring-4 ring-brand-50">{s.order}</span>
         {!last && !isList && <span aria-hidden className="mt-1 w-0.5 flex-1 border-l-2 border-dashed border-brand-500/50" />}
       </div>
-      <article className={`group mb-1 flex min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-surface shadow-sm transition hover:shadow-lg sm:flex-row ${selected ? 'ring-2 ring-brand-500' : 'ring-1 ring-line'}`}>
+      <article className={`group mb-1 flex min-w-0 flex-1 flex-col overflow-hidden rounded-[20px] bg-surface transition hover:shadow-lg sm:flex-row ${selected ? 'ring-2 ring-brand-500' : 'ring-1 ring-line'}`}>
         <div className="w-full shrink-0 sm:w-56">
           <PlaceImage place={p} credit="none" className="h-44 w-full" />
           <PhotoAttribution photo={p.photo} className="px-3 py-2" />

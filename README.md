@@ -2,7 +2,7 @@
 
 Website giúp trả lời **"Gần tôi có gì hay?"** và **"Hôm nay nên đi đâu?"**: quán ăn, cà phê, điểm du lịch, vui chơi theo vị trí người dùng hoặc theo tỉnh/thành.
 
-Cho người bảo trì: [sơ đồ kiến trúc](docs/ARCHITECTURE.md), [hướng dẫn cho agent](AGENTS.md), [skill backend](skills/maintain-be/SKILL.md), [skill frontend Vite cũ](skills/maintain-fe/SKILL.md) và [skill biên tập địa điểm](skills/curate-places/SKILL.md).
+Cho người bảo trì: [sơ đồ kiến trúc](docs/ARCHITECTURE.md), [hướng dẫn cho agent](AGENTS.md), [skill backend](skills/maintain-be/SKILL.md) và [skill biên tập địa điểm](skills/curate-places/SKILL.md).
 
 > ⚠️ Dữ liệu hiện tại là **dữ liệu minh họa** (140 địa điểm, có ít nhất một địa điểm kèm ảnh ở mỗi tỉnh/thành trong 34 tỉnh/thành). Các địa điểm mới chỉ là điểm khởi đầu cho từng tỉnh, chưa phải danh bạ du lịch đầy đủ. **Không có** rating, giá hay giờ mở cửa bịa đặt. Toàn bộ được gắn nhãn "Dữ liệu minh họa" và **không cho index**.
 
@@ -10,7 +10,7 @@ Cho người bảo trì: [sơ đồ kiến trúc](docs/ARCHITECTURE.md), [hướ
 
 ```
 vn-food-travel-map/
-├── be/                    Backend API – Node 20 + Express + TypeScript (port 4000)
+├── be/                    Backend API – Cloudflare Workers (Hono) + D1 + R2 (dev: port 4000)
 │   ├── data/              provinces.json (34 tỉnh/thành), taxonomy.json, places.json
 │   ├── db/schema.sql      Schema PostgreSQL + PostGIS cho giai đoạn sau (chưa dùng)
 │   ├── scripts/verify-osm.mjs   Đối chiếu tọa độ với OpenStreetMap
@@ -18,15 +18,14 @@ vn-food-travel-map/
 │   │   ├── providers/     PlaceProvider interface · LocalPlaceProvider · GooglePlacesProvider
 │   │   ├── repositories/  PlaceRepository interface · JSON file repository
 │   │   ├── services/      Tìm kiếm, lọc, xếp hạng
-│   │   ├── auth/          Phiên admin (cookie ký HMAC) + chống CSRF
-│   │   └── routes/        API công khai + admin
+│   │   └── routes/        API công khai (chỉ đọc)
 │   └── test/              Vitest + Supertest
 ├── web/                   Frontend – Next.js 15 (App Router) + React 19 + Tailwind 4 (port 3000)
-│   ├── src/app/           Trang: / · /[tinh] · /dia-diem/[slug] · /tinh-thanh · /admin · sitemap · robots
-│   ├── src/components/    ExploreView, MapView (MapLibre/Mapbox), PlaceCard, admin/…
+│   ├── src/app/           Trang: / · /[tinh] · /dia-diem/[slug] · /tinh-thanh · sitemap · robots
+│   ├── src/components/    ExploreView, MapView (MapLibre/Mapbox), PlaceCard, planner/…
 │   ├── src/lib/           api, geo, format, types
 │   └── test/              Vitest
-└── fe/                    Bản demo Vite cũ (không còn dùng, xem cuối README)
+└── app/                   App mobile – Expo (React Native) + Expo Router, gọi chung API be/ (`npm run dev:app`)
 ```
 
 ## Chạy local
@@ -35,18 +34,18 @@ Yêu cầu Node ≥ 20.12.
 
 ```bash
 npm run install:all
-cp be/.env.example be/.env          # tùy chọn: điền ADMIN_PASSWORD / ADMIN_SESSION_SECRET để bật /admin
+cp be/.dev.vars.example be/.dev.vars  # tùy chọn: GOOGLE_PLACES_API_KEY
 cp web/.env.example web/.env.local  # tùy chọn: mặc định đã chạy được
 npm run dev
 ```
 
-Mở http://localhost:3000. API ở http://localhost:4000/api. Trình duyệt luôn gọi `/api` qua proxy của Next.js, không gọi trực tiếp backend.
+Mở http://localhost:3000. API ở http://localhost:4000/api (`wrangler dev`, D1 local trong `be/.wrangler/`, không cần tài khoản Cloudflare). Mỗi lần `npm run dev`, `be` tự chạy migration và nạp lại `be/data/places.json` vào D1 local (`npm --prefix be run db:local`). Trình duyệt luôn gọi `/api` qua proxy của Next.js, không gọi trực tiếp backend.
 
 | Lệnh (ở thư mục gốc) | Việc |
 |---|---|
 | `npm run dev` | Chạy backend + web |
 | `npm run check` | typecheck → lint → test → build (chạy trước khi deploy) |
-| `npm test` | Test backend (38) + web (9) |
+| `npm test` | Test backend (36) + web (9) |
 | `npm run verify` | Báo cáo đối chiếu tọa độ với OpenStreetMap |
 | `node be/scripts/fetch-photos.mjs` | Lấy ảnh Wikimedia Commons (có ghi công) |
 | `node be/scripts/import-province-landmarks.mjs` | Xem trước gợi ý địa danh/ảnh cho các tỉnh còn trống; chỉ ghi khi thêm `--apply` sau khi duyệt |
@@ -54,16 +53,12 @@ Mở http://localhost:3000. API ở http://localhost:4000/api. Trình duyệt lu
 
 ## Biến môi trường
 
-**`be/.env`** (chỉ ở server, không commit):
+**`be/.dev.vars`** (local) hoặc `wrangler secret put` (production); `PLACES_PROVIDER`/`NODE_ENV` đặt trong `be/wrangler.toml`:
 
 | Biến | Bắt buộc | Mô tả |
 |---|---|---|
-| `PORT` | – | Mặc định 4000 |
 | `PLACES_PROVIDER` | – | `local` (mặc định) hoặc `google` |
 | `GOOGLE_PLACES_API_KEY` | khi dùng tìm kiếm Google | Server key của Places API (New) |
-| `ADMIN_PASSWORD` | để bật admin | ≥ 12 ký tự |
-| `ADMIN_SESSION_SECRET` | để bật admin | ≥ 32 ký tự ngẫu nhiên (`openssl rand -base64 48`) |
-| `TRUST_PROXY` | – | `1` nếu chạy sau reverse proxy |
 
 Khi đặt `GOOGLE_PLACES_API_KEY` nhưng giữ `PLACES_PROVIDER=local`, trang tìm kiếm vẫn dùng danh bạ minh họa và hiện nút **Xem kết quả Google Maps tại đây**. Nút này chỉ gọi Google Places khi người dùng bấm; mỗi lần tối đa 20 kết quả kèm ảnh đầu tiên nếu có, tác giả và liên kết Google Maps. Ảnh tải theo yêu cầu qua server, không lộ key và không lưu vào `places.json` hay `photos.json`. Không có key, liên kết **Tìm thêm trên Google Maps** vẫn mở đúng truy vấn tên/tỉnh trực tiếp trên Google Maps. Xem [nguồn dữ liệu](docs/DATA_SOURCES.md).
 
@@ -119,16 +114,11 @@ Trang chủ có 5 lựa chọn lớn: **Du lịch & chụp ảnh · Hẹn hò ·
 - **Bản đồ:**
   - Marker theo danh mục, đồng bộ hai chiều với danh sách (hover, chọn).
   - Chọn marker hiện thẻ tóm tắt với nút Chi tiết, Google Maps, Chỉ đường.
-  - Desktop xem song song danh sách và bản đồ. Mobile có nút nổi chuyển Danh sách/Bản đồ.
+  - Desktop xem song song danh sách và bản đồ. Mobile có thanh chuyển Danh sách/Bản đồ.
   - Có fallback khi chưa cấu hình, khi lỗi WebGL/style, hoặc khi dữ liệu Google bắt buộc phải hiển thị trên bản đồ Google.
   - Nhãn bản đồ hiển thị tên tiếng Việt.
 - **Trang chi tiết:** danh mục, địa chỉ, tọa độ, mô tả. Giá, giờ mở cửa, website, điện thoại và rating chỉ hiện khi có dữ liệu. Có trạng thái xác minh, nguồn/attribution, link tới đối tượng OSM, nút "Mở trên Google Maps" và "Chỉ đường", cùng mục địa điểm gần đó.
 - **Trang tỉnh/thành:** `/ha-noi`, `/da-nang`, `/ninh-binh`… cho cả 34 đơn vị, lấy từ `data/provinces.json`. Có metadata và canonical riêng. Cả 34 trang hiện có ít nhất một địa điểm kèm ảnh; dữ liệu minh họa vẫn `noindex`.
-- **Admin (`/admin`):**
-  - Đăng nhập bằng mật khẩu, cookie `HttpOnly; SameSite=Strict` ký HMAC, phiên 8 giờ.
-  - Mọi request ghi bắt buộc có header chống CSRF. Đăng nhập bị giới hạn 10 lần/15 phút.
-  - Thêm, sửa, xóa địa điểm, trạng thái draft/published. Validate bằng Zod ở server, lỗi hiện theo từng trường.
-  - Khi chưa cấu hình mật khẩu, mọi API admin trả 503.
 - **SEO:**
   - Metadata theo trang, canonical, `sitemap.xml`, `robots.txt`.
   - Chỉ index trang địa điểm `verified` và không phải demo. Trang tỉnh cần ít nhất 3 địa điểm như vậy.
@@ -141,9 +131,9 @@ Trang chủ có 5 lựa chọn lớn: **Du lịch & chụp ảnh · Hẹn hò ·
 ## Kiến trúc dữ liệu
 
 - `PlaceProvider` (`be/src/providers/PlaceProvider.ts`) là interface để UI không phụ thuộc nguồn dữ liệu.
-  - `LocalPlaceProvider`: dữ liệu nội bộ, quản lý qua admin. Ở local chạy với dữ liệu minh họa nên không cần API key; đây chính là "MockPlaceProvider" trong đặc tả.
+  - `LocalPlaceProvider`: dữ liệu nội bộ, biên tập trong `be/data/places.json`. Ở local chạy với dữ liệu minh họa nên không cần API key; đây chính là "MockPlaceProvider" trong đặc tả.
   - `GooglePlacesProvider`: Places API (New), **chỉ chạy ở server**. Lấy thông tin và ảnh đầu tiên khi tìm; ảnh đi qua endpoint server để giữ kín key, hiển thị tác giả và nguồn Google Maps. Không lấy reviews, không cache hay lưu nội dung Google. Timeout 8 giây, retry 1 lần cho tìm kiếm; báo `requiresProviderMap` và `indexable: false`. Có unit test với fetch giả lập; **chưa chạy với key thật**.
-- `PlaceRepository`: hiện lưu vào file JSON (ghi tuần tự, ghi file tạm rồi đổi tên). Bước tiếp theo là PostgreSQL + PostGIS (`be/db/schema.sql`).
+- `PlaceRepository` (chỉ đọc): `D1PlaceRepository` đọc D1, nạp từ `be/data/places.json` bằng `scripts/seed-d1.mjs`. Không có API ghi; sửa dữ liệu bằng cách sửa JSON rồi seed lại.
 - **Xếp hạng giải thích được:**
   - Khớp từ khóa: tên > thẻ/danh mục > địa chỉ/mô tả. Có ưu tiên khớp đúng thẻ và đúng dấu để phân biệt "phở" với "phố".
   - Cộng thêm điểm khoảng cách, trạng thái xác minh, "biên tập chọn".
@@ -165,7 +155,7 @@ Quy trình bổ sung:
 
 - **web/** lên Vercel (hoặc Node host bất kỳ): `npm run build`, rồi `npm start`. Đặt `BACKEND_URL`, `NEXT_PUBLIC_SITE_URL`. Gói Hobby của Vercel không cho dùng thương mại.
 - **be/** cần host Node chạy liên tục **có ổ đĩa bền vững**, vì đang lưu file JSON (Render, Fly.io, Railway, VPS…). Không dùng được serverless cho tới khi chuyển sang Postgres.
-- Bật HTTPS (bắt buộc cho định vị), đặt `NODE_ENV=production` (để cookie có cờ `Secure`), và `TRUST_PROXY=1` nếu chạy sau proxy.
+- Bật HTTPS (bắt buộc cho định vị), đặt `NODE_ENV=production` (để cookie có cờ `Secure`), và .
 
 ## Trước khi public: API key và chi phí ước tính
 
@@ -178,18 +168,27 @@ Giá tham khảo tại thời điểm viết; **kiểm tra lại bảng giá hi�
 | Hosting backend | Node chạy liên tục + ổ đĩa (sau này + Postgres) | ~5–25 USD/tháng |
 | Tile bản đồ | OpenFreeMap: miễn phí, không có SLA. Production nên dùng **MapTiler** (key giới hạn domain), Mapbox, hoặc tự host | 0 → ~25 USD+/tháng tùy lưu lượng |
 | Google Places (tùy chọn) | Google Cloud project, bật Places API (New), **server key** giới hạn API + IP, bật billing + **budget alert + quota** | Có hạn mức miễn phí theo từng SKU mỗi tháng. Rating/giờ mở cửa thuộc SKU Enterprise, khoảng 20–40 USD / 1.000 request sau hạn mức. 10.000 lượt tìm kiếm/tháng có thể tốn vài trăm USD |
-| Admin | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | 0 |
 
 ## Còn thiếu và bước tiếp theo
 
 1. **Dữ liệu thật:** xác minh thực địa, đổi `isDemo=false`, `verificationStatus=verified`, bổ sung giá/giờ mở cửa đã kiểm chứng và ảnh có quyền sử dụng. Khi đó mới bật `NEXT_PUBLIC_ALLOW_INDEXING=true`.
 2. **PostgreSQL + PostGIS:** viết `PostgresPlaceRepository` theo `db/schema.sql`, dùng `ST_DWithin`. Cần thiết trước khi dữ liệu lớn.
 3. **Google:** nếu bật provider Google cần adapter bản đồ Google Maps JS (vì điều khoản cấm hiển thị dữ liệu Places trên bản đồ khác) và rà lại điều khoản mới nhất.
-4. **Admin:** nhiều tài khoản, phân quyền, nhật ký thay đổi, upload ảnh.
 5. **E2E test** (Playwright) và kiểm tra a11y tự động (axe). Hiện mới kiểm tra thủ công trên trình duyệt.
 6. Thể hiện Hoàng Sa, Trường Sa: style bản đồ tự host hoặc Mapbox Studio để kiểm soát nhãn.
 7. Mã tỉnh trong `provinces.json` là mã nội bộ. Cần đối chiếu mã hành chính chính thức nếu tích hợp hệ thống khác.
 
-## Bản demo cũ (`fe/`)
 
-`fe/` là bản demo Vite + React đầu tiên (port 5173). Nó gọi API cũ `/api/places?lat&lng` hiện không còn, nên **không chạy đúng với backend mới**. Lý do giữ lại: chưa được phép xóa. Có thể xóa thư mục này khi không cần nữa. Dữ liệu cũ của nó vẫn còn trong `be/data/hanoi.json`; các file `be/src/server.js` và `be/src/geo.js` cũng là code cũ, không còn dùng.
+## Cloudflare (be/)
+
+Đã tạo trên account `didaudi`: Worker `didaudi-api`, D1 `didaudi`, R2 `didaudi-media` (binding `MEDIA`, chưa có code dùng). `be/wrangler.toml` chứa `account_id` và `database_id`.
+
+```bash
+cd be
+npx wrangler d1 migrations apply didaudi --remote   # migration
+npm run seed:sql && npx wrangler d1 execute didaudi --remote --file .seed.sql   # đồng bộ D1 theo places.json (xóa rồi nạp lại)
+npx wrangler secret put GOOGLE_PLACES_API_KEY       # tùy chọn
+npm run deploy
+```
+Web trỏ `BACKEND_URL` tới URL Worker (`https://didaudi-api.<subdomain>.workers.dev`). `/v1/*` là bí danh của `/api/*` cho app mobile.
+Giới hạn: rate limit đếm theo từng isolate (không chia sẻ toàn cầu); D1 lưu địa điểm dạng JSON và lọc trong bộ nhớ (đủ cho vài nghìn điểm).

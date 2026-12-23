@@ -10,3 +10,12 @@ dist
 .env*.local
 # file tạm khi ghi data
 *.json.tmp
+
+# Expo
+.expo/
+expo-env.d.ts
+.seed.sql
+.wrangler/
+.dev.vars
+.open-next/
+.wrangler/

@@ -48,10 +48,8 @@ export function Chip({ active, onClick, children, ...rest }: { active: boolean; 
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition ${
-        active
-          ? 'bg-brand-900 text-white shadow-md shadow-brand-900/15'
-          : 'bg-surface text-ink ring-1 ring-line ring-inset hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-100'
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold transition ${
+        active ? 'bg-brand-600 text-white shadow-md shadow-brand-600/20' : 'bg-brand-50 text-brand-700 hover:bg-brand-100'
       }`}
       {...rest}
     >
@@ -79,8 +77,8 @@ export function PlaceCardSkeleton() {
 
 export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | 'error'; children: React.ReactNode }) {
   const styles = {
-    info: 'bg-gold-50 text-gold-700 ring-gold-200',
-    warn: 'bg-orange-50 text-orange-900 ring-orange-200',
+    info: 'bg-brand-50 text-brand-700 ring-brand-100',
+    warn: 'bg-gold-50 text-gold-700 ring-gold-200',
     error: 'bg-red-50 text-red-900 ring-red-200',
   }[tone];
   return (

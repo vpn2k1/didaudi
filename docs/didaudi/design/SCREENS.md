@@ -184,3 +184,22 @@ Generated from the editable .pen file, not an estimated screen count.
 
 
 **Total frames:** 168
+
+## Light / Web + Mobile — màn bổ sung cho logic web hiện có (N-series, 20 frame)
+
+Vẽ thêm ngày 23/12/2026 trong `docs/didaudi/DiDauDi-Full/DiDauDi.pen` (chưa có trong bản `DiDauDi-Cobalt.pen`). Mỗi màn có 1 frame Web (1440) và 1 frame Mobile (390), chỉ bản Sáng. Hàng y=21840 (N1–N5) và y=23800 (N6–N10). Ảnh trong frame là ảnh minh họa sẵn có của file, không phải ảnh đúng địa điểm.
+
+| Frame | Route / component web |
+|---|---|
+| N1 · Bạn muốn đi kiểu gì? | `/` – `components/IntentGrid.tsx` |
+| N2 · Tìm kiếm & bản đồ | `/`, `/[province]` – `components/ExploreView.tsx`, `MapView`, `SelectedPlaceCard` |
+| N3 · Kết quả Google Maps | khối Google trong `ExploreView.tsx` (`/api/google/places/search`) |
+| N4 · Gợi ý theo nhu cầu | `/goi-y/[intent]` – `components/planner/PlannerView.tsx` |
+| N5 · Tỉnh thành | `/tinh-thanh` |
+| N6 · Trang tỉnh (Hà Nội) | `/[province]` |
+| N7 · Đăng nhập quản trị | `/admin` (chưa đăng nhập / admin tắt) |
+| N8 · Sửa địa điểm | `/admin` – `components/admin/PlaceForm.tsx` |
+| N9 · Không tìm thấy trang | `app/not-found.tsx` |
+| N10 · Có lỗi khi tải dữ liệu | `app/error.tsx` |
+
+Frame gốc dùng lại cho logic hiện có: 01 (Hero trang chủ), 03a (ComparePanel), 04/04a (chi tiết địa điểm), 12 (danh sách quản trị).

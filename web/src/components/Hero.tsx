@@ -40,11 +40,11 @@ export function Hero({
         <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.15] tracking-tight md:text-6xl">{title}</h1>
         {subtitle && <p className="mt-3 max-w-2xl text-base text-gold-50/85 md:text-lg">{subtitle}</p>}
         {stats && stats.length > 0 && (
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          <dl className="mt-6 flex flex-wrap gap-2">
             {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="text-xs uppercase tracking-wider text-gold-200/75">{s.label}</dt>
-                <dd className="text-2xl font-bold text-gold-300">{s.value}</dd>
+              <div key={s.label} className="flex flex-col-reverse rounded-xl bg-white/15 px-3 py-2">
+                <dt className="text-xs text-brand-50">{s.label}</dt>
+                <dd className="text-xl font-bold text-white">{s.value}</dd>
               </div>
             ))}
           </dl>

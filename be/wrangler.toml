@@ -1,0 +1,20 @@
+account_id = "78e17e901dda7f783332d950e6e8004b"
+name = "didaudi-api"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+NODE_ENV = "production"
+PLACES_PROVIDER = "local"
+
+# database_id và bucket được tạo bằng wrangler (xem README, mục Cloudflare)
+[[d1_databases]]
+binding = "DB"
+database_name = "didaudi"
+database_id = "a23e06ba-684a-4e43-b9e7-761330b22d33"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "didaudi-media"

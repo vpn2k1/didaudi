@@ -5,17 +5,17 @@
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 
   /* Cobalt + Mango (DiDauDi). Giữ tên token cũ để toàn app đổi theo. */
-  --color-canvas: #f3f6ff;
+  --color-canvas: #f2f5fc;
   --color-surface: #ffffff;
-  --color-ink: #121a33;
-  --color-muted: #5b6585;
-  --color-line: #e2e7f4;
+  --color-ink: #101b3e;
+  --color-muted: #435375;
+  --color-line: #d7e0f2;
 
-  --color-brand-50: #eef2ff;
+  --color-brand-50: #e6edff;
   --color-brand-100: #dbe4ff;
   --color-brand-500: #3a63ec;
   --color-brand-600: #204bd9;
-  --color-brand-700: #1a3cae;
+  --color-brand-700: #1946c5;
   --color-brand-900: #0f1f5c;
 
   --color-gold-50: #fff6ec;

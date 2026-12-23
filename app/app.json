@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Đi Đâu Việt Nam",
+    "slug": "didaudi",
+    "scheme": "didaudi",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "plugins": ["expo-router"],
+    "ios": { "bundleIdentifier": "vn.didaudi.app" },
+    "android": { "package": "vn.didaudi.app" }
+  }
+}

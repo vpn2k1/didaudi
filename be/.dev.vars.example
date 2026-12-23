@@ -1,0 +1,3 @@
+# Sao chép thành be/.dev.vars cho `wrangler dev` (KHÔNG commit). Production dùng `wrangler secret put <TÊN>`.
+# Tùy chọn: server key Places API (New) – chỉ ở server, không bao giờ ở frontend. Để trống = tắt tìm Google.
+GOOGLE_PLACES_API_KEY=
