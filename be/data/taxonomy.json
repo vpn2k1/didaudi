@@ -3,7 +3,8 @@
     { "id": "food", "label": "Ăn uống", "icon": "🍜" },
     { "id": "cafe", "label": "Cà phê", "icon": "☕" },
     { "id": "sight", "label": "Du lịch", "icon": "🏛️" },
-    { "id": "fun", "label": "Vui chơi", "icon": "🎡" }
+    { "id": "fun", "label": "Vui chơi", "icon": "🎡" },
+    { "id": "stay", "label": "Lưu trú", "icon": "🛏️" }
   ],
   "tags": {
     "pho": "Phở", "bun-cha": "Bún chả", "bun": "Bún", "bun-dau": "Bún đậu", "mien": "Miến", "cha-ca": "Chả cá",
@@ -14,6 +15,8 @@
     "ho": "Hồ", "bien": "Biển", "nui": "Núi", "hang-dong": "Hang động", "thien-nhien": "Thiên nhiên", "cong-vien": "Công viên",
     "pho-di-bo": "Phố đi bộ", "cho": "Chợ", "mua-sam": "Mua sắm", "view-dep": "View đẹp", "lang-nghe": "Làng nghề",
     "lang-co": "Làng cổ", "nghe-thuat": "Nghệ thuật", "di-san": "Di sản UNESCO", "gia-dinh": "Đi cùng gia đình",
-    "giai-tri": "Giải trí", "thuyen": "Đi thuyền"
+    "giai-tri": "Giải trí", "thuyen": "Đi thuyền", "song-ao": "Chụp ảnh",
+    "hai-san": "Hải sản", "lau-nuong": "Lẩu nướng", "mon-chay": "Món chay",
+    "khach-san": "Khách sạn", "nha-nghi": "Nhà nghỉ", "homestay": "Homestay", "hostel": "Hostel", "resort": "Resort", "can-ho": "Căn hộ", "cam-trai": "Cắm trại"
   }
 }

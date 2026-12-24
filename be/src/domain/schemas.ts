@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CATEGORY_IDS = ['food', 'cafe', 'sight', 'fun'] as const;
+export const CATEGORY_IDS = ['food', 'cafe', 'sight', 'fun', 'stay'] as const;
 export const categorySchema = z.enum(CATEGORY_IDS);
 export type Category = z.infer<typeof categorySchema>;
 

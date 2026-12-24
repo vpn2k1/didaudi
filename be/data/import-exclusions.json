@@ -1,0 +1,40 @@
+{
+  "_note": "Kết quả duyệt tay cho import-open-data.mjs. places: không nhập (không phải điểm đến, trùng, hoặc sai vị trí). photos: nhập địa điểm nhưng bỏ ảnh (ảnh sai đối tượng, bản đồ, ảnh vệ tinh, ảnh gây sốc).",
+  "places": {
+    "Q21005885": "Thud Ridge",
+    "Q4568216": "Hanoi Citadel",
+    "way/292907018": "Đường sắt Hà Nội - Đồng Đăng",
+    "node/369495552": "Xuân Hòa",
+    "Q16481383": "Nhà Đấu xảo Hà Nội",
+    "Q124453533": "Dộng Thiên Cung",
+    "Q5278298": "Núi Dinh",
+    "Q10751809": "Cát Hải",
+    "Q2623979": "Bán đảo Cà Mau",
+    "Q22680821": "Langbiang",
+    "Q56320631": "Quan Cong Temple"
+  },
+  "photos": {
+    "node/14331302701": "Đền Thờ Ngư Ông Phú Lộc",
+    "way/228987599": "Tru by Hilton Buon Ma Thuot City Centre",
+    "node/4172408414": "Chùa Phật Tích",
+    "way/947089943": "Đền Kim Liên",
+    "Q10748470": "Chùa Đọi Sơn",
+    "node/5437425449": "Thập tự giá Long Tân",
+    "Q113289473": "Hòn Sóc",
+    "Q10752442": "Cầu Ông Lãnh",
+    "Q25418011": "Hoa viên Chí Linh",
+    "Q20025373": "Chùa Hoằng Phúc",
+    "Q66092478": "Chùa Hàm Long",
+    "node/14336122701": "Cơm Minh Nhật",
+    "way/1430586858": "Khu du lịch Quýt Hồng Lai Vung",
+    "node/1036552571": "Đèo Hải Vân",
+    "node/13038535919": "Thành cổ Vinh",
+    "relation/21657722": "Kinh thành Huế",
+    "way/262316801": "Son My Vestige Site",
+    "Q5202999": "Cồn Cỏ",
+    "Q1136869": "Bạch Long Vĩ",
+    "way/1172894102": "Nhà Thờ Dòng Chúa Cứu Thế Huế",
+    "Q32173911": "Bán Đảo Sơn Trà",
+    "way/1252774078": "Phi Long Thần Tốc"
+  }
+}

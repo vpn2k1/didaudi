@@ -394,5 +394,995 @@
     "coordinates": "http://www.wikidata.org/entity/Q3895714#P625",
     "photo": "https://commons.wikimedia.org/wiki/File:Chu%E1%BB%91i_t%E1%BA%A1i_r%E1%BB%ABng_U_Minh_h%E1%BA%A1.jpg",
     "reviewedAt": "2026-10-11"
+  },
+  "chua-xa-loi": {
+    "place": "https://www.wikidata.org/wiki/Q1005868",
+    "coordinates": "https://www.wikidata.org/wiki/Q1005868#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:ChuaXaLoi001.jpg",
+    "reviewedAt": null
+  },
+  "thap-po-klong-garai": {
+    "place": "https://www.wikidata.org/wiki/Q1069757",
+    "coordinates": "https://www.wikidata.org/wiki/Q1069757#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Po_Klong_Garai.jpg",
+    "reviewedAt": null
+  },
+  "chua-dam": {
+    "place": "https://www.wikidata.org/wiki/Q10748407",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748407#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_D%E1%BA%A1m1.JPG",
+    "reviewedAt": null
+  },
+  "chua-giac-vien": {
+    "place": "https://www.wikidata.org/wiki/Q10748412",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748412#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Giac_Vien_Pagoda_(10017928684).jpg",
+    "reviewedAt": null
+  },
+  "chua-hoe-nhai": {
+    "place": "https://www.wikidata.org/wiki/Q10748429",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748429#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hoe_Nhai_pagoda.jpg",
+    "reviewedAt": null
+  },
+  "chua-keo-ha-noi": {
+    "place": "https://www.wikidata.org/wiki/Q10748439",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748439#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "chua-doi-son": {
+    "place": "https://www.wikidata.org/wiki/Q10748470",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748470#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "chua-nhat-tru": {
+    "place": "https://www.wikidata.org/wiki/Q10748490",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748490#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Chuanhattru239.jpg",
+    "reviewedAt": null
+  },
+  "cho-dan-sinh": {
+    "place": "https://www.wikidata.org/wiki/Q10748771",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748771#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dan_Sinh_Market.jpg",
+    "reviewedAt": null
+  },
+  "cho-hanh-thong-tay": {
+    "place": "https://www.wikidata.org/wiki/Q10748776",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748776#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_H%E1%BA%A1nh_Th%C3%B4ng_t%C3%A2y,_quang_trung,_Go_vap._tp_Ho_Chi_Minh_,_vietnam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-kim-bien": {
+    "place": "https://www.wikidata.org/wiki/Q10748778",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748778#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_Kim_Bi%C3%AAn_06_2022.jpg",
+    "reviewedAt": null
+  },
+  "cho-pham-van-hai": {
+    "place": "https://www.wikidata.org/wiki/Q10748790",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748790#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_Ph%E1%BA%A1m_V%C4%83n_Hai-ph%C6%B0%E1%BB%9Dng_3,_T%C3%A2n_B%C3%ACnh,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-da-lat": {
+    "place": "https://www.wikidata.org/wiki/Q10748819",
+    "coordinates": "https://www.wikidata.org/wiki/Q10748819#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_%C4%90%C3%A0_L%E1%BA%A1t_to%C3%A0n_c%E1%BA%A3nh.jpg",
+    "reviewedAt": null
+  },
+  "cong-vien-23-thang-9": {
+    "place": "https://www.wikidata.org/wiki/Q10752046",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752046#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:C%C3%B4ng_Vi%C3%AAn_23_Th%C3%A1ng_9_-_Ho_Chi_Minh_City,_Vietnam_-_DSC01084.JPG",
+    "reviewedAt": null
+  },
+  "cong-vien-gia-dinh": {
+    "place": "https://www.wikidata.org/wiki/Q10752047",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752047#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Gia_Dinh_park_-_1.jpg",
+    "reviewedAt": null
+  },
+  "cong-vien-le-nin": {
+    "place": "https://www.wikidata.org/wiki/Q10752053",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752053#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Lenin_in_Hanoy.jpg",
+    "reviewedAt": null
+  },
+  "cong-vien-le-van-tam": {
+    "place": "https://www.wikidata.org/wiki/Q10752054",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752054#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Le_Van_Tam_park.JPG",
+    "reviewedAt": null
+  },
+  "cong-vien-tao-dan": {
+    "place": "https://www.wikidata.org/wiki/Q10752055",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752055#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tao_Dan_Park.jpg",
+    "reviewedAt": null
+  },
+  "cong-vien-hoa-da-lat": {
+    "place": "https://www.wikidata.org/wiki/Q10752061",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752061#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:C%C3%B4ng_vi%C3%AAn_hoa_%C4%90%C3%A0_L%E1%BA%A1t.JPG",
+    "reviewedAt": null
+  },
+  "cau-song-han": {
+    "place": "https://www.wikidata.org/wiki/Q10752400",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752400#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Han_River,_Da_Nang,_Vietnam_(15428173695).jpg",
+    "reviewedAt": null
+  },
+  "cau-truong-tien": {
+    "place": "https://www.wikidata.org/wiki/Q10752407",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752407#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2024-07_C%E1%BA%A7u_Tr%C6%B0%E1%BB%9Dng_Ti%E1%BB%81n_-_Truong_Tien_Bridge_-_Hu%E1%BA%BF_-_img_09.jpg",
+    "reviewedAt": null
+  },
+  "cau-anh-sao": {
+    "place": "https://www.wikidata.org/wiki/Q10752440",
+    "coordinates": "https://www.wikidata.org/wiki/Q10752440#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_%C3%81nh_Sao_Panorama.JPG",
+    "reviewedAt": null
+  },
+  "ho-huu-tiep": {
+    "place": "https://www.wikidata.org/wiki/Q10771972",
+    "coordinates": "https://www.wikidata.org/wiki/Q10771972#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ng%E1%BB%8Dc_H%C3%A0,_Ba_%C4%90%C3%ACnh,_H%C3%A0_N%E1%BB%99i,_Vietnam_-_panoramio_(1).jpg",
+    "reviewedAt": null
+  },
+  "ho-than-tho": {
+    "place": "https://www.wikidata.org/wiki/Q10772002",
+    "coordinates": "https://www.wikidata.org/wiki/Q10772002#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Than_Th%E1%BB%9F,_%C4%90%C3%A0_L%E1%BA%A1t.jpg",
+    "reviewedAt": null
+  },
+  "ho-dong-chuong": {
+    "place": "https://www.wikidata.org/wiki/Q10772078",
+    "coordinates": "https://www.wikidata.org/wiki/Q10772078#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dongchuong001.jpg",
+    "reviewedAt": null
+  },
+  "khu-di-tich-nguyen-sinh-sac": {
+    "place": "https://www.wikidata.org/wiki/Q10799456",
+    "coordinates": "https://www.wikidata.org/wiki/Q10799456#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99_Nguy%E1%BB%85n_Sinh_S%E1%BA%AFc_%E1%BB%9F_Cao_L%C3%A3nh.jpg",
+    "reviewedAt": null
+  },
+  "nha-hat-ben-thanh": {
+    "place": "https://www.wikidata.org/wiki/Q10800814",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800814#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%E1%BA%BFn_Th%C3%A0nh_Theatre.jpg",
+    "reviewedAt": null
+  },
+  "nha-hat-hoa-binh": {
+    "place": "https://www.wikidata.org/wiki/Q10800831",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800831#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_h%C3%A1t_H%C3%B2a_B%C3%ACnh.JPG",
+    "reviewedAt": null
+  },
+  "nha-tho-cam-ly": {
+    "place": "https://www.wikidata.org/wiki/Q10800878",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800878#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cam_Ly_church_02.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-domaine-de-marie": {
+    "place": "https://www.wikidata.org/wiki/Q10800882",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800882#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Domaine_de_Marie_00.JPG",
+    "reviewedAt": null
+  },
+  "nha-tho-cho-quan": {
+    "place": "https://www.wikidata.org/wiki/Q10800884",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800884#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Th%C3%A1nh_T%C3%A2m_Ch%C3%BAa_Gi%C3%AAsu,_Th%C3%A0nh_ph%E1%BB%91_H%E1%BB%93_Ch%C3%AD_Minh.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-hon-gai": {
+    "place": "https://www.wikidata.org/wiki/Q10800887",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800887#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:M%E1%BA%B7t_ti%E1%BB%81n_v%C3%A0_h%C3%B4ng_nh%C3%A0_th%E1%BB%9D_H%C3%B2n_Gai.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-hanh-thong-tay": {
+    "place": "https://www.wikidata.org/wiki/Q10800888",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800888#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_h%E1%BA%A1nh_th%C3%B4ng_t%C3%A2y,_%C4%91%C6%B0%E1%BB%9Dng_quang_trung,_G%C3%B2_v%E1%BA%A5p_tp_Hcm_vn_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-mang-lang": {
+    "place": "https://www.wikidata.org/wiki/Q10800893",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800893#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_M%E1%BA%B1ng_L%C4%83ng_-_Ph%C3%BA_Y%C3%AAn.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-phuong-chinh": {
+    "place": "https://www.wikidata.org/wiki/Q10800894",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800894#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Phuong_Chinh_Church.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-thanh-jeanne-d-arc": {
+    "place": "https://www.wikidata.org/wiki/Q10800896",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800896#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Cha_Tam.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-da-lat": {
+    "place": "https://www.wikidata.org/wiki/Q10800904",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800904#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:DA_LAT_CATHEDERAL_VIETNAM_JAN_2012_(6821878370).jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-da-nang": {
+    "place": "https://www.wikidata.org/wiki/Q10800905",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800905#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nha_Tho_Con_Ga_Da_Nang.JPG",
+    "reviewedAt": null
+  },
+  "binh-quoi-thanh-da": {
+    "place": "https://www.wikidata.org/wiki/Q10824995",
+    "coordinates": "https://www.wikidata.org/wiki/Q10824995#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Thanh_Da_area.jpg",
+    "reviewedAt": null
+  },
+  "thac-bobla": {
+    "place": "https://www.wikidata.org/wiki/Q10825630",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825630#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Bobla.jpg",
+    "reviewedAt": null
+  },
+  "thac-pongour": {
+    "place": "https://www.wikidata.org/wiki/Q10825668",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825668#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Pongour_Falls_(6226122698).jpg",
+    "reviewedAt": null
+  },
+  "thanh-that-sai-gon": {
+    "place": "https://www.wikidata.org/wiki/Q10825817",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825817#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Th%C3%A1nh_th%E1%BA%A5t_S%C3%A0i_G%C3%B2n_0714.JPG",
+    "reviewedAt": null
+  },
+  "thanh-that-da-phuoc": {
+    "place": "https://www.wikidata.org/wiki/Q10825819",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825819#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Thanh_that_Da_Phuoc_02.JPG",
+    "reviewedAt": null
+  },
+  "thap-hoa-lai": {
+    "place": "https://www.wikidata.org/wiki/Q10825842",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825842#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_H%C3%B2a_Lai,_Ninh_Thu%E1%BA%ADn.JPG",
+    "reviewedAt": null
+  },
+  "thap-phu-dien": {
+    "place": "https://www.wikidata.org/wiki/Q10825849",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825849#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2024_-_Phu_Dien_Tower_(Th%C3%A1p_Ph%C3%BA_Di%C3%AAn)_-_img_16.jpg",
+    "reviewedAt": null
+  },
+  "thap-dong-duong": {
+    "place": "https://www.wikidata.org/wiki/Q10825862",
+    "coordinates": "https://www.wikidata.org/wiki/Q10825862#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93ng_D%C6%B0%C6%A1ng,_Court_I,_main_tower.jpg",
+    "reviewedAt": null
+  },
+  "viet-nam-quoc-tu": {
+    "place": "https://www.wikidata.org/wiki/Q10832864",
+    "coordinates": "https://www.wikidata.org/wiki/Q10832864#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Vi%E1%BB%87t_Nam_Qu%E1%BB%91c_T%E1%BB%B1.JPG",
+    "reviewedAt": null
+  },
+  "van-mieu-hue": {
+    "place": "https://www.wikidata.org/wiki/Q10833485",
+    "coordinates": "https://www.wikidata.org/wiki/Q10833485#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Temple_Main_gate.jpg",
+    "reviewedAt": null
+  },
+  "van-mieu-tran-bien": {
+    "place": "https://www.wikidata.org/wiki/Q10833486",
+    "coordinates": "https://www.wikidata.org/wiki/Q10833486#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_V%C4%83n_mi%E1%BA%BFu_Tr%E1%BA%A5n_Bi%C3%AAn.jpg",
+    "reviewedAt": null
+  },
+  "vuong-cung-thanh-duong-phu-nhai": {
+    "place": "https://www.wikidata.org/wiki/Q10834009",
+    "coordinates": "https://www.wikidata.org/wiki/Q10834009#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Immaculate_Conception_church,_Nhai_Ph%C3%BA.jpg",
+    "reviewedAt": null
+  },
+  "vuong-cung-thanh-duong-so-kien": {
+    "place": "https://www.wikidata.org/wiki/Q10834010",
+    "coordinates": "https://www.wikidata.org/wiki/Q10834010#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_S%E1%BB%9F_Ki%E1%BB%87n,_H%C3%A0_Nam.jpg",
+    "reviewedAt": null
+  },
+  "dien-long-an": {
+    "place": "https://www.wikidata.org/wiki/Q10840231",
+    "coordinates": "https://www.wikidata.org/wiki/Q10840231#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_C%E1%BB%95_v%E1%BA%ADt_Cung_%C4%91%C3%ACnh_Hu%E1%BA%BF_(15245479432).jpg",
+    "reviewedAt": null
+  },
+  "deo-ngoan-muc": {
+    "place": "https://www.wikidata.org/wiki/Q10840546",
+    "coordinates": "https://www.wikidata.org/wiki/Q10840546#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A8o_Ngo%E1%BA%A1n_M%E1%BB%A5c.JPG",
+    "reviewedAt": null
+  },
+  "thuy-phuong-dinh": {
+    "place": "https://www.wikidata.org/wiki/Q10840581",
+    "coordinates": "https://www.wikidata.org/wiki/Q10840581#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Ch%C3%A8m_2_-_NKS.jpg",
+    "reviewedAt": null
+  },
+  "dinh-chi-hoa": {
+    "place": "https://www.wikidata.org/wiki/Q10840582",
+    "coordinates": "https://www.wikidata.org/wiki/Q10840582#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Ch%C3%AD_H%C3%B2a.jpg",
+    "reviewedAt": null
+  },
+  "den-cua-ong": {
+    "place": "https://www.wikidata.org/wiki/Q10841674",
+    "coordinates": "https://www.wikidata.org/wiki/Q10841674#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:C%E1%BB%ADa_%C3%94ng_Temple_2017.jpg",
+    "reviewedAt": null
+  },
+  "den-tho-tran-hung-dao-thanh-pho-ho-chi-minh": {
+    "place": "https://www.wikidata.org/wiki/Q10841726",
+    "coordinates": "https://www.wikidata.org/wiki/Q10841726#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tran_Hung_Dao_Temple_(9982025783).jpg",
+    "reviewedAt": null
+  },
+  "den-doan": {
+    "place": "https://www.wikidata.org/wiki/Q10841733",
+    "coordinates": "https://www.wikidata.org/wiki/Q10841733#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cong_den_quan_de_ngu.jpeg",
+    "reviewedAt": null
+  },
+  "do-ban": {
+    "place": "https://www.wikidata.org/wiki/Q10841882",
+    "coordinates": "https://www.wikidata.org/wiki/Q10841882#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_C%C3%A1nh_Ti%C3%AAn_trong_th%C3%A0nh_Vijaya.JPG",
+    "reviewedAt": null
+  },
+  "ho-van": {
+    "place": "https://www.wikidata.org/wiki/Q110891916",
+    "coordinates": "https://www.wikidata.org/wiki/Q110891916#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_V%C4%83n.JPG",
+    "reviewedAt": null
+  },
+  "gieng-thien-quang": {
+    "place": "https://www.wikidata.org/wiki/Q110923596",
+    "coordinates": "https://www.wikidata.org/wiki/Q110923596#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Van_Mieu_Hanoi_2803349078_17fded93b5_t.jpg",
+    "reviewedAt": null
+  },
+  "den-sri-thenday-yutthapani": {
+    "place": "https://www.wikidata.org/wiki/Q111578514",
+    "coordinates": "https://www.wikidata.org/wiki/Q111578514#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Sri_Thendayyuttha_Pani_Hindu_Temple.jpg",
+    "reviewedAt": null
+  },
+  "bao-tang-dong-nai": {
+    "place": "https://www.wikidata.org/wiki/Q112648602",
+    "coordinates": "https://www.wikidata.org/wiki/Q112648602#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dong_Nai_Museum_facade.jpg",
+    "reviewedAt": null
+  },
+  "cong-vien-hoi-an": {
+    "place": "https://www.wikidata.org/wiki/Q113003348",
+    "coordinates": "https://www.wikidata.org/wiki/Q113003348#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hoi_An_Park.jpg",
+    "reviewedAt": null
+  },
+  "hon-soc": {
+    "place": "https://www.wikidata.org/wiki/Q113289473",
+    "coordinates": "https://www.wikidata.org/wiki/Q113289473#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "bach-long-vi": {
+    "place": "https://www.wikidata.org/wiki/Q1136869",
+    "coordinates": "https://www.wikidata.org/wiki/Q1136869#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "cau-bai-chay": {
+    "place": "https://www.wikidata.org/wiki/Q115191968",
+    "coordinates": "https://www.wikidata.org/wiki/Q115191968#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "nha-tho-sa-chau": {
+    "place": "https://www.wikidata.org/wiki/Q117229626",
+    "coordinates": "https://www.wikidata.org/wiki/Q117229626#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Sa_Ch%C3%A2u.jpg",
+    "reviewedAt": null
+  },
+  "cho-ba-chieu": {
+    "place": "https://www.wikidata.org/wiki/Q11839857",
+    "coordinates": "https://www.wikidata.org/wiki/Q11839857#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_ba_Chieu-quan_binh_thanh_._Hcm_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "ho-tay": {
+    "place": "https://www.wikidata.org/wiki/Q1187394",
+    "coordinates": "https://www.wikidata.org/wiki/Q1187394#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:West_Lake_(Hanoi).jpg",
+    "reviewedAt": null
+  },
+  "dai-tuong-niem-bo-tat-thich-quang-duc": {
+    "place": "https://www.wikidata.org/wiki/Q119404409",
+    "coordinates": "https://www.wikidata.org/wiki/Q119404409#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c.JPG",
+    "reviewedAt": null
+  },
+  "nha-tho-giao-phong": {
+    "place": "https://www.wikidata.org/wiki/Q124131180",
+    "coordinates": "https://www.wikidata.org/wiki/Q124131180#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Giaophong.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-du-sinh": {
+    "place": "https://www.wikidata.org/wiki/Q124155903",
+    "coordinates": "https://www.wikidata.org/wiki/Q124155903#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dalat_Du_Sinh_Church_1299.JPG",
+    "reviewedAt": null
+  },
+  "nha-tho-da-sapa": {
+    "place": "https://www.wikidata.org/wiki/Q124156643",
+    "coordinates": "https://www.wikidata.org/wiki/Q124156643#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nha_tho_Da_,_Sapa_vietnam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "chua-thanh-duyen": {
+    "place": "https://www.wikidata.org/wiki/Q124467243",
+    "coordinates": "https://www.wikidata.org/wiki/Q124467243#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "cho-ban-co": {
+    "place": "https://www.wikidata.org/wiki/Q125635362",
+    "coordinates": "https://www.wikidata.org/wiki/Q125635362#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_ban_co-_ph%C6%B0%E1%BB%9Dng_2,_Qu%E1%BA%ADn_3,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "my-son-nhom-thap-a": {
+    "place": "https://www.wikidata.org/wiki/Q130218117",
+    "coordinates": "https://www.wikidata.org/wiki/Q130218117#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:0040223_My_Son_Group_A,_Cham_Hindu_temples_complex,_Vietnam_007.jpg",
+    "reviewedAt": null
+  },
+  "ho-truc-bach": {
+    "place": "https://www.wikidata.org/wiki/Q1320141",
+    "coordinates": "https://www.wikidata.org/wiki/Q1320141#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_(22813421939).jpg",
+    "reviewedAt": null
+  },
+  "da-nhay": {
+    "place": "https://www.wikidata.org/wiki/Q1320876",
+    "coordinates": "https://www.wikidata.org/wiki/Q1320876#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Da_Nhay_Beach.jpg",
+    "reviewedAt": null
+  },
+  "my-son-groups-e-and-f": {
+    "place": "https://www.wikidata.org/wiki/Q132456931",
+    "coordinates": "https://www.wikidata.org/wiki/Q132456931#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Group_E_%26_F_-_img_18.jpg",
+    "reviewedAt": null
+  },
+  "my-son-groups-b-c-and-d": {
+    "place": "https://www.wikidata.org/wiki/Q132456943",
+    "coordinates": "https://www.wikidata.org/wiki/Q132456943#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Group_B,_C_and_D_-_img_16.jpg",
+    "reviewedAt": null
+  },
+  "chua-pho-lai": {
+    "place": "https://www.wikidata.org/wiki/Q135915695",
+    "coordinates": "https://www.wikidata.org/wiki/Q135915695#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Toan_canh_chua_pho_lai_2025.jpg",
+    "reviewedAt": null
+  },
+  "cho-thai-binh": {
+    "place": "https://www.wikidata.org/wiki/Q136695112",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695112#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_Thai_Binh,_Pham_ngu_lao,_q1_hcmvn_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-hoa-binh": {
+    "place": "https://www.wikidata.org/wiki/Q136695129",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695129#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_Hoa_Binh,_duong_Bui_Huu_Nghia,ph%C6%B0%E1%BB%9Dng_5,_Qu%E1%BA%ADn_5,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-phu-lam": {
+    "place": "https://www.wikidata.org/wiki/Q136695148",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695148#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_Phu_Lam_,_duong_ba_hom,_phuong_13,_Qu%E1%BA%ADn_6,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-xom-cui": {
+    "place": "https://www.wikidata.org/wiki/Q136695153",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695153#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cho_Xom_cui,_phuong_11,_Qu%E1%BA%ADn_8,_TPHCM,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-go-vap": {
+    "place": "https://www.wikidata.org/wiki/Q136695168",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695168#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nguyen_van_nghi,_p7,_Go_vap_,_hcmvn_-_panoramio.jpg",
+    "reviewedAt": null
+  },
+  "cho-thu-duc": {
+    "place": "https://www.wikidata.org/wiki/Q136695169",
+    "coordinates": "https://www.wikidata.org/wiki/Q136695169#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "thac-k50": {
+    "place": "https://www.wikidata.org/wiki/Q138006377",
+    "coordinates": "https://www.wikidata.org/wiki/Q138006377#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:K50_Waterfall_Kon_Chu_Rang_Nature_Reserve_Gia_Lai_Vietnam.png",
+    "reviewedAt": null
+  },
+  "dinh-than-thang-tam": {
+    "place": "https://www.wikidata.org/wiki/Q138466306",
+    "coordinates": "https://www.wikidata.org/wiki/Q138466306#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "phja-da": {
+    "place": "https://www.wikidata.org/wiki/Q139858536",
+    "coordinates": "https://www.wikidata.org/wiki/Q139858536#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Phja_da_le_phuong_thao_185233697.jpg",
+    "reviewedAt": null
+  },
+  "phu-quoc": {
+    "place": "https://www.wikidata.org/wiki/Q146695",
+    "coordinates": "https://www.wikidata.org/wiki/Q146695#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg",
+    "reviewedAt": null
+  },
+  "cho-binh-tay": {
+    "place": "https://www.wikidata.org/wiki/Q15265989",
+    "coordinates": "https://www.wikidata.org/wiki/Q15265989#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "van-mieu-mao-dien": {
+    "place": "https://www.wikidata.org/wiki/Q1532226",
+    "coordinates": "https://www.wikidata.org/wiki/Q1532226#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:V%C4%83n_mi%E1%BA%BFu_Mao_%C4%90i%E1%BB%81n.jpg",
+    "reviewedAt": null
+  },
+  "dao-binh-ba": {
+    "place": "https://www.wikidata.org/wiki/Q16480237",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480237#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%C3%ACnh_Ba_Island.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-ba-ria": {
+    "place": "https://www.wikidata.org/wiki/Q16480501",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480501#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "khu-du-lich-van-thanh": {
+    "place": "https://www.wikidata.org/wiki/Q16480647",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480647#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "dinh-binh-hoa": {
+    "place": "https://www.wikidata.org/wiki/Q16481088",
+    "coordinates": "https://www.wikidata.org/wiki/Q16481088#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "dinh-phu-cuong": {
+    "place": "https://www.wikidata.org/wiki/Q16481110",
+    "coordinates": "https://www.wikidata.org/wiki/Q16481110#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "nha-tho-nang-gu": {
+    "place": "https://www.wikidata.org/wiki/Q16481388",
+    "coordinates": "https://www.wikidata.org/wiki/Q16481388#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_N%C4%83ng_G%C3%B9.jpg",
+    "reviewedAt": null
+  },
+  "vuon-quoc-gia-tam-dao": {
+    "place": "https://www.wikidata.org/wiki/Q1749057",
+    "coordinates": "https://www.wikidata.org/wiki/Q1749057#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tam_Dao_mountain_range.jpg",
+    "reviewedAt": null
+  },
+  "bao-tang-quan-khu-5-da-nang": {
+    "place": "https://www.wikidata.org/wiki/Q18164670",
+    "coordinates": "https://www.wikidata.org/wiki/Q18164670#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_T%C3%A0ng_Khu_5,_Zone_5_Military_Museum,_Da_Nang,_2016.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-lang-son-va-cao-bang": {
+    "place": "https://www.wikidata.org/wiki/Q18460002",
+    "coordinates": "https://www.wikidata.org/wiki/Q18460002#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%C3%ADnh_t%C3%B2a_Gi%C3%A1o_ph%E1%BA%ADn_L%E1%BA%A1ng_S%C6%A1n_v%C3%A0_Cao_B%E1%BA%B1ng.jpg",
+    "reviewedAt": null
+  },
+  "dinh-tan-an": {
+    "place": "https://www.wikidata.org/wiki/Q18461586",
+    "coordinates": "https://www.wikidata.org/wiki/Q18461586#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "con-son": {
+    "place": "https://www.wikidata.org/wiki/Q1866965",
+    "coordinates": "https://www.wikidata.org/wiki/Q1866965#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "tuong-dai-le-thai-to": {
+    "place": "https://www.wikidata.org/wiki/Q18737219",
+    "coordinates": "https://www.wikidata.org/wiki/Q18737219#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Monument_of_King_L%C3%AA_Th%C3%A1i_T%E1%BB%95_in_2016_(2).jpg",
+    "reviewedAt": null
+  },
+  "deo-ngang": {
+    "place": "https://www.wikidata.org/wiki/Q1924257",
+    "coordinates": "https://www.wikidata.org/wiki/Q1924257#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A8oNgang-2073234670_e426170883_o.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-ham-long": {
+    "place": "https://www.wikidata.org/wiki/Q1932222",
+    "coordinates": "https://www.wikidata.org/wiki/Q1932222#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ham_Long_Church.png",
+    "reviewedAt": null
+  },
+  "bai-bien-nhat-le": {
+    "place": "https://www.wikidata.org/wiki/Q1960947",
+    "coordinates": "https://www.wikidata.org/wiki/Q1960947#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nhat_Le_Beach.jpg",
+    "reviewedAt": null
+  },
+  "chua-hoang-phuc": {
+    "place": "https://www.wikidata.org/wiki/Q20025373",
+    "coordinates": "https://www.wikidata.org/wiki/Q20025373#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-ban-me-thuot": {
+    "place": "https://www.wikidata.org/wiki/Q20026052",
+    "coordinates": "https://www.wikidata.org/wiki/Q20026052#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Ban_Ma_Thu%E1%BB%99t.jpg",
+    "reviewedAt": null
+  },
+  "chua-long-son": {
+    "place": "https://www.wikidata.org/wiki/Q2277986",
+    "coordinates": "https://www.wikidata.org/wiki/Q2277986#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Vietnam_2007_633.jpg",
+    "reviewedAt": null
+  },
+  "nui-ta-cu": {
+    "place": "https://www.wikidata.org/wiki/Q2463567",
+    "coordinates": "https://www.wikidata.org/wiki/Q2463567#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_T%C3%A0_C%C3%BA_Vietnam_03.jpg",
+    "reviewedAt": null
+  },
+  "den-cam": {
+    "place": "https://www.wikidata.org/wiki/Q24957573",
+    "coordinates": "https://www.wikidata.org/wiki/Q24957573#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2025-02-09_C%E1%BA%A5m_Temple_(%C4%90%E1%BB%81n_C%E1%BA%A5m),_L%C3%A0o_Cai_City,_Vietnam_%E8%80%81%E8%A1%97%E7%A6%81%E7%A5%A0_20.jpg",
+    "reviewedAt": null
+  },
+  "hoa-vien-chi-linh": {
+    "place": "https://www.wikidata.org/wiki/Q25418011",
+    "coordinates": "https://www.wikidata.org/wiki/Q25418011#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "cau-nhat-tan": {
+    "place": "https://www.wikidata.org/wiki/Q3023944",
+    "coordinates": "https://www.wikidata.org/wiki/Q3023944#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Inverted_V_Arches_(18373617190).jpg",
+    "reviewedAt": null
+  },
+  "dao-binh-hung": {
+    "place": "https://www.wikidata.org/wiki/Q30921099",
+    "coordinates": "https://www.wikidata.org/wiki/Q30921099#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:DaoBinhHung.JPG",
+    "reviewedAt": null
+  },
+  "den-bao-ha": {
+    "place": "https://www.wikidata.org/wiki/Q31666335",
+    "coordinates": "https://www.wikidata.org/wiki/Q31666335#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Bao_Ha_Temple_-_P1380679.JPG",
+    "reviewedAt": null
+  },
+  "cho-tan-dinh": {
+    "place": "https://www.wikidata.org/wiki/Q31994680",
+    "coordinates": "https://www.wikidata.org/wiki/Q31994680#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "cho-an-dong": {
+    "place": "https://www.wikidata.org/wiki/Q32032749",
+    "coordinates": "https://www.wikidata.org/wiki/Q32032749#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "ban-dao-son-tra": {
+    "place": "https://www.wikidata.org/wiki/Q32173911",
+    "coordinates": "https://www.wikidata.org/wiki/Q32173911#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "cu-lao-dung": {
+    "place": "https://www.wikidata.org/wiki/Q32176457",
+    "coordinates": "https://www.wikidata.org/wiki/Q32176457#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%C3%ACnh_minh_tr%C3%AAn_s%C3%B4ng_H%E1%BA%ADu.jpg",
+    "reviewedAt": null
+  },
+  "cu-lao-gieng": {
+    "place": "https://www.wikidata.org/wiki/Q32176492",
+    "coordinates": "https://www.wikidata.org/wiki/Q32176492#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:L%C3%BAa_%E1%BB%9F_x%C3%A3_H%C3%B2a_B%C3%ACnh.jpg",
+    "reviewedAt": null
+  },
+  "phu-quy": {
+    "place": "https://www.wikidata.org/wiki/Q32192913",
+    "coordinates": "https://www.wikidata.org/wiki/Q32192913#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Chualinhsonphuquy.jpg",
+    "reviewedAt": null
+  },
+  "hon-thom": {
+    "place": "https://www.wikidata.org/wiki/Q32200295",
+    "coordinates": "https://www.wikidata.org/wiki/Q32200295#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:H%C3%B2n_Th%C6%A1m_cable_car_station.jpg",
+    "reviewedAt": null
+  },
+  "hon-tre-khanh-hoa": {
+    "place": "https://www.wikidata.org/wiki/Q32200450",
+    "coordinates": "https://www.wikidata.org/wiki/Q32200450#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hanging_cabins_to_Vinpearland.jpg",
+    "reviewedAt": null
+  },
+  "mui-ganh-lon": {
+    "place": "https://www.wikidata.org/wiki/Q32214216",
+    "coordinates": "https://www.wikidata.org/wiki/Q32214216#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Amazing_beach_on_Phu_Quoc_island_Vietnam_(38647607275).jpg",
+    "reviewedAt": null
+  },
+  "cu-lao-cham": {
+    "place": "https://www.wikidata.org/wiki/Q386184",
+    "coordinates": "https://www.wikidata.org/wiki/Q386184#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:ChamIslands1.jpg",
+    "reviewedAt": null
+  },
+  "thanh-dien-hai": {
+    "place": "https://www.wikidata.org/wiki/Q3917231",
+    "coordinates": "https://www.wikidata.org/wiki/Q3917231#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dien_Hai_Citadel_South_Gate.jpg",
+    "reviewedAt": null
+  },
+  "cau-ham-rong": {
+    "place": "https://www.wikidata.org/wiki/Q4346741",
+    "coordinates": "https://www.wikidata.org/wiki/Q4346741#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ham_Rong_Bridge.jpg",
+    "reviewedAt": null
+  },
+  "bau-tro": {
+    "place": "https://www.wikidata.org/wiki/Q4873412",
+    "coordinates": "https://www.wikidata.org/wiki/Q4873412#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Bautro.jpg",
+    "reviewedAt": null
+  },
+  "den-noi-binh-da": {
+    "place": "https://www.wikidata.org/wiki/Q49054330",
+    "coordinates": "https://www.wikidata.org/wiki/Q49054330#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_N%E1%BB%99i_B%C3%ACnh_%C4%90%C3%A0,.jpg",
+    "reviewedAt": null
+  },
+  "bay-nui": {
+    "place": "https://www.wikidata.org/wiki/Q5005742",
+    "coordinates": "https://www.wikidata.org/wiki/Q5005742#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_C%E1%BA%A5m.jpg",
+    "reviewedAt": null
+  },
+  "khu-du-tru-sinh-quyen-rung-ngap-man-can-gio": {
+    "place": "https://www.wikidata.org/wiki/Q5029050",
+    "coordinates": "https://www.wikidata.org/wiki/Q5029050#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Mangrove_in_Can_Gio_forest.jpg",
+    "reviewedAt": null
+  },
+  "con-co": {
+    "place": "https://www.wikidata.org/wiki/Q5202999",
+    "coordinates": "https://www.wikidata.org/wiki/Q5202999#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "khu-di-tich-phu-chu-tich": {
+    "place": "https://www.wikidata.org/wiki/Q5370392",
+    "coordinates": "https://www.wikidata.org/wiki/Q5370392#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_House_1463237026_5317a7aaed.jpg",
+    "reviewedAt": null
+  },
+  "nha-hat-lon-hai-phong": {
+    "place": "https://www.wikidata.org/wiki/Q5639462",
+    "coordinates": "https://www.wikidata.org/wiki/Q5639462#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:03-OPERA_HOUSE.jpg",
+    "reviewedAt": null
+  },
+  "bao-tang-my-thuat-cung-dinh-hue": {
+    "place": "https://www.wikidata.org/wiki/Q5929149",
+    "coordinates": "https://www.wikidata.org/wiki/Q5929149#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_C%E1%BB%95_v%E1%BA%ADt_Cung_%C4%91%C3%ACnh_Hu%E1%BA%BF_(15245479432).jpg",
+    "reviewedAt": null
+  },
+  "deo-khau-pha": {
+    "place": "https://www.wikidata.org/wiki/Q6400989",
+    "coordinates": "https://www.wikidata.org/wiki/Q6400989#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Khau_Ph%E1%BA%A1.jpg",
+    "reviewedAt": null
+  },
+  "giao-xu-bac-trach": {
+    "place": "https://www.wikidata.org/wiki/Q65171300",
+    "coordinates": "https://www.wikidata.org/wiki/Q65171300#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nha_tho_bac_trach_9.jpg",
+    "reviewedAt": null
+  },
+  "chua-ham-long": {
+    "place": "https://www.wikidata.org/wiki/Q66092478",
+    "coordinates": "https://www.wikidata.org/wiki/Q66092478#P625",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "hon-chen-temple": {
+    "place": "https://www.wikidata.org/wiki/Q66213453",
+    "coordinates": "https://www.wikidata.org/wiki/Q66213453#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:TempleHonChen.jpeg",
+    "reviewedAt": null
+  },
+  "bao-tang-van-hoa-sa-huynh": {
+    "place": "https://www.wikidata.org/wiki/Q6941009",
+    "coordinates": "https://www.wikidata.org/wiki/Q6941009#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Sa_Huynh_Museum,_Hoi_An.jpg",
+    "reviewedAt": null
+  },
+  "bao-tang-gom-su-mau-dich": {
+    "place": "https://www.wikidata.org/wiki/Q6941034",
+    "coordinates": "https://www.wikidata.org/wiki/Q6941034#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Museum_of_Trade_Ceramics,_2020-01_CN-02.jpg",
+    "reviewedAt": null
+  },
+  "lang-minh-mang": {
+    "place": "https://www.wikidata.org/wiki/Q7481070",
+    "coordinates": "https://www.wikidata.org/wiki/Q7481070#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_Minh_M%E1%BA%A1ng_-_Mausoleum_of_Emperor_Minh_M%E1%BA%A1ng_(2024)_-_img_05.jpg",
+    "reviewedAt": null
+  },
+  "lang-tu-duc": {
+    "place": "https://www.wikidata.org/wiki/Q7481171",
+    "coordinates": "https://www.wikidata.org/wiki/Q7481171#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:TuDucTombeau_06.jpg",
+    "reviewedAt": null
+  },
+  "vuon-quoc-gia-ben-en": {
+    "place": "https://www.wikidata.org/wiki/Q770339",
+    "coordinates": "https://www.wikidata.org/wiki/Q770339#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Lake_Song_Muc.jpg",
+    "reviewedAt": null
+  },
+  "cau-thuan-phuoc": {
+    "place": "https://www.wikidata.org/wiki/Q7798648",
+    "coordinates": "https://www.wikidata.org/wiki/Q7798648#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Thu%E1%BA%ADnPh%C6%B0%E1%BB%9Bc.jpg",
+    "reviewedAt": null
+  },
+  "cau-tran-thi-ly": {
+    "place": "https://www.wikidata.org/wiki/Q7833322",
+    "coordinates": "https://www.wikidata.org/wiki/Q7833322#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tr%E1%BA%A7n_Th%E1%BB%8B_L%C3%BD_Bridge_at_daytime.jpg",
+    "reviewedAt": null
+  },
+  "thien-vien-truc-lam-da-lat": {
+    "place": "https://www.wikidata.org/wiki/Q7847137",
+    "coordinates": "https://www.wikidata.org/wiki/Q7847137#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:A_rotating_ball_at_at_Truc_Lam_Monastery,_Da_Lat,_Vietnam.jpg",
+    "reviewedAt": null
+  },
+  "chua-tu-dam": {
+    "place": "https://www.wikidata.org/wiki/Q7850514",
+    "coordinates": "https://www.wikidata.org/wiki/Q7850514#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:2024_Hu%E1%BA%BF_-_Tu_Dam_Temple_(Ch%C3%B9a_T%E1%BB%AB_%C4%90%C3%A0m)_-_img_09.jpg",
+    "reviewedAt": null
+  },
+  "tuan-chau": {
+    "place": "https://www.wikidata.org/wiki/Q7857335",
+    "coordinates": "https://www.wikidata.org/wiki/Q7857335#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tu%E1%BA%A7n_Ch%C3%A2u.jpg",
+    "reviewedAt": null
+  },
+  "dinh-dinh-bang": {
+    "place": "https://www.wikidata.org/wiki/Q8079932",
+    "coordinates": "https://www.wikidata.org/wiki/Q8079932#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_B%E1%BA%A3ng_communal_house.JPG",
+    "reviewedAt": null
+  },
+  "evangelical-church-of-hoi-an": {
+    "place": "https://www.wikidata.org/wiki/Q89576998",
+    "coordinates": "https://www.wikidata.org/wiki/Q89576998#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Evangelical_Church,_2020-01_CN-03.jpg",
+    "reviewedAt": null
+  },
+  "cho-dong-ba": {
+    "place": "https://www.wikidata.org/wiki/Q97273263",
+    "coordinates": "https://www.wikidata.org/wiki/Q97273263#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dong_Ba_Market_(Hue)_-_Ch%E1%BB%A3_%C4%90%C3%B4ng_Ba_Hu%E1%BA%BF_(July_2024)_-_img_02.jpg",
+    "reviewedAt": null
+  },
+  "bao-tang-quang-trung": {
+    "place": "https://www.wikidata.org/wiki/Q98137184",
+    "coordinates": "https://www.wikidata.org/wiki/Q98137184#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_T%C3%A0ng_Quang_Trung.JPG",
+    "reviewedAt": null
+  },
+  "nha-hat-song-huong": {
+    "place": "https://www.wikidata.org/wiki/Q99472085",
+    "coordinates": "https://www.wikidata.org/wiki/Q99472085#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_h%C3%A1t_S%C3%B4ng_H%C6%B0%C6%A1ng_2.jpg",
+    "reviewedAt": null
+  },
+  "vietnam-contempory-art-theatre-lotus-water-puppet-center": {
+    "place": "https://www.wikidata.org/wiki/Q123262429",
+    "coordinates": "https://www.wikidata.org/wiki/Q123262429#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Lotus-Water-Puppet(1)-Hano%C3%AF.JPG",
+    "reviewedAt": null
+  },
+  "trung-trang-cave": {
+    "place": "https://www.wikidata.org/wiki/Q125957273",
+    "coordinates": "https://www.wikidata.org/wiki/Q125957273#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Trung_Trang_Cave,_C%C3%A1t_B%C3%A0_Island,_Vietnam,_20240130_1144_4267.jpg",
+    "reviewedAt": null
+  },
+  "hang-pygmy": {
+    "place": "https://www.wikidata.org/wiki/Q135275138",
+    "coordinates": "https://www.wikidata.org/wiki/Q135275138#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hang_Pygmy_Cave.webp",
+    "reviewedAt": null
+  },
+  "cai-be-church": {
+    "place": "https://www.wikidata.org/wiki/Q140723649",
+    "coordinates": "https://www.wikidata.org/wiki/Q140723649#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_C%C3%A1i_B%C3%A8.jpg",
+    "reviewedAt": null
+  },
+  "da-lat-post-office-tower": {
+    "place": "https://www.wikidata.org/wiki/Q140757494",
+    "coordinates": "https://www.wikidata.org/wiki/Q140757494#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Da_Lat_Post_Office_tower_07.jpg",
+    "reviewedAt": null
+  },
+  "tan-ky-old-house": {
+    "place": "https://www.wikidata.org/wiki/Q140915999",
+    "coordinates": "https://www.wikidata.org/wiki/Q140915999#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hoi_An_-_Tan_Ky_Old_House.jpg",
+    "reviewedAt": null
+  },
+  "indrapura": {
+    "place": "https://www.wikidata.org/wiki/Q3798365",
+    "coordinates": "https://www.wikidata.org/wiki/Q3798365#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_%C4%90%E1%BB%93ng_D%C6%B0%C6%A1ng_2.jpg",
+    "reviewedAt": null
+  },
+  "pu-si-lung": {
+    "place": "https://www.wikidata.org/wiki/Q7188263",
+    "coordinates": "https://www.wikidata.org/wiki/Q7188263#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Pusilung_summit.jpg",
+    "reviewedAt": null
   }
 }

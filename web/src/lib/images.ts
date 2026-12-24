@@ -19,6 +19,7 @@ const BY_TAG: [string, Illustration][] = [
 
 export function illustrationFor(p: Pick<PlaceSummary, 'name' | 'category' | 'tags'>): Illustration {
   if (p.category === 'cafe') return 'coffee';
+  if (p.category === 'stay') return 'cityview';
   if (/^cầu\s/i.test(p.name)) return 'bridge';
   if (p.category === 'food') return BY_TAG.find(([t, i]) => p.tags.includes(t) && ['dessert', 'streetfood', 'market'].includes(i))?.[1] ?? 'pho';
   const hit = BY_TAG.find(([t]) => p.tags.includes(t));

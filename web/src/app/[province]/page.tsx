@@ -59,7 +59,7 @@ export default async function ProvincePage({ params, searchParams }: { params: P
       <Hero
         eyebrow={province.type === 'city' ? 'Thành phố' : 'Tỉnh'}
         title={<>Ăn gì, chơi gì ở {province.name}?</>}
-        subtitle={province.placeCount ? `${province.placeCount} địa điểm ăn uống, cà phê, du lịch và vui chơi đang có trên bản đồ.` : 'Chưa có địa điểm nào – dữ liệu sẽ được bổ sung dần.'}
+        subtitle={province.placeCount ? `${province.placeCount} địa điểm ăn uống, cà phê, du lịch, vui chơi và lưu trú đang có trên bản đồ.` : 'Chưa có địa điểm nào – dữ liệu sẽ được bổ sung dần.'}
         stats={meta.categories.filter((c) => province.byCategory[c.id]).map((c) => ({ label: c.label, value: province.byCategory[c.id]! }))}
       >
         {province.placeCount > 0 && <IntentGrid province={province.slug} photos={intentPhotos} />}

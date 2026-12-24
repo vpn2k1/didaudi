@@ -1,6 +1,6 @@
 // Kiểu dữ liệu khớp với API backend (be/src/providers/PlaceProvider.ts)
 
-export type Category = 'food' | 'cafe' | 'sight' | 'fun';
+export type Category = 'food' | 'cafe' | 'sight' | 'fun' | 'stay';
 export type OpenStatus = 'open' | 'closed' | 'unknown';
 export type VerificationStatus = 'unverified' | 'coordinates_checked' | 'verified';
 export type SortMode = 'relevance' | 'distance' | 'rating';

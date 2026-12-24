@@ -6,7 +6,7 @@ import { publicEnv } from '@/config/env';
 import type { Category, LatLng, PlaceSummary } from '@/lib/types';
 
 type GL = typeof import('maplibre-gl');
-const ICON: Record<Category, string> = { food: '🍜', cafe: '☕', sight: '🏛️', fun: '🎡' };
+const ICON: Record<Category, string> = { food: '🍜', cafe: '☕', sight: '🏛️', fun: '🎡', stay: '🛏️' };
 
 async function loadGL(): Promise<{ gl: GL; style: string }> {
   if (publicEnv.mapProvider === 'mapbox') {

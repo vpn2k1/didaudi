@@ -49,9 +49,11 @@ const INCLUDED_TYPE: Record<Category, string> = {
   cafe: 'cafe',
   sight: 'tourist_attraction',
   fun: 'amusement_park',
+  stay: 'lodging',
 };
 
 const CATEGORY_BY_TYPE: [RegExp, Category][] = [
+  [/hotel|lodging|motel|hostel|guest_house|bed_and_breakfast|campground|cottage/, 'stay'],
   [/cafe|coffee|tea_house/, 'cafe'],
   [/restaurant|food|bakery|meal|bar$|pub/, 'food'],
   [/amusement|zoo|aquarium|water_park|bowling|movie|night_club|park$/, 'fun'],

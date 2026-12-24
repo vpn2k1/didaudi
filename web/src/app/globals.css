@@ -30,6 +30,7 @@
   --color-cafe: #8a5a3b;
   --color-sight: #2f6fb3;
   --color-fun: #8a4fbf;
+  --color-stay: #1f7a70;
 
   --color-ok: #23804a;
   --color-warn: #a36a00;
@@ -94,6 +95,7 @@ body {
 .map-marker[data-category='cafe'] { background: var(--color-cafe); }
 .map-marker[data-category='sight'] { background: var(--color-sight); }
 .map-marker[data-category='fun'] { background: var(--color-fun); }
+.map-marker[data-category='stay'] { background: var(--color-stay); }
 .map-marker[data-numbered='true'] {
   width: 36px;
   height: 36px;

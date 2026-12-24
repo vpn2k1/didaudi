@@ -1,6 +1,6 @@
 # Tìm và biên tập dữ liệu địa điểm
 
-Danh bạ trong `be/data/places.json` là dữ liệu minh họa đã được chọn thủ công, **chưa đầy đủ**. Có 140 địa điểm thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá, giờ mở cửa hoặc đánh giá.
+Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công và 3.385 địa điểm nhập từ nguồn mở (24/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá, giờ mở cửa hoặc đánh giá.
 
 ## Tìm theo tên và tỉnh
 
@@ -16,6 +16,21 @@ node be/scripts/discover-wikidata-places.mjs --summary
 Lệnh tìm ứng viên đọc [Wikidata Query Service](https://query.wikidata.org/), lấy QID, tên, tọa độ `P625`, ảnh `P18` và loại `P31`, rồi đối chiếu với [ranh giới 34 tỉnh](https://github.com/thanglequoc/vietnamese-provinces-database) (MIT). Kết quả là **gợi ý biên tập**, không phải xác nhận địa điểm. Ảnh `P18` đôi khi là ảnh minh họa hoặc nhầm đối tượng; tọa độ có thể là tâm vùng rộng, nằm trên biên giới hoặc sai. Bản snapshot ứng viên tại `be/data/wikidata-discovery.json` giúp tái hiện đợt chọn hiện tại (một phần đã được nhập sau khi rà); làm mới bằng `--output=<path>` sau khi xem trước. Không đưa snapshot thẳng vào runtime.
 
 Danh sách QID được chọn ở `be/scripts/import-reviewed-wikidata.mjs` và một số địa danh bổ sung ở `be/scripts/curate-province-landmarks.mjs`. Chạy không tham số để xem trước; `--apply` mới ghi `places.json`, `photos.json`, `place-sources.json`. Import lấy tác giả, giấy phép, URL ảnh và thumbnail qua [Wikimedia Commons API](https://www.mediawiki.org/wiki/API:Imageinfo). Ảnh được ghi công bên dưới ảnh trên giao diện. Với mỗi mục mới, kiểm tra tên và đối tượng trong ảnh, tỉnh hiện hành, trùng địa điểm và giấy phép; giữ link nguồn ở `place-sources.json`. Xem thêm [skill biên tập](../skills/curate-places/SKILL.md).
+
+## Nhập hàng loạt từ OpenStreetMap và Wikidata
+
+```bash
+node be/scripts/import-open-data.mjs --cache=/tmp/didaudi-import            # tải, chọn lọc, chỉ xem trước
+node be/scripts/import-open-data.mjs --cache=/tmp/didaudi-import --apply    # ghi vào be/data
+node be/scripts/assign-topic-photos.mjs --cache=/tmp/didaudi-import --apply  # ảnh món, đồ uống minh họa cho quán chưa có ảnh
+npm --prefix be run db:local                                                # nạp D1 trên máy
+```
+
+Script lấy quán ăn, cà phê, lưu trú, điểm tham quan và vui chơi có tên trên OSM, giữ nơi nhiều thông tin nhất theo giới hạn mỗi tỉnh, bỏ trùng và tên chung chung. Ảnh chỉ lấy từ file Commons gắn với chính địa điểm đó. Trước `--apply`, xem ảnh và tên trong `selected.json`, ghi mục sai vào `be/data/import-exclusions.json`. Script chỉ thêm mới, không sửa bản ghi cũ, không nhập giá và giờ mở cửa.
+
+Ảnh món lấy từ bộ đã duyệt tay `be/data/topic-photos.json` (156 ảnh, 29 nhóm món và đồ uống), lưu với `match: topic` và giao diện ghi "Ảnh minh họa món". Quán không rõ món giữ ảnh vẽ.
+
+Dữ liệu OSM theo giấy phép [ODbL](https://opendatacommons.org/licenses/odbl/): phải ghi công, và nếu phân phối công khai bộ dữ liệu này thì phần lấy từ OSM cũng phải theo ODbL.
 
 ## API và mạng xã hội
 

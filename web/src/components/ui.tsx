@@ -6,6 +6,7 @@ export const CATEGORY_STYLE: Record<Category, { text: string; soft: string; cove
   cafe: { text: 'text-cafe', soft: 'bg-cafe/10', cover: 'from-[#c99a6b] via-[#a8754d] to-[#7a4f32]', ring: 'ring-cafe/30' },
   sight: { text: 'text-sight', soft: 'bg-sight/10', cover: 'from-[#5aa7e6] via-[#3d85cc] to-[#245f9e]', ring: 'ring-sight/30' },
   fun: { text: 'text-fun', soft: 'bg-fun/10', cover: 'from-[#c08bf0] via-[#9d62d9] to-[#7340b0]', ring: 'ring-fun/30' },
+  stay: { text: 'text-stay', soft: 'bg-stay/10', cover: 'from-[#4fb3a5] via-[#2f9186] to-[#1c6b63]', ring: 'ring-stay/30' },
 };
 
 /** "Ảnh bìa" minh họa theo danh mục – dùng khi chưa có ảnh được phép sử dụng. */

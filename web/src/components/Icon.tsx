@@ -9,6 +9,7 @@ const PATHS = {
   cafe: ['M10 2v2', 'M14 2v2', 'M6 2v2', 'M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1'],
   sight: ['M3 22h18', 'M6 18v-7', 'M10 18v-7', 'M14 18v-7', 'M18 18v-7', 'M12 2 20 7H4Z'],
   fun: ['M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z', 'M13 5v2', 'M13 17v2', 'M13 11v2'],
+  stay: ['M2 4v16', 'M2 8h18a2 2 0 0 1 2 2v10', 'M2 17h20', 'M6 8v9'],
   star: ['M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z'],
   clock: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'M12 6v6l4 2'],
   navigation: ['M3 11 22 2l-9 19-2-8Z'],
@@ -37,4 +38,4 @@ export function Icon({ name, className = 'size-4', strokeWidth = 2 }: { name: Ic
   );
 }
 
-export const CATEGORY_ICON: Record<Category, IconName> = { food: 'food', cafe: 'cafe', sight: 'sight', fun: 'fun' };
+export const CATEGORY_ICON: Record<Category, IconName> = { food: 'food', cafe: 'cafe', sight: 'sight', fun: 'fun', stay: 'stay' };

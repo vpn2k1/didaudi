@@ -5,7 +5,7 @@ import type { Category } from './types';
 
 export const api = () => serverApi(backendUrl());
 
-const CATEGORIES: Category[] = ['food', 'cafe', 'sight', 'fun'];
+const CATEGORIES: Category[] = ['food', 'cafe', 'sight', 'fun', 'stay'];
 
 /** Đọc ?q=&category= an toàn từ URL. */
 export function readExploreQuery(sp: Record<string, string | string[] | undefined>) {
