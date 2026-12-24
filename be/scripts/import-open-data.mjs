@@ -3,8 +3,9 @@
 //   node be/scripts/import-open-data.mjs --cache=<thư mục> --apply         -> ghi places.json, photos.json, place-sources.json
 // Duyệt ảnh và tên trước khi --apply, ghi mục sai vào data/import-exclusions.json. Chỉ thêm mới, không sửa bản ghi cũ. Tải lại từ đầu: xóa thư mục cache.
 // Không nhập giá và giờ mở cửa: hai nguồn này không đủ để coi là đã kiểm chứng.
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { assignIds, clean, core, dataUrl, FUN_NAME, provinceFor, readData, sameSpot, SIGHT_NAME, SIGHT_TAG, spotOf, TAG_BY_NAME, usableName, VI, writeJson } from './place-import.mjs';
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const cache = arg('cache');
@@ -14,16 +15,6 @@ await mkdir(cache, { recursive: true });
 
 const UA = 'DiDauVietNam/0.5 (open data import)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const dataUrl = (name) => new URL(`../data/${name}`, import.meta.url);
-const readData = async (name) => JSON.parse(await readFile(dataUrl(name), 'utf8'));
-async function writeJson(path, value) {
-  const target = path instanceof URL ? path : new URL(`file://${path}`);
-  const tmp = new URL(`${target.href}.tmp`);
-  await writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`);
-  await rename(tmp, target);
-}
-const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-
 async function getJson(url, init = {}, tries = 4) {
   for (let i = 1; ; i++) {
     const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...init.headers }, signal: AbortSignal.timeout(90_000) }).catch((e) => ({ ok: false, status: e.message }));
@@ -79,32 +70,7 @@ const boundaries = await cached('boundaries.json', async () => {
 });
 const missing = provinces.filter((p) => !boundaries.some((b) => b.slug === p.slug));
 if (missing.length) throw new Error(`Thiếu ranh giới: ${missing.map((p) => p.slug)}`);
-function inRing(lon, lat, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-const provinceFor = (lon, lat) =>
-  boundaries.find(
-    ({ bbox, polygons }) =>
-      !(bbox && (lon < bbox[0] || lat < bbox[1] || lon > bbox[2] || lat > bbox[3])) && polygons.some(([outer, ...holes]) => inRing(lon, lat, outer) && !holes.some((h) => inRing(lon, lat, h))),
-  )?.slug;
-
 // ---- Phân loại ----
-const TAG_BY_NAME = [
-  [/\bphở/iu, 'pho'], [/bún chả/iu, 'bun-cha'], [/bún đậu/iu, 'bun-dau'], [/\bbún/iu, 'bun'], [/miến/iu, 'mien'], [/chả cá/iu, 'cha-ca'], [/bánh mì|banh mi/iu, 'banh-mi'],
-  [/bánh cuốn/iu, 'banh-cuon'], [/bánh xèo/iu, 'banh-xeo'], [/mì quảng/iu, 'mi-quang'], [/(^|\s)xôi/iu, 'xoi'], [/(^|\s)chè(\s|$)/iu, 'che'], [/(^|\s)kem(\s|$)|ice cream|gelato/iu, 'kem'],
-  [/bia hơi|beer|(^|\s)bia(\s|$)/iu, 'bia'], [/hải sản|seafood/iu, 'hai-san'], [/lẩu|nướng|bbq|hotpot/iu, 'lau-nuong'], [/(^|\s)chay(\s|$)|vegan|vegetarian/iu, 'mon-chay'],
-];
-const SIGHT_TAG = [
-  [/^(chùa|đền|miếu|đình|nhà thờ|thánh thất|tịnh xá|thiền viện|giáo xứ|phủ)\s/iu, 'tam-linh'], [/^bảo tàng|museum/iu, 'bao-tang'], [/^(hồ|đầm)\s/iu, 'ho'], [/^(bãi|biển|vịnh|đảo|hòn|mũi)\s|beach/iu, 'bien'],
-  [/^(núi|đèo|đỉnh)\s/iu, 'nui'], [/^(hang|động)\s|cave/iu, 'hang-dong'], [/^(thác|suối|vườn quốc gia|khu bảo tồn|rừng)\s|waterfall/iu, 'thien-nhien'], [/^chợ\s|market/iu, 'cho'], [/^(làng|bản)\s/iu, 'van-hoa'],
-  [/^công viên|park$/iu, 'cong-vien'], [/di tích|thành cổ|lăng|tháp|địa đạo|tượng đài|khu lưu niệm|nhà tù/iu, 'lich-su'],
-];
 const STAY_TAG = { hotel: 'khach-san', guest_house: 'nha-nghi', motel: 'nha-nghi', hostel: 'hostel', resort: 'resort', chalet: 'homestay', apartment: 'can-ho', camp_site: 'cam-trai' };
 const FUN = /^(zoo|theme_park|aquarium|water_park|amusement_arcade|bowling_alley|cinema|theatre)$/;
 const unique = (list) => [...new Set(list)].slice(0, 6);
@@ -140,17 +106,6 @@ function classify(kind, t, name) {
   return { category: 'sight', tags };
 }
 
-// Tên chung chung ("Nhà nghỉ", "Quán cơm") không giúp người dùng tìm được đúng chỗ
-const GENERIC = new Set('nha nghi|khach san|nha hang|quan an|quan com|com|pho|bun|cafe|ca phe|coffee|quan cafe|quan nuoc|restaurant|hotel|guest house|homestay|hostel|motel|resort|bar|com binh dan|com pho|bun pho|an sang|nha khach|cho|chua|den|mieu|dinh|nha tho|tuong dai|dai tuong niem|dai liet si|tuong dai liet si|nghia trang liet si|nghia trang|viewpoint|view point|view|beach|bai bien|cave|waterfall|thac|market|statue|temple|pagoda|museum|bao tang|food|street food|com nha|tra sua|quan nhau|quan oc|lau|banh mi|hai san|com ga|bun cha|bun bo|bun bo hue|pho bo|cong|cong chao|bia hoi|tra da|cong chinh|cua hau|cau treo|bai lua trai|indoor market|camping|bungalow|villa|apartment'.split('|'));
-function usableName(name) {
-  if (name.length < 3 || name.length > 80 || !/\p{Script=Latin}{2}/u.test(name)) return false;
-  if (/[\p{Script=Han}\p{Script=Cyrillic}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}]/u.test(name)) return false;
-  if (/đóng cửa|closed|blocked|sex|massage|\btest\b|công ty|cty|tổ chức sự kiện|tiệc cưới|phòng trọ|liệt s[iĩỹ]|tổ quốc ghi công|nhà bia|nhà riêng|nhà của tôi|siêu thị|department store|clothing|sales office|vòng xoay|ngã tư|ngã rẽ|bến xe|\.com|\.vn|nhà trọ|quán net|tiệm ảnh|văn phòng|\p{Extended_Pictographic}/iu.test(name)) return false;
-  return !GENERIC.has(norm(name));
-}
-const clean = (s) => s.replace(/\s+/g, ' ').trim();
-const VI = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/iu;
-
 function fromOsm(kind, e) {
   const t = e.tags;
   const name = clean(t['name:vi'] ?? t.name);
@@ -184,8 +139,6 @@ function fromOsm(kind, e) {
   return p;
 }
 
-const FUN_NAME = /rạp|cine|cgv|lotte|galaxy|nhà hát|theat|water|nước|park|công viên|world|land|vinwonders|zoo|safari|thảo cầm viên|aquarium|thủy cung|bowling|sân khấu|show|puppet|múa rối|khu du lịch|khu vui chơi|cáp treo/iu;
-const SIGHT_NAME = /^(chùa|đền|miếu|đình|nhà thờ|thánh thất|tu viện|thiền viện|tòa thánh|bảo tàng|hồ|đầm|bãi|biển|vịnh|đảo|hòn|mũi|cù lao|núi|đèo|đỉnh|đồi|hang|động|thác|suối|vườn|khu|rừng|chợ|làng|bản|công viên|di tích|thành|lăng|tháp|địa đạo|tượng|cột cờ|cổng|cửa|cầu|nhà cổ|nhà tù|dinh|phủ|hội quán|quảng trường|phố|đồng|đập|ghềnh|gành|cánh đồng|ruộng|sân chim|địa điểm \S+|mộ|đàn)\s\S{2}|(museum|falls|waterfall|cave|beach|village|garden|market|temple|pagoda|church|cathedral|lighthouse|park|lake|island|mountain|pass|tower|bridge|citadel|palace)$/iu;
 /** Loại nơi quá ít thông tin để người dùng nhận ra và kiểm tra lại được. */
 function worthKeeping(p) {
   if (p.category === 'fun') return FUN_NAME.test(p.name);
@@ -207,32 +160,13 @@ for (const r of wdRows) {
 }
 
 // ---- Gộp, bỏ trùng ----
-const km = (a, b) => {
-  const r = Math.PI / 180;
-  const x = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(x));
-};
 const places = await readData('places.json');
 const photos = await readData('photos.json');
 const sources = await readData('place-sources.json');
 const excluded = await readData('import-exclusions.json');
-const PREFIX = /^(khach san|nha nghi|nha hang|quan|cafe|ca phe|hotel|restaurant|homestay|khu du lich|danh thang|quan the danh thang|chua|den|bao tang|nui|ho|thac|hang|dong) /;
-const core = (name) => {
-  const n = norm(name.replace(/\(.*?\)/g, ''));
-  return n.replace(PREFIX, '') || n;
-};
-const kept = places.map((p) => ({ name: p.name, core: core(p.name), lat: p.latitude, lon: p.longitude, category: p.category }));
+const kept = places.map(spotOf);
 const known = new Set([...places.flatMap((p) => p.providerRefs.map((r) => r.providerPlaceId)), ...Object.values(sources).map((s) => s.place?.split('/').at(-1))]);
-// Cùng tên lõi: trùng trong 400 m (quán) hoặc 3 km (điểm tham quan lớn, tọa độ hai nguồn có thể lệch)
-const isDuplicate = (p) =>
-  known.has(p.key) ||
-  (p.wikidata && known.has(p.wikidata)) ||
-  kept.some((k) => {
-    if (Math.abs(k.lat - p.lat) > 0.03 || Math.abs(k.lon - p.lon) > 0.03) return false;
-    const c = core(p.name);
-    const same = k.core === c || (Math.min(k.core.length, c.length) >= 6 && (` ${k.core} `.includes(` ${c} `) || ` ${c} `.includes(` ${k.core} `)));
-    return same && km(k, p) < (/sight|fun/.test(p.category) && /sight|fun/.test(k.category) ? 3 : 0.4);
-  });
+const isDuplicate = (p) => known.has(p.key) || (p.wikidata && known.has(p.wikidata)) || kept.some((k) => sameSpot(k, p));
 
 const osmAll = Object.entries(raw).flatMap(([kind, list]) => list.map((e) => fromOsm(kind, e)).filter(Boolean));
 for (const p of osmAll) if (p.wikidata && wd.has(p.wikidata)) (p.commons ??= `File:${wd.get(p.wikidata).image}`), (p.description ??= wd.get(p.wikidata).description);
@@ -251,7 +185,7 @@ const count = {};
 const chain = {};
 const selected = [];
 for (const p of [...osmAll, ...wdAll].sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : 1))) {
-  p.provinceSlug = provinceFor(p.lon, p.lat);
+  p.provinceSlug = provinceFor(boundaries, p.lon, p.lat);
   // Đảo và bãi đá xa bờ (Hoàng Sa, Trường Sa): chưa có thông tin để người dùng tự đi
   if (!p.provinceSlug || p.key in excluded.places || p.lon > 110 || !worthKeeping(p)) continue;
   const slot = `${p.provinceSlug}/${p.category}`;
@@ -265,18 +199,13 @@ for (const p of [...osmAll, ...wdAll].sort((a, b) => b.score - a.score || (a.key
   if (localMarket) count[localMarket] = (count[localMarket] ?? 0) + 1;
   count[slot] = (count[slot] ?? 0) + 1;
   chain[brand] = (chain[brand] ?? 0) + 1;
-  kept.push({ name: p.name, core: core(p.name), lat: p.lat, lon: p.lon, category: p.category });
+  kept.push(spotOf(p));
   known.add(p.key).add(p.wikidata ?? p.key);
   selected.push(p);
 }
 
 // ---- Mã định danh ----
-const ids = new Set(places.flatMap((p) => [p.id, p.slug]));
-for (const p of selected) {
-  const base = norm(p.name).replaceAll(' ', '-').slice(0, 60).replace(/-+$/, '');
-  p.id = [base, `${base}-${p.provinceSlug}`.slice(0, 80), `${base}-${p.key.replace('/', '-').toLowerCase()}`].find((id) => id.length >= 2 && !ids.has(id));
-  ids.add(p.id);
-}
+assignIds(selected, places);
 
 // ---- Ảnh Commons ----
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';

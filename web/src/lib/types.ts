@@ -29,6 +29,8 @@ export interface PlaceSummary {
   priceMax: number | null;
   /** Mức giá ước tính 0–4 (0 miễn phí · 1 <100k · 2 100–300k · 3 300–700k · 4 >700k / người). */
   priceLevel: number | null;
+  /** Đơn vị, nguồn và ngày kiểm tra của priceMin/priceMax. */
+  priceInfo: { unit: 'person' | 'ticket' | 'night'; sourceUrl: string; checkedAt: string } | null;
   photo: Photo | null;
   rating: number | null;
   ratingCount: number | null;

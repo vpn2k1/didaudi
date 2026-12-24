@@ -92,6 +92,7 @@ export function toSummary(p: PlaceRecord, ctx: SearchContext, score = 0, reasons
     priceMin: p.priceMin ?? null,
     priceMax: p.priceMax ?? null,
     priceLevel: p.priceLevel ?? null,
+    priceInfo: p.priceInfo ?? null,
     photo: photoOf(ctx.photos?.[p.id]),
     rating: null,
     ratingCount: null,

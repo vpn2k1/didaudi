@@ -16,6 +16,8 @@ import { useUserLocation, type LocationStatus } from './useUserLocation';
 
 const RADII = [1, 2, 5, 10, 20];
 const PAGE_SIZE = 24;
+// Các loại nơi hợp chụp ảnh; API trả nơi có ít nhất một thẻ, nhận tối đa 10 thẻ
+const PHOTO_TAGS = 'song-ao,view-dep,di-san,lang-co,pho-di-bo,bien,nui,ho,thien-nhien,hang-dong';
 const VN_CENTER: LatLng = { lat: 16.2, lng: 106.3 };
 
 interface Props {
@@ -63,6 +65,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
   const debouncedQ = useDebounced(q.trim(), 350);
   const [category, setCategory] = useState<Category | null>(initialQuery?.category ?? null);
   const [cheap, setCheap] = useState(false);
+  const [photo, setPhoto] = useState(false);
   const [openNow, setOpenNow] = useState(false);
   const [sort, setSort] = useState<SortMode>('relevance');
   const [radius, setRadius] = useState(meta.defaultRadiusKm);
@@ -94,12 +97,13 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
       province: nearActive ? undefined : province?.slug,
       near: nearActive ? coarse(location.loc!) : undefined,
       radius: nearActive ? radius : undefined,
+      tags: photo ? PHOTO_TAGS : undefined,
       price: cheap ? 'cheap' : undefined,
       openNow: openNow ? '1' : undefined,
       sort: sort === 'distance' && !nearActive ? 'relevance' : sort,
       limit: PAGE_SIZE,
     }),
-    [debouncedQ, category, nearActive, location.loc, province?.slug, radius, cheap, openNow, sort],
+    [debouncedQ, category, nearActive, location.loc, province?.slug, radius, photo, cheap, openNow, sort],
   );
 
   // Tải trang 1 mỗi khi bộ lọc đổi; hủy request cũ để tránh kết quả lệch
@@ -167,7 +171,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
   const selectedPlace = items.find((p) => p.slug === selected) ?? null;
   const provider = data?.provider ?? meta.provider;
   const facets = data?.facets;
-  const hasFilters = !!(debouncedQ || category || cheap || openNow);
+  const hasFilters = !!(debouncedQ || category || photo || cheap || openNow);
   const featured = !hasFilters && !nearActive ? items.filter((p) => p.editorPick).slice(0, 6) : [];
   const provinceName = useCallback((slug: string | null) => provinces.find((p) => p.slug === slug)?.name, [provinces]);
 
@@ -288,6 +292,11 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
           {provider.capabilities.rating && (
             <Chip active={sort === 'rating'} onClick={() => setSort(sort === 'rating' ? 'relevance' : 'rating')}>
               <Icon name="star" /> Đánh giá cao
+            </Chip>
+          )}
+          {provider.id === 'local' && (
+            <Chip active={photo} onClick={() => setPhoto(!photo)}>
+              <Icon name="camera" /> Chụp ảnh
             </Chip>
           )}
           {(facets?.hasPriceData || cheap) && (

@@ -23,7 +23,7 @@ export const openingHoursSchema = z.object({
 export type OpeningHours = z.infer<typeof openingHoursSchema>;
 
 export const providerRefSchema = z.object({
-  provider: z.enum(['osm', 'google']),
+  provider: z.enum(['osm', 'google', 'overture']),
   providerPlaceId: z.string().min(1).max(300),
   label: z.string().max(200).nullish(),
 });
@@ -37,6 +37,13 @@ const vnd = z.number().int().min(0).max(100_000_000);
  * Dùng cho gợi ý theo ngân sách khi chưa có giá chính xác (priceMin/priceMax).
  */
 export const priceLevelSchema = z.number().int().min(0).max(4);
+/** Đi kèm bắt buộc với priceMin/priceMax: giá tính theo gì, công bố ở đâu, kiểm tra ngày nào. */
+export const priceInfoSchema = z.object({
+  unit: z.enum(['person', 'ticket', 'night']),
+  sourceUrl: z.string().url().regex(/^https?:\/\//i),
+  checkedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+export type PriceInfo = z.infer<typeof priceInfoSchema>;
 const optionalText = (max: number) =>
   z
     .string()
@@ -61,6 +68,7 @@ export const placeInputSchema = z
     priceMin: vnd.nullish().transform((v) => v ?? null),
     priceMax: vnd.nullish().transform((v) => v ?? null),
     priceLevel: priceLevelSchema.nullish().transform((v) => v ?? null),
+    priceInfo: priceInfoSchema.nullish().transform((v) => v ?? null),
     tags: z.array(z.string().regex(/^[a-z0-9-]+$/).max(40)).max(12).default([]),
     openingHours: openingHoursSchema.nullish().transform((v) => v ?? null),
     // Chỉ http(s) – chặn javascript:/data: URL (XSS khi render thành link)
@@ -87,6 +95,10 @@ export const placeInputSchema = z
   .refine((p) => p.priceMin == null || p.priceMax == null || p.priceMax >= p.priceMin, {
     message: 'Giá tối đa phải ≥ giá tối thiểu',
     path: ['priceMax'],
+  })
+  .refine((p) => (p.priceMin == null && p.priceMax == null) || p.priceInfo != null, {
+    message: 'Có giá thì phải có đơn vị, nguồn và ngày kiểm tra',
+    path: ['priceInfo'],
   });
 export type PlaceInput = z.infer<typeof placeInputSchema>;
 
@@ -106,6 +118,7 @@ export const placeRecordSchema = z.object({
   priceMin: vnd.nullish(),
   priceMax: vnd.nullish(),
   priceLevel: priceLevelSchema.nullish(),
+  priceInfo: priceInfoSchema.nullish(),
   tags: z.array(z.string()),
   openingHours: openingHoursSchema.nullish(),
   website: z.string().nullish(),

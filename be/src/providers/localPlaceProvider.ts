@@ -12,7 +12,7 @@ export class LocalPlaceProvider implements PlaceProvider {
   readonly info: ProviderInfo = {
     id: 'local',
     label: 'Dữ liệu nội bộ',
-    attribution: 'Nội dung do Đi Đâu Việt Nam biên tập · Dữ liệu địa điểm © OpenStreetMap contributors (ODbL), Wikidata',
+    attribution: 'Nội dung do Đi Đâu Việt Nam biên tập · Dữ liệu địa điểm © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Wikidata',
     attributionUrl: 'https://www.openstreetmap.org/copyright',
     capabilities: { rating: false, openingHours: true, requiresProviderMap: false, indexable: true },
   };

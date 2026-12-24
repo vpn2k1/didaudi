@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toQuery } from '@/lib/api';
-import { directionsUrl, formatPriceRange, isIndexablePlace, OPEN_STATUS_LABEL } from '@/lib/format';
+import { directionsUrl, formatPriceRange, isIndexablePlace, isPriceStale, OPEN_STATUS_LABEL } from '@/lib/format';
 import { applyUserLocation, coarse, formatDistance, haversineKm } from '@/lib/geo';
 import type { PlaceSummary } from '@/lib/types';
 
@@ -19,6 +19,7 @@ const place = (over: Partial<PlaceSummary>): PlaceSummary => ({
   priceMin: null,
   priceMax: null,
   priceLevel: null,
+  priceInfo: null,
   photo: null,
   rating: null,
   ratingCount: null,
@@ -67,9 +68,17 @@ describe('geo', () => {
 
 describe('format', () => {
   it('giá VND, ẩn khi không có dữ liệu', () => {
-    expect(formatPriceRange(null, null)).toBeNull();
-    expect(formatPriceRange(40000, 60000)?.replace(/\s/g, ' ')).toBe('40.000 ₫ – 60.000 ₫');
-    expect(formatPriceRange(null, 50000)?.replace(/\s/g, ' ')).toBe('Đến 50.000 ₫');
+    expect(formatPriceRange(place({}))).toBeNull();
+    expect(formatPriceRange(place({ priceMin: 40000, priceMax: 60000 }))?.replace(/\s/g, ' ')).toBe('40.000 ₫ – 60.000 ₫');
+    expect(formatPriceRange(place({ priceMax: 50000 }))?.replace(/\s/g, ' ')).toBe('Đến 50.000 ₫');
+    expect(formatPriceRange(place({ priceMin: 0, priceMax: 0 }))).toBe('Miễn phí');
+    expect(formatPriceRange(place({ priceMin: 90000, priceMax: 90000, priceInfo: { unit: 'ticket', sourceUrl: 'https://a.vn', checkedAt: '2026-12-24' } }))?.replace(/\s/g, ' ')).toBe('90.000 ₫ / vé');
+  });
+
+  it('báo giá cũ sau 180 ngày', () => {
+    const now = Date.parse('2026-12-24');
+    expect(isPriceStale('2026-12-01', now)).toBe(false);
+    expect(isPriceStale('2026-06-01', now)).toBe(true);
   });
 
   it('không hiển thị trạng thái mở cửa khi không biết', () => {

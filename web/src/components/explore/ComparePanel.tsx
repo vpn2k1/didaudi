@@ -9,7 +9,7 @@ import { PlaceImage } from '../PlaceImage';
 export function ComparePanel({ places, meta, onBack }: { places: PlaceSummary[]; meta: Pick<Meta, 'categories'>; onBack: () => void }) {
   const rows = (p: PlaceSummary): [string, string][] => [
     ['Loại hình', meta.categories.find((c) => c.id === p.category)?.label ?? '—'],
-    ['Giá', formatPriceRange(p.priceMin, p.priceMax) ?? (p.priceLevel != null ? `${formatPriceLevel(p.priceLevel)} · ước tính` : 'Chưa có dữ liệu')],
+    ['Giá', formatPriceRange(p) ?? (p.priceLevel != null ? `${formatPriceLevel(p.priceLevel)} · ước tính` : 'Chưa có dữ liệu')],
     ['Khoảng cách', p.distanceKm != null ? formatDistance(p.distanceKm) : '—'],
     ['Dữ liệu', p.isDemo ? 'Minh họa' : 'Đủ để so sánh'],
   ];

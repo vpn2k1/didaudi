@@ -1,6 +1,6 @@
 # Tìm và biên tập dữ liệu địa điểm
 
-Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công và 3.385 địa điểm nhập từ nguồn mở (24/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá, giờ mở cửa hoặc đánh giá.
+Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công, 3.374 từ OSM/Wikidata và 165 từ Overture Maps (24/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá khi chưa có nguồn chính thức (xem mục Giá), giờ mở cửa hoặc đánh giá.
 
 ## Tìm theo tên và tỉnh
 
@@ -29,6 +29,20 @@ npm --prefix be run db:local                                                # n�
 Script lấy quán ăn, cà phê, lưu trú, điểm tham quan và vui chơi có tên trên OSM, giữ nơi nhiều thông tin nhất theo giới hạn mỗi tỉnh, bỏ trùng và tên chung chung. Ảnh chỉ lấy từ file Commons gắn với chính địa điểm đó. Trước `--apply`, xem ảnh và tên trong `selected.json`, ghi mục sai vào `be/data/import-exclusions.json`. Script chỉ thêm mới, không sửa bản ghi cũ, không nhập giá và giờ mở cửa.
 
 Ảnh món lấy từ bộ đã duyệt tay `be/data/topic-photos.json` (156 ảnh, 29 nhóm món và đồ uống), lưu với `match: topic` và giao diện ghi "Ảnh minh họa món". Quán không rõ món giữ ảnh vẽ.
+
+## Nhập thêm từ Overture Maps
+
+```bash
+cd /tmp/didaudi-import && duckdb < <repo>/be/scripts/overture-export.sql     # cần DuckDB; tạo overture.json
+node be/scripts/import-overture.mjs --cache=/tmp/didaudi-import --provinces=da-nang,dien-bien          # chỉ xem trước
+node be/scripts/import-overture.mjs --cache=/tmp/didaudi-import --provinces=da-nang,dien-bien --apply  # ghi places.json
+```
+
+Thư mục cache phải có `boundaries.json` do `import-open-data.mjs` tạo. Quán và chỗ ở chỉ được nhận khi có số nhà, và gần đó có nơi khác cùng tên đường (loại các trang ghim sai tọa độ). Chỉ lưu số máy bàn và tổng đài, không lưu số di động. Điểm tham quan, vui chơi chỉ được nhập khi có trong mục `reviewed` của `import-exclusions.json`; mục sai ghi vào `places` của file đó. Giấy phép: [CDLA Permissive 2.0, Apache 2.0 hoặc CC0](https://docs.overturemaps.org/guides/places) theo từng bản ghi.
+
+## Giá
+
+`priceMin`/`priceMax` chỉ được điền kèm `priceInfo`: `unit` (`person`, `ticket`, `night`), `sourceUrl` (nơi công bố chính thức) và `checkedAt`. Test chặn giá thiếu nguồn; web báo "giá có thể đã đổi" sau 180 ngày. Không ghi giá từ blog, Booking, Agoda hay Google Maps.
 
 Dữ liệu OSM theo giấy phép [ODbL](https://opendatacommons.org/licenses/odbl/): phải ghi công, và nếu phân phối công khai bộ dữ liệu này thì phần lấy từ OSM cũng phải theo ODbL.
 

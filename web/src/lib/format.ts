@@ -2,11 +2,17 @@ import type { OpenStatus, PlaceSummary, VerificationStatus } from './types';
 
 const vnd = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
 
-export function formatPriceRange(min: number | null, max: number | null): string | null {
+const PRICE_UNIT = { person: 'người', ticket: 'vé', night: 'đêm' };
+export function formatPriceRange({ priceMin: min, priceMax: max, priceInfo }: Pick<PlaceSummary, 'priceMin' | 'priceMax' | 'priceInfo'>): string | null {
   if (min == null && max == null) return null;
-  if (min != null && max != null) return min === max ? vnd.format(min) : `${vnd.format(min)} – ${vnd.format(max)}`;
-  return min != null ? `Từ ${vnd.format(min)}` : `Đến ${vnd.format(max!)}`;
+  if (min === 0 && max === 0) return 'Miễn phí';
+  const unit = priceInfo ? ` / ${PRICE_UNIT[priceInfo.unit]}` : '';
+  if (min != null && max != null) return (min === max ? vnd.format(min) : `${vnd.format(min)} – ${vnd.format(max)}`) + unit;
+  return (min != null ? `Từ ${vnd.format(min)}` : `Đến ${vnd.format(max!)}`) + unit;
 }
+
+/** Quá 180 ngày chưa kiểm tra lại thì phải báo giá có thể đã đổi. */
+export const isPriceStale = (checkedAt: string, now = Date.now()) => now - Date.parse(checkedAt) > 180 * 86_400_000;
 
 export const OPEN_STATUS_LABEL: Record<OpenStatus, string | null> = {
   open: 'Đang mở cửa',

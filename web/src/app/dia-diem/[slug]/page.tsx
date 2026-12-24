@@ -11,7 +11,7 @@ import { SeasonCallout, SeasonInfo } from '@/components/detail/Season';
 import { DemoBadge, Pill } from '@/components/ui';
 import { publicEnv } from '@/config/env';
 import { ApiError } from '@/lib/api';
-import { directionsUrl, formatDate, formatPriceLevel, formatPriceRange, isIndexablePlace, OPEN_STATUS_LABEL, VERIFICATION_LABEL, WEEKDAYS } from '@/lib/format';
+import { directionsUrl, formatDate, formatPriceLevel, formatPriceRange, isIndexablePlace, isPriceStale, OPEN_STATUS_LABEL, VERIFICATION_LABEL, WEEKDAYS } from '@/lib/format';
 import { api } from '@/lib/server';
 import { normalizeText } from '@/lib/text';
 
@@ -48,7 +48,7 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
   const [meta, provinces] = await Promise.all([client.meta(), client.provinces()]);
   const province = provinces.find((x) => x.slug === p.provinceSlug);
   const cat = meta.categories.find((c) => c.id === p.category);
-  const price = formatPriceRange(p.priceMin, p.priceMax);
+  const price = formatPriceRange(p);
   const open = OPEN_STATUS_LABEL[p.openStatus];
   const verification = VERIFICATION_LABEL[p.verificationStatus];
   const dir = directionsUrl(p);
@@ -65,7 +65,22 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
   const withProvince = p.address && province && !normalizeText(p.address).includes(normalizeText(province.name)) ? `${p.address}, ${province.name}` : p.address;
   if (withProvince) infoRows.push({ icon: 'pin', label: 'Địa chỉ', value: withProvince });
   if (p.mustTry) infoRows.push({ icon: 'sparkles', label: 'Nên thử', value: p.mustTry });
-  if (price) infoRows.push({ icon: 'tag', label: 'Khoảng giá', value: price });
+  if (price)
+    infoRows.push({
+      icon: 'tag',
+      label: 'Giá',
+      value: (
+        <>
+          {price}
+          {p.priceInfo && (
+            <span className="block text-xs text-muted">
+              <a href={p.priceInfo.sourceUrl} target="_blank" rel="noreferrer nofollow" className="underline">Nguồn giá</a> · kiểm tra {formatDate(p.priceInfo.checkedAt)}
+              {isPriceStale(p.priceInfo.checkedAt) && ' · giá có thể đã đổi'}
+            </span>
+          )}
+        </>
+      ),
+    });
   else if (p.priceLevel != null) infoRows.push({ icon: 'tag', label: 'Mức giá', value: <>{formatPriceLevel(p.priceLevel)}{p.priceLevel > 0 && ' / người'} <span className="text-muted">(ước tính, minh họa)</span></> });
   if (p.rating != null)
     infoRows.push({
@@ -75,6 +90,16 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
         <>
           {p.rating.toFixed(1)} {p.ratingCount != null && <span className="text-muted">({p.ratingCount} lượt, theo {provider.label})</span>}
         </>
+      ),
+    });
+  if (p.category === 'stay' && p.source === 'local')
+    infoRows.push({
+      icon: 'tag',
+      label: 'Giá phòng',
+      value: (
+        <a href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent([p.name, province?.name].filter(Boolean).join(', '))}`} target="_blank" rel="noreferrer nofollow" className="text-brand-700 underline">
+          Tìm trên Booking.com theo ngày bạn đi
+        </a>
       ),
     });
   if (p.website)

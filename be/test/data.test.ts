@@ -18,6 +18,10 @@ describe('be/data', () => {
     expect([...new Set(places.flatMap((p) => p.tags))].filter((t) => !taxonomy.tags[t])).toEqual([]);
   });
 
+  it('có giá thì phải có đơn vị, nguồn và ngày kiểm tra', () => {
+    expect(places.filter((p) => (p.priceMin != null || p.priceMax != null) && !p.priceInfo).map((p) => p.id)).toEqual([]);
+  });
+
   it('website chỉ là http(s)', () => {
     expect(places.filter((p) => p.website && !/^https?:\/\//i.test(p.website)).map((p) => p.id)).toEqual([]);
   });

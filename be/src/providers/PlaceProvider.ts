@@ -34,6 +34,8 @@ export interface PlaceSummary {
   priceMax: number | null;
   /** Mức giá ước tính 0–4 (xem priceLevelSchema). */
   priceLevel: number | null;
+  /** Đơn vị, nguồn và ngày kiểm tra của priceMin/priceMax. */
+  priceInfo: { unit: 'person' | 'ticket' | 'night'; sourceUrl: string; checkedAt: string } | null;
   /** Ảnh thật kèm ghi công; null = chưa có ảnh được phép dùng. */
   photo: { url: string; pageUrl: string; author: string; authorUrl?: string | null; authorAvatarUrl?: string | null; license: string; licenseUrl: string | null; match: 'place' | 'topic'; source: string } | null;
   rating: number | null;

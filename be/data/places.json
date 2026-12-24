@@ -2012,8 +2012,8 @@
     "address": "Huyền Trân Công Chúa, Đà Nẵng",
     "latitude": 16.0036,
     "longitude": 108.2635,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 40000,
+    "priceMax": 40000,
     "priceLevel": 1,
     "tags": [
       "nui",
@@ -2029,7 +2029,12 @@
       "match": "Ngũ Hành Sơn"
     },
     "createdAt": "2026-10-09T02:52:34Z",
-    "updatedAt": "2026-10-09T02:52:34Z"
+    "updatedAt": "2026-10-09T02:52:34Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "bao-tang-cham",
@@ -2043,8 +2048,8 @@
     "address": "2 đường 2 Tháng 9, Đà Nẵng",
     "latitude": 16.060196,
     "longitude": 108.223168,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 60000,
+    "priceMax": 60000,
     "priceLevel": 1,
     "tags": [
       "bao-tang",
@@ -2066,7 +2071,12 @@
       "match": "Điêu khắc Chăm|Chăm"
     },
     "createdAt": "2026-10-09T02:52:34Z",
-    "updatedAt": "2026-10-09T03:07:59.323Z"
+    "updatedAt": "2026-10-09T03:07:59.323Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "cho-han",
@@ -2117,8 +2127,8 @@
     "address": "Nguyễn Thị Minh Khai, Hội An, Đà Nẵng",
     "latitude": 15.877156,
     "longitude": 108.326023,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 80000,
+    "priceMax": 120000,
     "priceLevel": 1,
     "tags": [
       "di-san",
@@ -2140,7 +2150,12 @@
       "match": "Chùa Cầu|Lai Viễn"
     },
     "createdAt": "2026-10-09T02:52:34Z",
-    "updatedAt": "2026-10-09T03:08:23.761Z"
+    "updatedAt": "2026-10-09T03:08:23.761Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "ba-na-hills",
@@ -2154,8 +2169,8 @@
     "address": "Bà Nà, Đà Nẵng",
     "latitude": 15.9977,
     "longitude": 107.9884,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 650000,
+    "priceMax": 1000000,
     "priceLevel": 4,
     "tags": [
       "giai-tri",
@@ -2172,7 +2187,12 @@
       "radius": 3000
     },
     "createdAt": "2026-10-09T02:52:34Z",
-    "updatedAt": "2026-10-09T02:52:34Z"
+    "updatedAt": "2026-10-09T02:52:34Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "asia-park",
@@ -6895,8 +6915,8 @@
     "address": null,
     "latitude": 15.765577,
     "longitude": 108.122334,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 100000,
+    "priceMax": 150000,
     "priceLevel": null,
     "tags": [
       "lich-su"
@@ -6915,7 +6935,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "nom-nom-restaurant-cafe",
@@ -11439,8 +11464,8 @@
     "address": null,
     "latitude": 15.95242,
     "longitude": 108.52037,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 70000,
+    "priceMax": 70000,
     "priceLevel": null,
     "tags": [],
     "website": null,
@@ -11451,7 +11476,12 @@
     "editorPick": false,
     "providerRefs": [],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "thanh-dien-hai",
@@ -12576,38 +12606,6 @@
         "provider": "osm",
         "providerPlaceId": "node/12850785241",
         "label": "Santorini Coffee & Veggies"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "vietnam-daily-group",
-    "slug": "vietnam-daily-group",
-    "name": "Vietnam Daily Group",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "da-nang",
-    "area": null,
-    "address": "10 Đường An Thượng 29",
-    "latitude": 16.052335,
-    "longitude": 108.246104,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": "https://www.google.com/search?sca_esv=c6588870a110159b&authuser=0&sxsrf=AE3TifNdfgXLf7fnnhm604UBWFpsmu-RVg%3A1766843164336&kgmid=%2Fg%2F11wpl2nf1y&q=Vietnam%20Daily%20Cuisine&shndl=30&shem=ptotple&source=sh%2Fx%2Floc%2Fact%2Fm1%2F3&kgs=75a3ce5c165de3bf",
-    "phone": "0927 272 323",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/12853200250",
-        "label": "Vietnam Daily Group"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -14683,38 +14681,6 @@
     "updatedAt": "2026-12-24T11:04:29.705Z"
   },
   {
-    "id": "tinh-dau-loi-an",
-    "slug": "tinh-dau-loi-an",
-    "name": "Tinh Dầu Lợi An",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "tp-ho-chi-minh",
-    "area": null,
-    "address": "208/118 Hẻm 208 đường số 5",
-    "latitude": 10.801443,
-    "longitude": 106.60456,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": "https://tinhdauloian.com/",
-    "phone": "0563647521",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/11844397840",
-        "label": "Tinh Dầu Lợi An"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
     "id": "goi-du-du-thy-ty-tay-ninh-2",
     "slug": "goi-du-du-thy-ty-tay-ninh-2",
     "name": "Gỏi Đu Đủ Thy Ty Tây Ninh 2",
@@ -16530,38 +16496,6 @@
         "provider": "osm",
         "providerPlaceId": "node/13298319835",
         "label": "Quán Cơm Tấm Bún Thịt nướng Tín Nè"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "ca-studio-phong-thu-am-ha-dong",
-    "slug": "ca-studio-phong-thu-am-ha-dong",
-    "name": "Cá Studio - Phòng Thu Âm Hà Đông",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "ha-noi",
-    "area": null,
-    "address": "Số 4 , ngách 76 , Ngõ 146 Đường 19 Tháng 5 Ngõ 146 Đường 19 Tháng 5",
-    "latitude": 20.97448,
-    "longitude": 105.78397,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": "https://www.facebook.com/Castudiophongthuam/",
-    "phone": "+84 969862611",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/13328276406",
-        "label": "Cá Studio - Phòng Thu Âm Hà Đông"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -22126,8 +22060,8 @@
     "address": "78 Đường Lê Duẩn",
     "latitude": 16.07127,
     "longitude": 108.217745,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 20000,
+    "priceMax": 20000,
     "priceLevel": null,
     "tags": [
       "bao-tang"
@@ -22146,7 +22080,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "la-sinfonia-del-rey-hotel-spa",
@@ -24390,38 +24329,6 @@
     "updatedAt": "2026-12-24T11:04:29.705Z"
   },
   {
-    "id": "san-go-nguyen-kim",
-    "slug": "san-go-nguyen-kim",
-    "name": "Sàn gỗ Nguyễn Kim",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "ha-noi",
-    "area": null,
-    "address": "62 Đường Võ Chí Công",
-    "latitude": 21.049972,
-    "longitude": 105.805042,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": "https://sangonguyenkim.com",
-    "phone": "0909102111",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/12235167371",
-        "label": "Sàn gỗ Nguyễn Kim"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
     "id": "thong-dong-vegan-kitchen-cafe",
     "slug": "thong-dong-vegan-kitchen-cafe",
     "name": "Thong Dong Vegan Kitchen & Café",
@@ -26351,40 +26258,6 @@
         "provider": "osm",
         "providerPlaceId": "node/13805380101",
         "label": "Oh! My Kids Coffee"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "showroom-yen-sao-chim-nho",
-    "slug": "showroom-yen-sao-chim-nho",
-    "name": "Showroom Yen Sao Chim Nho",
-    "description": null,
-    "mustTry": null,
-    "category": "food",
-    "provinceSlug": "dong-thap",
-    "area": null,
-    "address": "82 Ngô Gia Tự",
-    "latitude": 10.34846,
-    "longitude": 106.33513,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [
-      "nha-hang"
-    ],
-    "website": "https://www.facebook.com/yensaochimnho",
-    "phone": "+84 386 086 971",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/13851303562",
-        "label": "Showroom Yen Sao Chim Nho"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -36914,40 +36787,6 @@
     "updatedAt": "2026-12-24T11:04:29.705Z"
   },
   {
-    "id": "ha-giang-majestic-tours-office",
-    "slug": "ha-giang-majestic-tours-office",
-    "name": "Ha Giang Majestic Tours Office",
-    "description": null,
-    "mustTry": null,
-    "category": "stay",
-    "provinceSlug": "ha-noi",
-    "area": null,
-    "address": "55 F1 Phố Bát Sứ",
-    "latitude": 21.033943,
-    "longitude": 105.847504,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [
-      "nha-nghi"
-    ],
-    "website": "https://hagiangmajestictours.com",
-    "phone": "84973734634",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/11729278869",
-        "label": "Ha Giang Majestic Tours Office"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
     "id": "tiem-ca-phe-mi-oi",
     "slug": "tiem-ca-phe-mi-oi",
     "name": "Tiệm Cà Phê Mị Ơi",
@@ -46812,40 +46651,6 @@
     "updatedAt": "2026-12-24T11:04:29.705Z"
   },
   {
-    "id": "karaoke-ruby",
-    "slug": "karaoke-ruby",
-    "name": "Karaoke Ruby",
-    "description": null,
-    "mustTry": null,
-    "category": "food",
-    "provinceSlug": "cao-bang",
-    "area": null,
-    "address": "212 Khu giữa Thị Trấn Nước Hai, Hoà An, Cao Băngf",
-    "latitude": 22.739442,
-    "longitude": 106.14884,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [
-      "bia"
-    ],
-    "website": null,
-    "phone": "0263860757",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/4537533889",
-        "label": "Karaoke Ruby"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
     "id": "hong-anh",
     "slug": "hong-anh",
     "name": "Hồng Anh",
@@ -47417,40 +47222,6 @@
         "provider": "osm",
         "providerPlaceId": "node/4868045021",
         "label": "Cafe Asia"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "nice-karaoke",
-    "slug": "nice-karaoke",
-    "name": "Nice Karaoke",
-    "description": null,
-    "mustTry": null,
-    "category": "food",
-    "provinceSlug": "hue",
-    "area": null,
-    "address": "27 Hai Bà Trưng",
-    "latitude": 16.460712,
-    "longitude": 107.589098,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [
-      "bia"
-    ],
-    "website": null,
-    "phone": "02343820413",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/4907824421",
-        "label": "Nice Karaoke"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -55995,38 +55766,6 @@
         "provider": "osm",
         "providerPlaceId": "node/14236588962",
         "label": "highland coffee"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "bai-xe-ngoc-han-doi-chu-mung-quan-co-vui",
-    "slug": "bai-xe-ngoc-han-doi-chu-mung-quan-co-vui",
-    "name": "Bãi Xe Ngọc Hân (Đồi Chú Mừng, Quán Cô Vui)",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "an-giang",
-    "area": null,
-    "address": "Đường tỉnh 949",
-    "latitude": 10.483493,
-    "longitude": 104.965307,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": null,
-    "phone": "0982513464",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/14455397382",
-        "label": "Bãi Xe Ngọc Hân (Đồi Chú Mừng, Quán Cô Vui)"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -70969,8 +70708,8 @@
     "address": null,
     "latitude": 16.101213,
     "longitude": 108.27551,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 35000,
+    "priceMax": 50000,
     "priceLevel": null,
     "tags": [
       "bao-tang"
@@ -70989,7 +70728,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "song-ngu-pisces-homestay",
@@ -72285,8 +72029,8 @@
     "address": "281 Đường Phan Bội Châu",
     "latitude": 15.579492,
     "longitude": 108.475813,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 0,
+    "priceMax": 0,
     "priceLevel": null,
     "tags": [
       "bao-tang"
@@ -72305,7 +72049,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "bao-tang-pleiku",
@@ -84382,8 +84131,8 @@
     "address": null,
     "latitude": 15.788845,
     "longitude": 108.410885,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 650000,
+    "priceMax": 650000,
     "priceLevel": null,
     "tags": [
       "giai-tri",
@@ -84403,7 +84152,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "bao-tang-lich-su-cau-hien-luong",
@@ -88544,38 +88298,6 @@
     "updatedAt": "2026-12-24T11:04:29.705Z"
   },
   {
-    "id": "cong-ty-co-phan-thao-duoc-cao-nguyen-kapl-herbes",
-    "slug": "cong-ty-co-phan-thao-duoc-cao-nguyen-kapl-herbes",
-    "name": "Cong Ty Co Phan Thao Duoc Cao Nguyen - Kapl herbes",
-    "description": null,
-    "mustTry": null,
-    "category": "cafe",
-    "provinceSlug": "tuyen-quang",
-    "area": null,
-    "address": "Nam Dam hamlet",
-    "latitude": 23.049269,
-    "longitude": 104.993102,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [],
-    "website": null,
-    "phone": "0974751698",
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/5566014721",
-        "label": "Cong Ty Co Phan Thao Duoc Cao Nguyen - Kapl herbes"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
     "id": "tien-s-house",
     "slug": "tien-s-house",
     "name": "Tien's House",
@@ -92461,8 +92183,8 @@
     "address": null,
     "latitude": 15.875061,
     "longitude": 108.339817,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 100000,
+    "priceMax": 100000,
     "priceLevel": null,
     "tags": [
       "giai-tri",
@@ -92482,7 +92204,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "hospital-cave",
@@ -93239,8 +92966,8 @@
     "address": null,
     "latitude": 15.864517,
     "longitude": 108.325302,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 35000,
+    "priceMax": 35000,
     "priceLevel": null,
     "tags": [
       "van-hoa"
@@ -93259,7 +92986,12 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "lang-tre-hun-xuan-lai",
@@ -101808,40 +101540,6 @@
         "provider": "osm",
         "providerPlaceId": "node/5371661323",
         "label": "Bánh Mì Bin Bin"
-      }
-    ],
-    "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
-  },
-  {
-    "id": "cua-hang-thuc-pham-mitracofood",
-    "slug": "cua-hang-thuc-pham-mitracofood",
-    "name": "Cửa Hàng Thực Phẩm MitracoFood",
-    "description": null,
-    "mustTry": null,
-    "category": "food",
-    "provinceSlug": "ha-tinh",
-    "area": null,
-    "address": "Xuân Diệu",
-    "latitude": 18.347373,
-    "longitude": 105.89618,
-    "priceMin": null,
-    "priceMax": null,
-    "priceLevel": null,
-    "tags": [
-      "nha-hang"
-    ],
-    "website": null,
-    "phone": null,
-    "verificationStatus": "unverified",
-    "publicationStatus": "published",
-    "isDemo": true,
-    "editorPick": false,
-    "providerRefs": [
-      {
-        "provider": "osm",
-        "providerPlaceId": "node/5371661324",
-        "label": "Cửa Hàng Thực Phẩm MitracoFood"
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
@@ -117508,8 +117206,8 @@
     "address": null,
     "latitude": 16.09265,
     "longitude": 108.143659,
-    "priceMin": null,
-    "priceMax": null,
+    "priceMin": 350000,
+    "priceMax": 400000,
     "priceLevel": null,
     "tags": [
       "giai-tri",
@@ -117529,6 +117227,5568 @@
       }
     ],
     "createdAt": "2026-12-24T11:04:29.705Z",
-    "updatedAt": "2026-12-24T11:04:29.705Z"
+    "updatedAt": "2026-12-24T11:04:29.705Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
+  },
+  {
+    "id": "rap-chieu-phim-le-do",
+    "slug": "rap-chieu-phim-le-do",
+    "name": "Rạp chiếu phim Lê Độ",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "46 Đường Trần Phú",
+    "latitude": 16.071243,
+    "longitude": 108.22385,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.facebook.com/danaffvn/?locale=vi_VN",
+    "phone": "02363822574",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "cac0b7a2-af70-46ad-9e65-425b0b4bc2f1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "metiz-cinema",
+    "slug": "metiz-cinema",
+    "name": "Metiz Cinema",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Tòa nhà Helio, 1 Đ. 2 Tháng 9",
+    "latitude": 16.036177,
+    "longitude": 108.224225,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://metiz.vn/",
+    "phone": "02363630689",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "97becc07-4d38-46c5-bd5e-80cb82bf0f63",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "bao-tang-hoi-an",
+    "slug": "bao-tang-hoi-an",
+    "name": "Bảo tàng Hội An",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "10b Trần Hưng Đạo",
+    "latitude": 15.880268,
+    "longitude": 108.329465,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bao-tang"
+    ],
+    "website": "https://www.facebook.com/1653071891399739",
+    "phone": "02353862367",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "115d4990-cf7a-4d59-ad81-44db7a5e14e8",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "rung-dua-cam-thanh",
+    "slug": "rung-dua-cam-thanh",
+    "name": "Rừng dừa Cẩm Thanh",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Thôn Vạn Lăng, xã Cẩm Thanh, TP Hội An",
+    "latitude": 15.877668,
+    "longitude": 108.372993,
+    "priceMin": 30000,
+    "priceMax": 30000,
+    "priceLevel": null,
+    "tags": [
+      "song-ao",
+      "thien-nhien"
+    ],
+    "website": "https://langduaxanh.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "0fa11f55-c266-4175-9817-41394f6cb1ed",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
+  },
+  {
+    "id": "cong-vien-apec-da-nang",
+    "slug": "cong-vien-apec-da-nang",
+    "name": "Công viên APEC Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": null,
+    "latitude": 16.057928,
+    "longitude": 108.223228,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "cong-vien"
+    ],
+    "website": "https://www.facebook.com/apec.park.danang.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8a3c5ffc-5751-463f-b83b-a03f81c2ac22",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-tho-hoa-my",
+    "slug": "nha-tho-hoa-my",
+    "name": "Nhà thờ Hòa Mỹ",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "246 Đường Tôn Đức Thắng",
+    "latitude": 16.0564,
+    "longitude": 108.17016,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/204478682960283",
+    "phone": "02363765504",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "72d6de8b-52c5-4d6b-a516-fbf9a28abf50",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lotte-cinema-da-nang-da-nang",
+    "slug": "lotte-cinema-da-nang-da-nang",
+    "name": "Lotte Cinema Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Lotte Mart, 06 đường Nại Nam",
+    "latitude": 16.03488,
+    "longitude": 108.229291,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.facebook.com/123468351150308",
+    "phone": "02363679668",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "08bd0011-6515-4e5c-a9c8-8b587856f35a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "chua-phap-bao",
+    "slug": "chua-phap-bao",
+    "name": "Chùa Pháp Bảo",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Phan Châu Trinh",
+    "latitude": 15.878591,
+    "longitude": 108.326916,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/377203789341502",
+    "phone": "02353862402",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "bac81d0f-60a0-4f64-8b9e-98ac9798f0ec",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-tho-noi-ha",
+    "slug": "nha-tho-noi-ha",
+    "name": "Nhà thờ Nội Hà",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "40 Đinh Tiên Hoàng",
+    "latitude": 16.075465,
+    "longitude": 108.211006,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/662011070482153",
+    "phone": "02363830690",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "0fdcee25-525a-4061-b1e2-b5191af00458",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khu-vui-choi-thieu-nhi-de-men",
+    "slug": "khu-vui-choi-thieu-nhi-de-men",
+    "name": "Khu vui chơi thiếu nhi Dế Mèn",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "432 Cửa Đại",
+    "latitude": 15.880702,
+    "longitude": 108.34354,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.facebook.com/463290850431080",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f2cdf95a-b09c-4720-83f3-ddef12534094",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cgv-vincom-da-nang",
+    "slug": "cgv-vincom-da-nang",
+    "name": "CGV Vincom Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Tầng 4 Trung tâm Thương Mại Vincom Đà Nẵng, Q, Ng. Quyền",
+    "latitude": 16.071071,
+    "longitude": 108.230627,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.facebook.com/105516188969679",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e39691fd-63f7-4f7d-bf8c-eb0414f6d761",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "chua-pho-da",
+    "slug": "chua-pho-da",
+    "name": "Chùa Phổ Đà",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "340 Đường Phan Châu Trinh",
+    "latitude": 16.05602,
+    "longitude": 108.218868,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/180528872078305",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e8d23499-20e2-4010-886b-246a9848bac3",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "dong-am-phu",
+    "slug": "dong-am-phu",
+    "name": "Động Âm Phủ",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Hòn Thủy Sơn",
+    "latitude": 16.003109,
+    "longitude": 108.264042,
+    "priceMin": 20000,
+    "priceMax": 20000,
+    "priceLevel": null,
+    "tags": [
+      "hang-dong"
+    ],
+    "website": "https://www.facebook.com/206958483181367",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "79926780-6229-46a3-880c-f73dc9acfad0",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
+  },
+  {
+    "id": "galaxy-cinex-aeon-mall-thanh-khe",
+    "slug": "galaxy-cinex-aeon-mall-thanh-khe",
+    "name": "Galaxy CineX AEON Mall Thanh Khê",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "46 Điện Biên Phủ",
+    "latitude": 16.066567,
+    "longitude": 108.204162,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.galaxycine.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d60b9f2a-97a5-4f82-90d6-726fa4b134a4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lang-co-loc-yen",
+    "slug": "lang-co-loc-yen",
+    "name": "Làng cổ Lộc Yên",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Tiên Cảnh",
+    "latitude": 15.456646,
+    "longitude": 108.303874,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "song-ao",
+      "van-hoa"
+    ],
+    "website": "https://www.facebook.com/233320886870605",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "aef9c7a9-8f4c-4164-9779-e6d7b495cd85",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cong-vien-thanh-binh",
+    "slug": "cong-vien-thanh-binh",
+    "name": "Công viên Thanh Bình",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "2/4, Ông Ích Khiêm",
+    "latitude": 16.079591,
+    "longitude": 108.211834,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "cong-vien"
+    ],
+    "website": "https://www.facebook.com/1727983387418306",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "61528e8f-4721-4a7f-866f-a9e7ce800363",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "bao-tang-van-hoa-dan-gian-hoi-an",
+    "slug": "bao-tang-van-hoa-dan-gian-hoi-an",
+    "name": "Bảo tàng Văn hóa Dân gian Hội An",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "33 Nguyễn Thái Học",
+    "latitude": 15.876591,
+    "longitude": 108.329864,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bao-tang"
+    ],
+    "website": null,
+    "phone": "02353910948",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e52e55fb-0c1d-49dc-b229-6cad6bfd9401",
+        "label": "Foursquare"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-tho-thanh-binh",
+    "slug": "nha-tho-thanh-binh",
+    "name": "Nhà thờ Thanh Bình",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "69 Đường Cao Thắng",
+    "latitude": 16.076412,
+    "longitude": 108.213127,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/104921673002785",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "9d360108-b757-4d64-929b-de4bd6d01c26",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ho-hong-khenh",
+    "slug": "ho-hong-khenh",
+    "name": "Hồ Hồng Khếnh",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "ĐỘI 1, XÃ THANH HƯNG, HUYỆN ĐIỆN BIÊN",
+    "latitude": 21.384061,
+    "longitude": 102.968368,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "ho"
+    ],
+    "website": "https://www.facebook.com/1613842228922700",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "efa37951-e665-4bff-bff7-b7b21b7a0315",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "the-heritage-show",
+    "slug": "the-heritage-show",
+    "name": "The Heritage Show",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "2 Vũ Văn Dũng",
+    "latitude": 16.05669,
+    "longitude": 108.233503,
+    "priceMin": 450000,
+    "priceMax": 550000,
+    "priceLevel": null,
+    "tags": [
+      "nghe-thuat"
+    ],
+    "website": "http://theheritageshow.com.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "06678312-af61-4504-8839-824caf096705",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z",
+    "priceInfo": {
+      "unit": "ticket",
+      "sourceUrl": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "checkedAt": "2026-12-24"
+    }
+  },
+  {
+    "id": "chua-ba-mu",
+    "slug": "chua-ba-mu",
+    "name": "Chùa Bà Mụ",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "675a Đ. Hai Bà Trưng",
+    "latitude": 15.878091,
+    "longitude": 108.32715,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "tam-linh"
+    ],
+    "website": "https://www.facebook.com/213669645809494",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "ba3de633-44f5-4317-bcb8-a3bfd3c8c233",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cau-nam-o",
+    "slug": "cau-nam-o",
+    "name": "Cầu Nam Ô",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Nguyễn văn cừ",
+    "latitude": 16.13382,
+    "longitude": 108.11961,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "kien-truc"
+    ],
+    "website": "https://www.facebook.com/1528489233884592",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "acc11baa-c857-4595-8ce4-a2b41600183b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "bai-bien-an-bang",
+    "slug": "bai-bien-an-bang",
+    "name": "Bãi biển An Bàng",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Lạc Long Quân",
+    "latitude": 15.910414,
+    "longitude": 108.339947,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bien"
+    ],
+    "website": "https://www.facebook.com/1670413749662921",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d44e8feb-31b9-4cbc-98e8-05b7d919ddfa",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "bai-tam-nam-o",
+    "slug": "bai-tam-nam-o",
+    "name": "Bãi tắm Nam Ô",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Đường Nguyễn Tất Thành",
+    "latitude": 16.109494,
+    "longitude": 108.132839,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bien"
+    ],
+    "website": "https://www.facebook.com/338925900128750",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "6e8c966e-cd8a-4673-92ba-d3e4b2c2397b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "thap-co-muong-luan",
+    "slug": "thap-co-muong-luan",
+    "name": "Tháp cổ Mường Luân",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": null,
+    "latitude": 21.252464,
+    "longitude": 103.375053,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lich-su",
+      "song-ao"
+    ],
+    "website": "https://www.facebook.com/444465212246650",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f02280bf-3df7-49f0-b1d3-012db5d017b8",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "rap-phim-dien-bien",
+    "slug": "rap-phim-dien-bien",
+    "name": "Rạp phim Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "fun",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "5 Đường Võ Nguyên Giáp",
+    "latitude": 21.38159,
+    "longitude": 103.015487,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "giai-tri"
+    ],
+    "website": "https://www.facebook.com/1665175293761574",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "6923a53f-f083-45c6-b32b-84bf7b866b8c",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "thanh-ban-phu",
+    "slug": "thanh-ban-phu",
+    "name": "Thành Bản Phủ",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": null,
+    "latitude": 21.316108,
+    "longitude": 103.010198,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lich-su",
+      "di-san"
+    ],
+    "website": "https://www.facebook.com/1289565031159156",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b3a507cb-1ad0-44cb-8cc2-035f3caa3eec",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cong-vien-noong-bua",
+    "slug": "cong-vien-noong-bua",
+    "name": "Công viên Noong Bua",
+    "description": null,
+    "mustTry": null,
+    "category": "sight",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Tổ 12 Phường Noong Bua - Điện Biên Phủ",
+    "latitude": 21.385435,
+    "longitude": 103.033949,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "cong-vien"
+    ],
+    "website": "https://www.facebook.com/311818429359829",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "23e0016d-77ac-4ec6-b372-61895af9b1a9",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "moc-garden-restaurant",
+    "slug": "moc-garden-restaurant",
+    "name": "Mộc Garden Restaurant",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "326 Lý Thường Kiệt",
+    "latitude": 15.883959,
+    "longitude": 108.327235,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://mocgardenhoian.com/",
+    "phone": "02353666100",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "0f10858b-aff7-44c7-9e79-60fc84c4ad7a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ttc-hotel-hoi-an",
+    "slug": "ttc-hotel-hoi-an",
+    "name": "TTC Hotel - Hội An",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "224-226 Lý Thái Tổ",
+    "latitude": 15.889045,
+    "longitude": 108.329195,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://ttchospitality.vn/ttc-hotel/TTC-HOTEL--HOI-AN",
+    "phone": "02353963666",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "ee676df1-4a04-4312-b0e9-f520bb73d7da",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "mi-quang-ba-vi",
+    "slug": "mi-quang-ba-vi",
+    "name": "Mì Quảng Bà Vị",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "166 Đường Lê Đình Dương",
+    "latitude": 16.062463,
+    "longitude": 108.216431,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mi-quang"
+    ],
+    "website": "http://miquangbavi.com/",
+    "phone": "02363540199",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "4e9470fc-7c22-477e-a75d-4f5b610a7f68",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "emm-hotel-hoi-an",
+    "slug": "emm-hotel-hoi-an",
+    "name": "ÊMM Hotel Hoi An",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "187 Lý Thường Kiệt",
+    "latitude": 15.88338,
+    "longitude": 108.3272,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.emmhotels.com/hoian",
+    "phone": "02356269999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "318e8166-44c7-4bcb-80f4-47b35bfe8063",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-3-big-nuong-lau-han-quoc",
+    "slug": "nha-hang-3-big-nuong-lau-han-quoc",
+    "name": "Nhà Hàng 3 Big - Nướng & Lẩu Hàn Quốc",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "134 Phan Châu Trinh",
+    "latitude": 16.063931,
+    "longitude": 108.219837,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lau-nuong"
+    ],
+    "website": "http://3big.vn/",
+    "phone": "02363569000",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c7ed3b6f-3b34-4ede-ab31-483bde996410",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "chicken-plus-nguyen-van-linh",
+    "slug": "chicken-plus-nguyen-van-linh",
+    "name": "Chicken Plus Nguyễn Văn Linh",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "163 Nguyễn Văn Linh",
+    "latitude": 16.060306,
+    "longitude": 108.214757,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://chickenplus.com.vn/",
+    "phone": "02363550515",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "74601acd-b833-4c69-9fba-c034470854b7",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "di-lusso-caffe-lounge",
+    "slug": "di-lusso-caffe-lounge",
+    "name": "Di lusso Caffè & Lounge",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "14 Đường Bạch Đằng",
+    "latitude": 16.081115,
+    "longitude": 108.223443,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.instagram.com/dilussodanang/",
+    "phone": "02363615555",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "dd380786-9cf1-4eb5-ad19-ed5d1933b299",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nhat-minh-hotel-and-apartment",
+    "slug": "nhat-minh-hotel-and-apartment",
+    "name": "Nhật Minh Hotel and Apartment",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Lot D1, Trần Bạch Đằng",
+    "latitude": 16.051577,
+    "longitude": 108.246937,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "can-ho"
+    ],
+    "website": "http://nhatminhhotel.vn/",
+    "phone": "02363636688",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "1a5ece7d-763c-4cc2-9880-4f266f11c9f4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "moodhoian-riverside-resort-spa-hoi-an",
+    "slug": "moodhoian-riverside-resort-spa-hoi-an",
+    "name": "moodhoian Riverside Resort & Spa - Hội An",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Tổ 1 Thôn Võng Nhi",
+    "latitude": 15.885212,
+    "longitude": 108.358947,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "resort"
+    ],
+    "website": "https://moodhoian.vn/",
+    "phone": "02353936999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "7fb16956-5dd5-4e99-aef8-a7964bd80017",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "orchidees-hotel",
+    "slug": "orchidees-hotel",
+    "name": "Orchidées Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "09 D. Đình Nghệ",
+    "latitude": 16.068926,
+    "longitude": 108.24416,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://orchideeshotel.com/",
+    "phone": "02366510888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f16b8525-b4b9-4866-881f-b72fca03ac61",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-capecia",
+    "slug": "khach-san-capecia",
+    "name": "Khách Sạn Capecia",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "10-12 Đường Phan Tôn",
+    "latitude": 16.052767,
+    "longitude": 108.246088,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.capeciadanang.com/",
+    "phone": "02363528686",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "ce35750f-1422-4b86-b131-b7a89054c95d",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "jollibee-ly-thai-to",
+    "slug": "jollibee-ly-thai-to",
+    "name": "Jollibee Lý Thái Tổ",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "254 Đống Đa, Thuận Phước, Hải Châu, Đà Nẵng, Việt Nam",
+    "latitude": 16.06611,
+    "longitude": 108.207593,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://jollibee.com.vn/storelocator/view/index/id/139/",
+    "phone": "02363913579",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f4c6ca1c-45d1-49f5-a471-d2c325efa54f",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "giong-cafe",
+    "slug": "giong-cafe",
+    "name": "Gióng Cafe",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "9 Nguyễn Thái Học",
+    "latitude": 15.876712,
+    "longitude": 108.330789,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://giong.cafe/",
+    "phone": "02353777109",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "3c171ba0-bb91-4955-95ef-8265058ddf03",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-anh-nguyet-da-nang",
+    "slug": "khach-san-anh-nguyet-da-nang",
+    "name": "Khách Sạn Ánh Nguyệt Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "08 Phan Đình Phùng",
+    "latitude": 16.070355,
+    "longitude": 108.223632,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.khachsananhnguyetdanang.com/",
+    "phone": "02363840111",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "1d4401ba-7972-46f4-af99-3c43747e2cfb",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "com-nieu-ba-ca-bong",
+    "slug": "com-nieu-ba-ca-bong",
+    "name": "Cơm Niêu Ba Cá Bống",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "112 Nguyễn Tri Phương",
+    "latitude": 16.062383,
+    "longitude": 108.204111,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://comnieunhado.vn/",
+    "phone": "02363655599",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "2f728968-7974-4a70-9c83-7e0abbc34e51",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-dong-duong-112",
+    "slug": "nha-hang-dong-duong-112",
+    "name": "Nhà Hàng Đông Dương 112",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "112 Đường Yên Bái",
+    "latitude": 16.065467,
+    "longitude": 108.222188,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://dongduongrestaurantdn.com.vn/",
+    "phone": "02363889567",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "28f5aaa5-0537-4ec6-805e-f5974ee2420f",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-sen-vang-da-nang",
+    "slug": "khach-san-sen-vang-da-nang",
+    "name": "Khách sạn Sen Vàng Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "173 Hồ Nghinh",
+    "latitude": 16.068238,
+    "longitude": 108.243226,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://senvanghotel.com/",
+    "phone": "02363943966",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "43b90e04-a6b7-4744-ba65-3d9f4d2755e1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ga-vang-hotel",
+    "slug": "ga-vang-hotel",
+    "name": "Gà Vàng Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "4 An Đồn 5",
+    "latitude": 16.072036,
+    "longitude": 108.238089,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://gavanghotel.com/",
+    "phone": "02363919293",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "083a51f1-dc24-47ca-a7c5-114e61456c8b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "golden-sun-hotel-da-nang",
+    "slug": "golden-sun-hotel-da-nang",
+    "name": "Golden Sun Hotel Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "97 Võ Văn Kiệt",
+    "latitude": 16.062766,
+    "longitude": 108.242023,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://goldensunhoteldn.com/",
+    "phone": "02363525555",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "1fe28303-231b-46df-86ad-cb5d94a149cc",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-thanh-van",
+    "slug": "khach-san-thanh-van",
+    "name": "Khách Sạn Thanh Vân",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "467 Hai Ba Trung",
+    "latitude": 15.887267,
+    "longitude": 108.328036,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.thanhvanhotel.com.vn",
+    "phone": "02353934934",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b45e353d-9b10-42a1-b542-16aa78b27aeb",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-prague",
+    "slug": "khach-san-prague",
+    "name": "Khách sạn Prague",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "75 D. Đình Nghệ",
+    "latitude": 16.068741,
+    "longitude": 108.241751,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://praguehoteldanang.vn/",
+    "phone": "02363530669",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "cd94bb6c-3314-46ee-8fa1-4506e12b4205",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tay-bac-hotel",
+    "slug": "tay-bac-hotel",
+    "name": "Tây Bắc Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "04 Hà Bổng",
+    "latitude": 16.06834,
+    "longitude": 108.244246,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://taybachotel.com/",
+    "phone": "02363943456",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "1c369135-215c-42fd-b04c-1f024968dcde",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "quan-chay-thuy",
+    "slug": "quan-chay-thuy",
+    "name": "Quán Chay Thúy",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "122 Hoàng Diệu",
+    "latitude": 16.063994,
+    "longitude": 108.21825,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mon-chay"
+    ],
+    "website": "http://quanchaythuy.com/",
+    "phone": "02363835662",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "be2a81a4-aaf1-471a-914d-a03dfdd5cac3",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-hong-phuc",
+    "slug": "nha-hang-hong-phuc",
+    "name": "Nhà Hàng Hồng Phúc",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "164-166 Nguyễn Tri Phương",
+    "latitude": 16.060046,
+    "longitude": 108.205399,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://comnieuhongphuc.com/",
+    "phone": "02363646992",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e6c9b813-28c3-4fe0-a30a-8f3d2621754e",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "my-quang-dai-loc",
+    "slug": "my-quang-dai-loc",
+    "name": "Mỳ Quảng Đại Lộc",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "29 Đường Trương Chí Cương",
+    "latitude": 16.031148,
+    "longitude": 108.225316,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mi-quang"
+    ],
+    "website": "https://myquangdailoc.vn/",
+    "phone": "02366277577",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "22421dfd-ff0f-4c19-bcda-c181acf12e35",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-dong-duong",
+    "slug": "nha-hang-dong-duong",
+    "name": "Nhà hàng Đông Dương",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "18 Trần Phú",
+    "latitude": 16.07875,
+    "longitude": 108.222898,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://dongduongrestaurantdn.com.vn/",
+    "phone": "02363889689",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "74d5380d-24fa-476c-b0fc-b5fb265f53b3",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "mi-quang-ba-lu",
+    "slug": "mi-quang-ba-lu",
+    "name": "Mì Quảng Bà Lữ",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "8 Kiệt 90 Nguyễn Văn Linh",
+    "latitude": 16.060648,
+    "longitude": 108.215391,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mi-quang"
+    ],
+    "website": null,
+    "phone": "02363652024",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "4dfbff96-5cea-4cf9-99a7-9cabf6e9d9f5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "kpub-vo-van-kiet-da-nang",
+    "slug": "kpub-vo-van-kiet-da-nang",
+    "name": "KPUB Võ Văn Kiệt Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "6 Đường Võ Văn Kiệt",
+    "latitude": 16.061944,
+    "longitude": 108.237069,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://kpub.com.vn/",
+    "phone": "02367300339",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a489e024-cdd6-412a-858d-87ad861d8654",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "baka-coffee-da-nang",
+    "slug": "baka-coffee-da-nang",
+    "name": "BaKa Coffee Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "42 Đường Phan Tứ",
+    "latitude": 16.04638,
+    "longitude": 108.246517,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://baka.vn/",
+    "phone": "02366544449",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b6e366ce-04f7-4cc3-9fb3-2566de49ffd4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "minh-truong-hotel-2-khach-san-ven-bien-da-nang",
+    "slug": "minh-truong-hotel-2-khach-san-ven-bien-da-nang",
+    "name": "Minh Trường Hotel 2 - Khách sạn ven biển Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "1001 Nguyễn Tất Thành",
+    "latitude": 16.072535,
+    "longitude": 108.190647,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.minhtruonghotel.vn/",
+    "phone": "02363988779",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "90c5595d-7929-4201-bade-0baa07663247",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ong-bau-ca-phe-nhan",
+    "slug": "ong-bau-ca-phe-nhan",
+    "name": "Ông Bầu - Cà phê nhân",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "223 Đường Ông Ích Khiêm",
+    "latitude": 16.069754,
+    "longitude": 108.214356,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://ongbaucoffee.com/",
+    "phone": "02363825882",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "aff1a422-58a3-4d8a-ace2-e01ed1f3297b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "courtyard-by-marriott-danang-han-river",
+    "slug": "courtyard-by-marriott-danang-han-river",
+    "name": "Courtyard by Marriott Danang Han River",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "58 Bạch Đằng",
+    "latitude": 16.07252,
+    "longitude": 108.224555,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.marriott.com/en-us/hotels/dader-marriott-executive-apartments-danang-han-river/overview/",
+    "phone": "02363937979",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "39b5a9eb-446b-46cf-bb33-663bf24fd5bd",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hilton-da-nang",
+    "slug": "hilton-da-nang",
+    "name": "Hilton Da Nang",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "50 Đường Bạch Đằng",
+    "latitude": 16.072697,
+    "longitude": 108.224334,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.hiltondanang.hilton.com/",
+    "phone": "02363874000",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "748873d9-5259-4815-a64d-5d6371e55594",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "anantara-hoi-an-resort",
+    "slug": "anantara-hoi-an-resort",
+    "name": "Anantara Hoi An Resort",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "1 Đường Phạm Hồng Thái",
+    "latitude": 15.87723,
+    "longitude": 108.336525,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "resort"
+    ],
+    "website": "https://www.anantara.com/en/hoi-an",
+    "phone": "02353914555",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a767a673-b703-4005-9ffb-3d8697dc6728",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "grand-mercure-danang",
+    "slug": "grand-mercure-danang",
+    "name": "Grand Mercure Danang",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Zone Of The Villas Of Green Island, Lot A1",
+    "latitude": 16.048361,
+    "longitude": 108.226733,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.grandmercuredanang.com/",
+    "phone": "02363797777",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "aae0e967-f3a7-424a-9a84-90801b3f835d",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "novotel-danang-premier-han-river",
+    "slug": "novotel-danang-premier-han-river",
+    "name": "Novotel Danang Premier Han River",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "36 Bạch Đằng",
+    "latitude": 16.077396,
+    "longitude": 108.22359,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.novotel-danang-premier.com/",
+    "phone": "02363929999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c8e87868-8c7d-486f-8d14-e1ff1cbeee86",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "pullman-danang-beach-resort",
+    "slug": "pullman-danang-beach-resort",
+    "name": "Pullman Danang Beach Resort",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "101 Đường Võ Nguyên Giáp",
+    "latitude": 16.040561,
+    "longitude": 108.250087,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "resort"
+    ],
+    "website": "http://www.pullman-danang.com/",
+    "phone": "02363958888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f9292d9e-3fe7-41c3-aad0-d140f029ab58",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "crowne-plaza-danang-city-centre-by-ihg",
+    "slug": "crowne-plaza-danang-city-centre-by-ihg",
+    "name": "Crowne Plaza Danang City Centre by IHG",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "17 Quang Trung",
+    "latitude": 16.074802,
+    "longitude": 108.222156,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.ihg.com/crowneplaza/hotels/us/en/da-nang/dadcc/hoteldetail?cm_mmc=YextLocal-_-CP-_-VN-_-DADCC",
+    "phone": "02367307999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "43e3f4bd-232e-4f8c-a6ff-0b8e5a9fc85f",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lantern-boutique-hoi-an",
+    "slug": "lantern-boutique-hoi-an",
+    "name": "Lantern Boutique Hoi An",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "330 Cửa Đại",
+    "latitude": 15.885148,
+    "longitude": 108.349198,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://lanternboutiquehoian.com/",
+    "phone": "02353923357",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "53c976c5-a687-4763-b435-57ccf35c14cb",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "wyndham-garden-hoi-an-cua-dai-beach",
+    "slug": "wyndham-garden-hoi-an-cua-dai-beach",
+    "name": "Wyndham Garden Hoi An Cua Dai Beach",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "19 Lạc Long Quân",
+    "latitude": 15.898595,
+    "longitude": 108.361306,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://wyndhamgardenhoian.com/",
+    "phone": "02353751888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a67c6a27-811a-4e49-a6e6-272d38f77d6a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "crowne-plaza-danang",
+    "slug": "crowne-plaza-danang",
+    "name": "Crowne Plaza Danang",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "8 Đường Võ Nguyên Giáp",
+    "latitude": 16.027331,
+    "longitude": 108.256498,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://crowneplazadanang.vn/",
+    "phone": "02363918888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b784387f-2d65-4163-9907-8066425b14b3",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "marriott",
+    "slug": "marriott",
+    "name": "Marriott",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "23 Truong Sa Street, Ngu Hanh Son Ward",
+    "latitude": 15.994068,
+    "longitude": 108.269244,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.instagram.com/danangmarriottnonnuocvillas",
+    "phone": "02363966888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f225eeea-8b58-4889-bc6b-bfda24b7834c",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "kfc-da-nang",
+    "slug": "kfc-da-nang",
+    "name": "KFC",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "21 Lê Duẩn",
+    "latitude": 16.071412,
+    "longitude": 108.221614,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "an-vat"
+    ],
+    "website": "http://kfcvietnam.com.vn/",
+    "phone": "02363221035",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "dce25fd9-766c-4697-ba93-3fd0f7368a8c",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lotteria-le-duan-da-nang",
+    "slug": "lotteria-le-duan-da-nang",
+    "name": "Lotteria Lê Duẩn Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "120 Nguyễn Thị Minh Khai",
+    "latitude": 16.07099,
+    "longitude": 108.218583,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "an-vat"
+    ],
+    "website": "http://www.lotteria.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "54513963-826a-4aa4-ad03-0744671921ae",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nen-danang",
+    "slug": "nen-danang",
+    "name": "Nén Danang",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "16 đường Mỹ Đa Tây 2",
+    "latitude": 16.034548,
+    "longitude": 108.239574,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://restaurantnen.com/nen-danang-restaurant/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "791d4953-f3c8-4885-bc79-88a1b3ffe2c1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "son-tra-retreat-garden-lounge-eatery",
+    "slug": "son-tra-retreat-garden-lounge-eatery",
+    "name": "Son Tra Retreat Garden Lounge & Eatery",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "11 Lê Văn Lương",
+    "latitude": 16.103743,
+    "longitude": 108.264165,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://sontraretreat.vn/",
+    "phone": "02363919188",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8b1b8c9a-db7a-463d-9bd6-27e98bbab7de",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "f29-golden-beef-and-sky-bar",
+    "slug": "f29-golden-beef-and-sky-bar",
+    "name": "F29 Golden Beef and Sky Bar",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "01-A1, Lô, Lê Văn Duyệt",
+    "latitude": 16.097968,
+    "longitude": 108.224307,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://dananggoldenbay.com/dining/f29-golden-beef-sky-bar/",
+    "phone": "02363878999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "dc63f743-8cac-4540-bb27-2f5cf1c21cbe",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "gau-kafe",
+    "slug": "gau-kafe",
+    "name": "Gấu Kafe",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "78/3 Nguyễn Thiện Kế",
+    "latitude": 16.059656,
+    "longitude": 108.238611,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://gaukafebakery.com/vi/menu",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "4367b925-5a6c-490d-9fcc-a174a1cf7ee5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "sushi-world",
+    "slug": "sushi-world",
+    "name": "Sushi World",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "10 Phan Bội Châu",
+    "latitude": 16.079684,
+    "longitude": 108.221365,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://www.sushiworld.com.vn/",
+    "phone": "02363898484",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "65904dcb-0a3c-45d5-b926-980c78ee0309",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ala-cafe",
+    "slug": "ala-cafe",
+    "name": "Àla Cafe",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "27 Kiệt 113 Nguyễn Chí Thanh",
+    "latitude": 16.073817,
+    "longitude": 108.221729,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.instagram.com/alacafe.official/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "9d05eb16-85a3-4d7d-8424-79c78abc689e",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cong-ca-phe-da-nang",
+    "slug": "cong-ca-phe-da-nang",
+    "name": "Cộng Cà Phê",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "98-96 Bạch Đằng",
+    "latitude": 16.069047,
+    "longitude": 108.224925,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://congcaphe.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c39430dc-be96-4619-a8c2-1bfe04acb00b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "bunny-bar-lounge-da-nang",
+    "slug": "bunny-bar-lounge-da-nang",
+    "name": "BUNNY Bar & Lounge Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "47/12 Đường Nguyễn Du",
+    "latitude": 16.078749,
+    "longitude": 108.22167,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bia"
+    ],
+    "website": null,
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "6d8b4131-4970-49ab-a886-d49c7a940967",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "red-sky-steakhouse",
+    "slug": "red-sky-steakhouse",
+    "name": "Red Sky Steakhouse",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "248 Trần Phú",
+    "latitude": 16.06281,
+    "longitude": 108.22326,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://redskydanang.com.vn/",
+    "phone": "02363894895",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d25c1817-543d-47b1-a960-d8c1c7fb8268",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "baba-s-kitchen-indian-restaurant",
+    "slug": "baba-s-kitchen-indian-restaurant",
+    "name": "Baba's Kitchen Indian Restaurant",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "115 Phan Châu Trinh",
+    "latitude": 15.878433,
+    "longitude": 108.326014,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://babas.kitchen/",
+    "phone": "02353939919",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "dc7f9dd7-97ff-4864-970d-afed598789bd",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "to-caphe",
+    "slug": "to-caphe",
+    "name": "Tổ càphê",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "59 Lê Lợi",
+    "latitude": 16.078941,
+    "longitude": 108.219559,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.instagram.com/tocaphe.danang/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "fe83fbc6-ca1d-4e1b-8413-fbdfe8cc796c",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tinh-quan-am-thuc-chay-da-nang-da-nang-vegetarian-cuisine",
+    "slug": "tinh-quan-am-thuc-chay-da-nang-da-nang-vegetarian-cuisine",
+    "name": "Tỉnh Quán - Ẩm Thực Chay Đà Nẵng. Da Nang Vegetarian Cuisine",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "11 Đường Trần Nhật Duật",
+    "latitude": 16.100659,
+    "longitude": 108.254111,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mon-chay"
+    ],
+    "website": "https://www.instagram.com/tinh_quan_chay/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a3bb8919-b5d9-49cd-9330-a81993d3a2dc",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-madame-lan",
+    "slug": "nha-hang-madame-lan",
+    "name": "Nhà hàng Madame Lân",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "04 Bạch Đằng",
+    "latitude": 16.081455,
+    "longitude": 108.223323,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://madamelan.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d0ca0289-86b7-4d46-965a-4e13dc6246b2",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-khai",
+    "slug": "nha-hang-khai",
+    "name": "Nhà Hàng Khải",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "3 Lạc Long Quân",
+    "latitude": 15.897732,
+    "longitude": 108.364873,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "hai-san"
+    ],
+    "website": "http://www.nhahangkhai.com.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d2746843-b3c4-4689-a77e-fe669c3ab165",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "sakura",
+    "slug": "sakura",
+    "name": "Sakura",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "121 Nguyễn Thái Học",
+    "latitude": 15.876462,
+    "longitude": 108.327092,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://hoiansakura.com.vn/",
+    "phone": "02353910369",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "eff4fca3-538f-4812-9569-c0ce7d5d15a9",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "green-heaven",
+    "slug": "green-heaven",
+    "name": "Green Heaven",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "21 Đường La Hối",
+    "latitude": 15.875486,
+    "longitude": 108.323576,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://greenheavenrestaurant.com/",
+    "phone": "02353962969",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "24cdbd9d-c920-4ec3-88a2-e845c964ada4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "homnay-eatery-cafe",
+    "slug": "homnay-eatery-cafe",
+    "name": "Hômnay - Eatery & Cafe",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "31 An Thượng 29",
+    "latitude": 16.05194,
+    "longitude": 108.245627,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.instagram.com/homnay.eaterycafe/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "7b2b6dae-8711-41c4-8c5c-7ec6b7928095",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tan-coffee",
+    "slug": "tan-coffee",
+    "name": "Tân Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Nguyễn Thiện Thuật/10 Bình Hiên",
+    "latitude": 16.056513,
+    "longitude": 108.221626,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://tan-co.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "95d4dfe5-b584-452b-a4ab-a7c4fd9e13d6",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "highlands-coffee-vtv8",
+    "slug": "highlands-coffee-vtv8",
+    "name": "Highlands Coffee VTV8",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "258 Bạch Đằng",
+    "latitude": 16.061685,
+    "longitude": 108.223568,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.highlandscoffee.com.vn",
+    "phone": "02367109778",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "adc83b7f-faea-4a46-aa98-c15235290a46",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "trung-nguyen-e-coffee",
+    "slug": "trung-nguyen-e-coffee",
+    "name": "Trung Nguyên E-Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "Toà nhà chung cư khu đô thị FPT Plaza1, Võ Chí Công",
+    "latitude": 15.982648,
+    "longitude": 108.261027,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://m.facebook.com/ecoffee.fptplaza1/?ref=qr_code&_rdr",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d16e6d29-cce9-4f0d-8e1a-0082ff8997ba",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "jollibee-da-nang",
+    "slug": "jollibee-da-nang",
+    "name": "Jollibee",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "10 đường Phạm Như Xương, phường Hòa Khánh Nam, Quận Liên Chiểu, TP Đà Nẵng",
+    "latitude": 16.062652,
+    "longitude": 108.157712,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://jollibee.com.vn/storelocator/view/index/id/135/",
+    "phone": "02363622979",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "1b923385-48da-4f47-8086-d1ecf85da83a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "canh-buom-trang",
+    "slug": "canh-buom-trang",
+    "name": "Cánh Buồm Trắng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "02/24 Lê Lợi",
+    "latitude": 15.879186,
+    "longitude": 108.328315,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "hai-san"
+    ],
+    "website": "https://canhbuomtrang.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "6acf6388-aaac-474e-80cb-aef15f770fc5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "quan-co-hong",
+    "slug": "quan-co-hong",
+    "name": "Quán Cô Hồng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "103 Nguyễn Văn Thoại",
+    "latitude": 16.054343,
+    "longitude": 108.23933,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://quancohong.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "7fccc734-c431-4647-a114-5e988d95a103",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "the-gioi-ca-phe-trung-nguyen-legend",
+    "slug": "the-gioi-ca-phe-trung-nguyen-legend",
+    "name": "Thế Giới Cà Phê Trung Nguyên Legend",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "35 Thái Phiên",
+    "latitude": 16.064741,
+    "longitude": 108.222552,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://trungnguyenlegend.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "96812aaa-0769-44a8-bfd5-da0630b7fc1a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "jollibee-d6956f34-05ab-4dd9-a7fa-553c62fad2ea",
+    "slug": "jollibee-d6956f34-05ab-4dd9-a7fa-553c62fad2ea",
+    "name": "Jollibee",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "187 Huỳnh Thúc Kháng, An Xuân , TP. Tam Kỳ, tỉnh Quảng Nam",
+    "latitude": 15.564217,
+    "longitude": 108.48857,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://jollibee.com.vn/storelocator/view/index/id/109/",
+    "phone": "02353525279",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d6956f34-05ab-4dd9-a7fa-553c62fad2ea",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "limoncello-da-nang",
+    "slug": "limoncello-da-nang",
+    "name": "Limoncello Da Nang",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "212 Trần Phú",
+    "latitude": 16.064032,
+    "longitude": 108.223381,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://www.limoncellovn.com/",
+    "phone": "02363561064",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f7a7f42e-b6da-40cb-8427-157cd1579785",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "fatfish-restaurant-and-lounge-bar",
+    "slug": "fatfish-restaurant-and-lounge-bar",
+    "name": "Fatfish Restaurant and Lounge Bar",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "473 Đ. Trần Hưng Đạo",
+    "latitude": 16.063769,
+    "longitude": 108.230191,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://www.fatfishrestaurant.com/",
+    "phone": "02363945707",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "0c5519e0-f5c6-4bda-9956-872a20dae6f5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-mr-anh",
+    "slug": "nha-hang-mr-anh",
+    "name": "Nhà hàng Mr.Anh",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "340 Ông Ích Khiêm",
+    "latitude": 16.067789,
+    "longitude": 108.213851,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://mranh.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5e200ea9-6302-4466-a5d3-eca1f86b1c1d",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "highlands-coffee-da-nang",
+    "slug": "highlands-coffee-da-nang",
+    "name": "Highlands Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "69 Nguyễn Phúc Chu",
+    "latitude": 15.876151,
+    "longitude": 108.324567,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://highlandscoffee.com.vn/",
+    "phone": "02357302028",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "06e10668-c6e8-48a2-bdcb-3abe3d4956f5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "mecha-gu-tra-dam-vi",
+    "slug": "mecha-gu-tra-dam-vi",
+    "name": "MeCha - Gu trà đậm vị",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "10 Đường Cao Hồng Lãnh",
+    "latitude": 15.877692,
+    "longitude": 108.322975,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://facebook.com/meecha",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "0720677b-b923-4a98-a54f-4782b173f34a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "muong-thanh-luxury-dien-bien-hotel",
+    "slug": "muong-thanh-luxury-dien-bien-hotel",
+    "name": "Mường Thanh Luxury Dien Bien Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "42 Đường Trần Đăng Ninh",
+    "latitude": 21.39264,
+    "longitude": 103.010572,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.instagram.com/mtluxurydienbien/",
+    "phone": "02152216666",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b140b083-71af-4371-806b-8c9424588330",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "november-milktea-coffee-hoi-an",
+    "slug": "november-milktea-coffee-hoi-an",
+    "name": "November MilkTea Coffee Hội An",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "64 Bà Triệu",
+    "latitude": 15.88148,
+    "longitude": 108.325169,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/NovemberCoffeeHouse?mibextid=LQQJ4d",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a36f8648-2437-481e-940e-869f9ba5ae6b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "dao-ngoc-seafood-231-nguyen-van-thoai",
+    "slug": "dao-ngoc-seafood-231-nguyen-van-thoai",
+    "name": "Đảo Ngọc Seafood - 231 Nguyễn Văn Thoại",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "231 Đường Nguyễn Văn Thoại",
+    "latitude": 16.05615,
+    "longitude": 108.24546,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "hai-san"
+    ],
+    "website": "https://daongocseafood.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b7063eb0-42f4-4fe4-9c07-eac25defb332",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "noa-season-restaurant-cafe",
+    "slug": "noa-season-restaurant-cafe",
+    "name": "NOA SEASON Restaurant & Café",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "102 Tôn Đức Thắng",
+    "latitude": 15.887988,
+    "longitude": 108.327119,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://noaseason.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5defc4a3-9a5b-4488-9e07-2465ea3ccfd2",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "al-fresco-s",
+    "slug": "al-fresco-s",
+    "name": "Al Fresco's",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "184 Trần Phú",
+    "latitude": 16.065158,
+    "longitude": 108.223418,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://alfrescos.com.vn/",
+    "phone": "02363566866",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a07913e9-1cd0-4c61-9183-226fdd3fadd4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-chay-phuc-an-phucan-vegetarian",
+    "slug": "nha-hang-chay-phuc-an-phucan-vegetarian",
+    "name": "Nhà hàng chay Phúc An - PhucAn Vegetarian",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "547 Nguyễn Tất Thành",
+    "latitude": 16.07381,
+    "longitude": 108.203221,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "mon-chay"
+    ],
+    "website": "http://www.phucandanang.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b7cd8b4c-0b66-42a5-bfbb-cb6b555be9d5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "long-qiao-hap-thuy-nhiet-da-nang",
+    "slug": "long-qiao-hap-thuy-nhiet-da-nang",
+    "name": "Long Qiao - Hấp Thủy Nhiệt Đà Nẵng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "463 Đ. Trần Hưng Đạo",
+    "latitude": 16.064077,
+    "longitude": 108.230164,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://longqiaodanang.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "2bf1d78b-3794-49b4-9560-da85f3e5e37b",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nham-ca-phe",
+    "slug": "nham-ca-phe",
+    "name": "Nhậm Cà phê",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "49 Đ. Ngô Thì Nhậm",
+    "latitude": 16.070564,
+    "longitude": 108.153763,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/nhamcafedn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "61e1d14a-0abc-43de-bf7e-f0fe403b8ee4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "mrp-bingsu-tea-coffee-tam-ky",
+    "slug": "mrp-bingsu-tea-coffee-tam-ky",
+    "name": "MrP Bingsu Tea Coffee Tam Kỳ",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "187-189 Đ. Lê Duẩn",
+    "latitude": 15.567775,
+    "longitude": 108.48086,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://mrp.com.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b16b0a43-4d21-441f-a090-5aeca275d7d6",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tri-long-coffee",
+    "slug": "tri-long-coffee",
+    "name": "Trí Long Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "25 Thích Quảng Đức",
+    "latitude": 15.890848,
+    "longitude": 108.328816,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://trilongcoffee.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "3aa6cd07-2dd0-4786-9948-93656a65b207",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "chau-chau-cafe",
+    "slug": "chau-chau-cafe",
+    "name": "Châu Chấu Café",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "32 Cô Giang",
+    "latitude": 16.061691,
+    "longitude": 108.221632,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "http://chauchaucafe.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8ae2e553-f009-4e3e-916e-336e5ac1d566",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ut-tich-cafe",
+    "slug": "ut-tich-cafe",
+    "name": "Út Tịch café",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "da-nang",
+    "area": null,
+    "address": "73 Nguyễn Thái Học",
+    "latitude": 16.068124,
+    "longitude": 108.222755,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.instagram.com/_uttichcafe_/?hl=vi",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c3ad1c10-7e62-4c21-a628-b0581a19b044",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-phuong-nam-dien-bien",
+    "slug": "khach-san-phuong-nam-dien-bien",
+    "name": "Khách sạn Phương Nam Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Số 211, Tổ 3, Phường Tân Thanh, Thành phố Điện Biên Phủ, Tỉnh Điện Biên",
+    "latitude": 21.39654,
+    "longitude": 103.019099,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "http://www.phuongnamhoteldienbien.vn/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "24709abc-0e55-41e1-bc5f-b34060642cc5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-a1",
+    "slug": "nha-hang-a1",
+    "name": "Nhà Hàng A1",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "3 Hoàng Công Chất",
+    "latitude": 21.384295,
+    "longitude": 103.017262,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/1384985871760189",
+    "phone": "02303952999",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "fdbc14f1-f64e-4b01-86a6-29339e1065d9",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ga-ran-deli",
+    "slug": "ga-ran-deli",
+    "name": "Gà rán DELI",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "164, tổ 21 Hoàng Công Chất",
+    "latitude": 21.385976,
+    "longitude": 103.022463,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/371052339734297",
+    "phone": "02156299090",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "604d6f06-c5da-4e79-9a7e-7a0beb497f18",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "pharma-hotel-dien-bien",
+    "slug": "pharma-hotel-dien-bien",
+    "name": "Pharma Hotel Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "813 Đ. Võ Nguyên Giáp",
+    "latitude": 21.393138,
+    "longitude": 103.016434,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/329150821044077",
+    "phone": "02152482727",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5c2c3673-db7c-4443-874c-9f104a0872e7",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hestia-cocktail-wine-bar",
+    "slug": "hestia-cocktail-wine-bar",
+    "name": "Hestia Cocktail & Wine Bar",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "96 Hoàng Công Chất",
+    "latitude": 21.385645,
+    "longitude": 103.020111,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bia"
+    ],
+    "website": "https://www.instagram.com/hestiacocktailbar/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5112812a-1e5b-40c0-8873-9cfa334d3afb",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "toco-tmore-tra-sua-dien-bien",
+    "slug": "toco-tmore-tra-sua-dien-bien",
+    "name": "Toco Tmore Trà Sữa Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "15 Đường Trần Can",
+    "latitude": 21.388597,
+    "longitude": 103.016976,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/153674474502021",
+    "phone": "02153824888",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "af397b86-6333-409e-8ff5-5279ac732729",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "frontier-hostel-tours",
+    "slug": "frontier-hostel-tours",
+    "name": "Frontier Hostel & Tours",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "8 Lò Văn Hặc",
+    "latitude": 21.392955,
+    "longitude": 103.011115,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "hostel"
+    ],
+    "website": "https://frontierhostel.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d6ce68e9-3962-430a-a3bd-5184e8414366",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-minh-buc",
+    "slug": "nha-hang-minh-buc",
+    "name": "Nhà hàng Minh Bục",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "189 Phan Đình Giót",
+    "latitude": 21.388076,
+    "longitude": 103.021956,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/105941138823807",
+    "phone": "02153824121",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e8b59770-9141-42fc-b625-ff9641236abe",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hitea-dien-bien",
+    "slug": "hitea-dien-bien",
+    "name": "Hitea Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "2 Đường Võ Nguyên Giáp",
+    "latitude": 21.383925,
+    "longitude": 103.014383,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/2063692336984502",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8624c4d3-b949-4c0e-bdd0-485a16eb1418",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-long-giang-dien-bien",
+    "slug": "khach-san-long-giang-dien-bien",
+    "name": "Khách sạn Long Giang Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "518 Đ. Võ Nguyên Giáp",
+    "latitude": 21.400382,
+    "longitude": 103.022693,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/1002579619773510",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "85cf5396-4a28-42b8-8472-dba7d2b74774",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-trong-ngo",
+    "slug": "nha-trong-ngo",
+    "name": "Nhà Trong Ngõ",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Tdp Thắng Lợi 2, tt Tủa Chùa",
+    "latitude": 21.854989,
+    "longitude": 103.343227,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/100122951747434",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "aec0c3b5-4e3d-4cd5-948b-770eddad9471",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "com-nieu-nam-duong",
+    "slug": "com-nieu-nam-duong",
+    "name": "Cơm Niêu Nam Dương",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "62 Trường Chinh",
+    "latitude": 21.396283,
+    "longitude": 103.022454,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/110439804198628",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "cb48579f-a85c-4feb-82c4-a2a7e3044496",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "mi-cay-seoul-dien-bien-phu",
+    "slug": "mi-cay-seoul-dien-bien-phu",
+    "name": "Mì Cay SEOUL Điện Biên Phủ",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "14 Trần Đăng Ninh",
+    "latitude": 21.392618,
+    "longitude": 103.012045,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "http://vuamicay.com/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "2a3ef101-a5d1-4a9c-830c-8940e6501564",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lau-nuong-86-tp-dien-bien-phu",
+    "slug": "lau-nuong-86-tp-dien-bien-phu",
+    "name": "Lẩu Nướng 86 - TP. Điện Biên Phủ",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "351 Đường Trường Chinh",
+    "latitude": 21.39027,
+    "longitude": 103.023195,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lau-nuong"
+    ],
+    "website": "https://www.facebook.com/108400931096767",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "24cc3240-af18-4c58-8da4-25de758bb7b8",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ga-khong-loi-thoat-xuan-long-76",
+    "slug": "ga-khong-loi-thoat-xuan-long-76",
+    "name": "Gà Không Lối Thoát - Xuân Long 76",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "15 Đường Lò Văn Hoặc",
+    "latitude": 21.396146,
+    "longitude": 103.008766,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/1760222084305647",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "cd5888d8-98e3-4f2b-b922-5afdf7fbef20",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "pho-vuoc",
+    "slug": "pho-vuoc",
+    "name": "Phở Vược",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "660 Đ. Võ Nguyên Giáp",
+    "latitude": 21.397533,
+    "longitude": 103.020915,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "pho"
+    ],
+    "website": "https://www.facebook.com/720515091388742",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "17761107-681e-4291-8559-31806462a3be",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "quan-nho-naro",
+    "slug": "quan-nho-naro",
+    "name": "Quán nhỏ NARO",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "3 Đường Trần Đăng Ninh",
+    "latitude": 21.392708,
+    "longitude": 103.014893,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/101603292884787",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "44cd4b2f-f79f-4d73-ad69-b322759c3a37",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hong-ky-cafe",
+    "slug": "hong-ky-cafe",
+    "name": "Hồng Kỳ Cafe",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "60 Đường Hoàng Công Chất",
+    "latitude": 21.385166,
+    "longitude": 103.018994,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/1884922228420466",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "ae2e48dc-b6cd-43c0-80f6-a964cde72073",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "muong-ca-phe",
+    "slug": "muong-ca-phe",
+    "name": "Mường Cà Phê",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "10 Ngõ 241 Trường Chinh",
+    "latitude": 21.396766,
+    "longitude": 103.022042,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/1484266528382741",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d8a2d781-e89a-460a-b505-7b6771a2ccf1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "chao-pho-bien-nga",
+    "slug": "chao-pho-bien-nga",
+    "name": "Cháo Phở Biên Nga",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "28 Phan Đình Giót",
+    "latitude": 21.386541,
+    "longitude": 103.017008,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "pho"
+    ],
+    "website": "https://www.facebook.com/107148454905060",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c6a069ea-9956-4e75-822d-e3e6fb8a8fc7",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "quan-lau-mam",
+    "slug": "quan-lau-mam",
+    "name": "Quán Lẩu Mắm",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "22 Đường Hoàng Văn Thái",
+    "latitude": 21.382027,
+    "longitude": 103.019761,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lau-nuong"
+    ],
+    "website": "https://www.facebook.com/1334891183259629",
+    "phone": "02303833033",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "81362787-43a6-451b-ac3d-68108ffe4679",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "khach-san-mini-dien-bien-riverside",
+    "slug": "khach-san-mini-dien-bien-riverside",
+    "name": "Khách sạn Mini Điện Biên Riverside",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "2 Đường Lò Văn Hoặc",
+    "latitude": 21.39304,
+    "longitude": 103.01253,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/KhuVanHoaAmThucLangThai/",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8f403715-8e0b-404c-99b9-af5e7eb2073d",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ca-phe-muong-phang",
+    "slug": "ca-phe-muong-phang",
+    "name": "Cà Phê Mường Phăng",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "164 Lò Văn Hặc",
+    "latitude": 21.394535,
+    "longitude": 103.010943,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/1714198742221859",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "06d1bd3c-504b-4b79-977a-51ac9ba0d514",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lau-nuong-dam-dung",
+    "slug": "lau-nuong-dam-dung",
+    "name": "Lẩu nướng Đàm Dũng",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "276 Trường Chinh",
+    "latitude": 21.390802,
+    "longitude": 103.023288,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lau-nuong"
+    ],
+    "website": "https://www.facebook.com/1971509263142606",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a6b8c6de-5c2f-4d33-ad16-9a3e946c19c4",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "vit-lang-son-db",
+    "slug": "vit-lang-son-db",
+    "name": "Vịt Lạng Sơn ĐB",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "3 Đường Trường Chinh",
+    "latitude": 21.39679,
+    "longitude": 103.02215,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/178570649734232",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "fe029ee6-5bdf-4a08-8d11-13bbc377a1fc",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-hoa-minh",
+    "slug": "nha-hang-hoa-minh",
+    "name": "Nha Hang Hoa Minh",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "55 Trần Đăng Ninh",
+    "latitude": 21.392203,
+    "longitude": 103.012256,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/101009508436302",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "f9563f33-b4bf-4621-b1b0-ee838d526281",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-bon-nguyet",
+    "slug": "nha-hang-bon-nguyet",
+    "name": "Nhà Hàng Bốn Nguyệt",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "116 Đ. Nguyễn Chí Thanh",
+    "latitude": 21.389228,
+    "longitude": 103.014661,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/110167333720456",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "cc24312b-73b1-4b3c-af75-03af2a5a2256",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "cong-ca-phe-dien-bien",
+    "slug": "cong-ca-phe-dien-bien",
+    "name": "Cộng cà phê",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "50 52 Hoàng Văn Thái",
+    "latitude": 21.382092,
+    "longitude": 103.01989,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/874470752427114",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c426a12d-b8a8-4f82-9574-89163bcc29d1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nga-luan",
+    "slug": "nga-luan",
+    "name": "Nga Luận",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "81 Nguyễn Chí Thanh",
+    "latitude": 21.389338,
+    "longitude": 103.014582,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/638322996200144",
+    "phone": "02153827117",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "4cd47090-5f01-4baf-9238-24b3ccec7982",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "dinh-nuong-dien-bien",
+    "slug": "dinh-nuong-dien-bien",
+    "name": "Đỉnh Nướng - Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "249 Đường Trường Chinh",
+    "latitude": 21.39249,
+    "longitude": 103.024072,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "lau-nuong"
+    ],
+    "website": "https://www.facebook.com/1182791378594308",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "350680c6-5666-44d0-97be-a0db6a0ffaf3",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tiem-cu-cai",
+    "slug": "tiem-cu-cai",
+    "name": "Tiệm Củ Cải",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "395 Trường Chinh",
+    "latitude": 21.389056,
+    "longitude": 103.022665,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/518790745326983",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "c2c4f1ee-b63d-440f-8e27-a28a789aaca5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "kingofteatc",
+    "slug": "kingofteatc",
+    "name": "Kingofteatc",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "TDP Thắng Lợi 2, thị trấn Tủa Chùa, tỉnh Điện Biên",
+    "latitude": 21.854539,
+    "longitude": 103.344694,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/1078040852382138",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5167057b-35be-4f5d-9dd1-7e8f45bc5965",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "x-o-coffee",
+    "slug": "x-o-coffee",
+    "name": "X.O Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "450 Đ. Võ Nguyên Giáp",
+    "latitude": 21.402222,
+    "longitude": 103.023378,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/102104655449468",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b8a79c00-8541-4ca4-9462-cc0f45e18669",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tra-1893-tu-dalat-dien-bien",
+    "slug": "tra-1893-tu-dalat-dien-bien",
+    "name": "Trà 1893 - từ Dalat ĐIện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Số 68, Tổ 20, phường Mường Thanh, thành phố Điện Biên Phủ",
+    "latitude": 21.38647,
+    "longitude": 103.019694,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/329587641307135",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "fc60760f-7cdc-4783-a6fd-21878b52b882",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "tiem-tra-heyfen",
+    "slug": "tiem-tra-heyfen",
+    "name": "Tiệm Trà HeyFen",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Số 46 Khối Thắng Lợi",
+    "latitude": 21.593996,
+    "longitude": 103.424745,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/154608511065099",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "17b586b0-4107-48d7-a49a-5f235d1aa9a1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "an-loc-hotel",
+    "slug": "an-loc-hotel",
+    "name": "An Lộc Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "41 Đ. Nguyễn Chí Thanh",
+    "latitude": 21.390546,
+    "longitude": 103.014945,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/2587753271504922",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8dcfaecf-e576-4d19-adda-6324eaa360ec",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "huong-thao-hostel-dien-bien",
+    "slug": "huong-thao-hostel-dien-bien",
+    "name": "Hương Thảo Hostel Điện Biên",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "2 Đường Võ Nguyên Giáp",
+    "latitude": 21.383636,
+    "longitude": 103.015376,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "hostel"
+    ],
+    "website": "https://www.facebook.com/100159219736988",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8585e9f8-5926-42bd-b03f-b75628061bf1",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lau-kho-thuy-anh-com-anh-troc",
+    "slug": "lau-kho-thuy-anh-com-anh-troc",
+    "name": "LẢU KhÔ ThỦY Anh CƠM Anh TrỌC",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "233 Đ. Nguyễn Chí Thanh",
+    "latitude": 21.385498,
+    "longitude": 103.014405,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/1558448151126714",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "8d61ee32-4a9b-4205-8578-c879d11c70ab",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hong-ky-boutique-hotel",
+    "slug": "hong-ky-boutique-hotel",
+    "name": "Hong Ky Boutique Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Số 85 khối Tân Tiến",
+    "latitude": 21.59111,
+    "longitude": 103.422899,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/242432026382661",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "aa2e40ed-8330-499a-875b-339661ab1656",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hom-nao-coffee-and-kitchen",
+    "slug": "hom-nao-coffee-and-kitchen",
+    "name": "Hom Nao Coffee and Kitchen",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "97 Trần Can",
+    "latitude": 21.389225,
+    "longitude": 103.020086,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/108253384874418",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "ac43f852-bfe2-4804-84d0-a8f0e9c18530",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "window-coffee",
+    "slug": "window-coffee",
+    "name": "Window Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "71 Đường Nguyễn Chí Thanh",
+    "latitude": 21.389827,
+    "longitude": 103.014784,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/708891592476199",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "27d1539a-9e19-41ae-a742-f73984de89c9",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "coffee-net-xua",
+    "slug": "coffee-net-xua",
+    "name": "Coffee nét xưa",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "45 Trần Đăng Ninh",
+    "latitude": 21.392277,
+    "longitude": 103.012512,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/232728617655205",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "998c4425-1eb9-4eb4-9884-e0957166a79f",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-nghi-tam-cuong",
+    "slug": "nha-nghi-tam-cuong",
+    "name": "Nha Nghi Tam Cuong",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "46 Hoàng Văn Thái",
+    "latitude": 21.382081,
+    "longitude": 103.019721,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-nghi"
+    ],
+    "website": "https://www.facebook.com/386145115213799",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "b280076a-c5f2-4462-a97d-08e3457242d0",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "hai-van-hotel",
+    "slug": "hai-van-hotel",
+    "name": "Hai Van Hotel",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "Add: Số 488, đường Tổ 21, TP, Đ. Võ Nguyên Giáp",
+    "latitude": 21.401472,
+    "longitude": 103.022791,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "khach-san"
+    ],
+    "website": "https://www.facebook.com/457838351237495",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "e79a423b-fbfd-4dd3-af4a-68a6af138c88",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "kao-and-kun-coffee",
+    "slug": "kao-and-kun-coffee",
+    "name": "Kao and Kun Coffee",
+    "description": null,
+    "mustTry": null,
+    "category": "cafe",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "156 đường Hoàng Công Chất",
+    "latitude": 21.385998,
+    "longitude": 103.024299,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [],
+    "website": "https://www.facebook.com/110411271287040",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "a9bbb335-e784-4044-be7c-2a6b19c5381a",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-nghi-khanh-giang",
+    "slug": "nha-nghi-khanh-giang",
+    "name": "Nhà Nghỉ Khánh Giang",
+    "description": null,
+    "mustTry": null,
+    "category": "stay",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "2 Lò Văn Hặc",
+    "latitude": 21.392679,
+    "longitude": 103.010854,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-nghi"
+    ],
+    "website": "https://www.facebook.com/111950860538883",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "9bfdbbcd-c744-45ce-9dd8-e8e338383652",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "lien-tuoi-restaurant",
+    "slug": "lien-tuoi-restaurant",
+    "name": "Lien Tuoi Restaurant",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "64 Hoàng Văn Thái",
+    "latitude": 21.382397,
+    "longitude": 103.020173,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/139376332882615",
+    "phone": "02153824919",
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "6c92691e-185d-41cd-8551-0f92a4f26470",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "oc-nha-tre",
+    "slug": "oc-nha-tre",
+    "name": "Ốc nhà tre",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "303Đ Đ. Nguyễn Chí Thanh",
+    "latitude": 21.383793,
+    "longitude": 103.014539,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "an-vat"
+    ],
+    "website": "https://www.facebook.com/103050134480352",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "005bfe36-9820-4381-9f2a-7c91bab4c677",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "ha-noi-quan",
+    "slug": "ha-noi-quan",
+    "name": "Hà Nội Quán",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "459 Trường Chinh",
+    "latitude": 21.384707,
+    "longitude": 103.022281,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/767469796654991",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "d94e975d-0106-4244-9283-e766858f23ec",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "nha-hang-phuong-thao",
+    "slug": "nha-hang-phuong-thao",
+    "name": "Nhà Hàng Phương Thảo",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "34 Đường Hoàng Văn Thái",
+    "latitude": 21.381899,
+    "longitude": 103.019628,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "nha-hang"
+    ],
+    "website": "https://www.facebook.com/1063587377014503",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "5952c673-d703-4927-9710-e3c46a23b8bc",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
+  },
+  {
+    "id": "quan-bia-phuong-anh",
+    "slug": "quan-bia-phuong-anh",
+    "name": "Quán Bia Phương Anh",
+    "description": null,
+    "mustTry": null,
+    "category": "food",
+    "provinceSlug": "dien-bien",
+    "area": null,
+    "address": "sn 82 khối thắng lợi",
+    "latitude": 21.592758,
+    "longitude": 103.423875,
+    "priceMin": null,
+    "priceMax": null,
+    "priceLevel": null,
+    "tags": [
+      "bia"
+    ],
+    "website": "https://www.facebook.com/1220639718057715",
+    "phone": null,
+    "verificationStatus": "unverified",
+    "publicationStatus": "published",
+    "isDemo": true,
+    "editorPick": false,
+    "providerRefs": [
+      {
+        "provider": "overture",
+        "providerPlaceId": "3cd1eca4-eaa4-4405-b917-4524fb2cbfb5",
+        "label": "meta"
+      }
+    ],
+    "createdAt": "2026-12-24T11:47:14.567Z",
+    "updatedAt": "2026-12-24T11:47:14.567Z"
   }
 ]

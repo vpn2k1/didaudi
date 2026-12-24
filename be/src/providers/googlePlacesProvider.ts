@@ -166,6 +166,7 @@ export class GooglePlacesProvider implements PlaceProvider {
       priceMin: null,
       priceMax: null,
       priceLevel: null,
+      priceInfo: null,
       photo: firstPhoto?.name ? {
         url: `/api/google/photo?name=${encodeURIComponent(firstPhoto.name)}`,
         pageUrl: mapsUrl,

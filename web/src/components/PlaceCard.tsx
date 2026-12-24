@@ -25,7 +25,7 @@ export function PlaceCard({ place: p, meta, provinceName, selected, onSelect, on
   const cat = meta.categories.find((c) => c.id === p.category);
   const style = CATEGORY_STYLE[p.category];
   // Ưu tiên giá chính xác; nếu chỉ có mức ước tính thì ghi rõ "ước tính"
-  const price = formatPriceRange(p.priceMin, p.priceMax) ?? (p.priceLevel != null ? `${formatPriceLevel(p.priceLevel)} · ước tính` : null);
+  const price = formatPriceRange(p) ?? (p.priceLevel != null ? `${formatPriceLevel(p.priceLevel)} · ước tính` : null);
   const open = OPEN_STATUS_LABEL[p.openStatus];
   const location = [p.area, provinceName].filter(Boolean).join(', ');
 
