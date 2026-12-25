@@ -33,7 +33,7 @@ Trình duyệt → web/ (Next.js, cổng 3000)
 
 Các endpoint công khai chính ở `be/src/routes/public.ts`: `/api/health`, `/meta`, `/provinces`, `/provinces/:slug`, `/provinces/:slug/places`, `/places/search`, `/google/places/search`, `/google/photo`, `/places/:slug`, `/plan`, `/suggest`, `/photos`. Endpoint Google chỉ bật khi server có key, không cache và có rate limit riêng; ảnh được tải qua server theo yêu cầu và không lưu trong `photos.json`. Dữ liệu local vẫn là nguồn mặc định. Schema Zod tại `be/src/domain/schemas.ts` và `be/src/services/planner.ts` là nguồn tham chiếu cho query và dữ liệu ghi.
 
-`be/data/provinces.json` có 34 tỉnh/thành; `places.json` hiện có 3.679 địa điểm chưa kiểm chứng, mỗi tỉnh/thành có ít nhất một địa điểm kèm ảnh. `taxonomy.json` định nghĩa danh mục và tag. `photos.json` chứa URL, tác giả, giấy phép và kiểu ảnh (`place` hoặc `topic`); `place-sources.json` lưu nguồn địa danh, tọa độ và ảnh cho 66 điểm mới. Quy trình tìm ứng viên theo tỉnh/tên và giới hạn nguồn nằm tại [DATA_SOURCES.md](DATA_SOURCES.md). Khi sửa dữ liệu, đọc [skill biên tập địa điểm](../skills/curate-places/SKILL.md).
+`be/data/provinces.json` có 34 tỉnh/thành; `places.json` hiện có 4.891 địa điểm chưa kiểm chứng, mỗi tỉnh/thành có ít nhất một địa điểm kèm ảnh. `taxonomy.json` định nghĩa danh mục và tag. `photos.json` chứa URL, tác giả, giấy phép và kiểu ảnh (`place` hoặc `topic`); `place-sources.json` lưu nguồn địa danh, tọa độ và ảnh cho 66 điểm mới. Quy trình tìm ứng viên theo tỉnh/tên và giới hạn nguồn nằm tại [DATA_SOURCES.md](DATA_SOURCES.md). Khi sửa dữ liệu, đọc [skill biên tập địa điểm](../skills/curate-places/SKILL.md).
 
 ## Ranh giới quan trọng
 

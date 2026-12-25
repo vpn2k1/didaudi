@@ -1,6 +1,6 @@
 // Nhập địa điểm từ Overture Maps vào be/data, theo từng tỉnh. Chỉ thêm mới, không sửa bản ghi cũ, không nhập giá.
 //   1. Tạo <cache>/overture.json bằng overture-export.sql; <cache>/boundaries.json do import-open-data.mjs tạo.
-//   2. node be/scripts/import-overture.mjs --cache=<thư mục> --provinces=da-nang,dien-bien           -> ghi <cache>/overture-selected.json để duyệt
+//   2. node be/scripts/import-overture.mjs --cache=<thư mục> --provinces=hue,lao-cai --target=300    -> ghi <cache>/overture-selected.json để duyệt
 //   3. Ghi mục sai vào data/import-exclusions.json, chạy lại với --apply.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,6 +8,7 @@ import { assignIds, clean, core, dataUrl, FUN_NAME, km, norm, provinceFor, readD
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const cache = arg('cache');
+const target = Number(arg('target') ?? 300);
 const wanted = new Set(arg('provinces')?.split(','));
 if (!cache || !wanted.size) throw new Error('Thiếu --cache=<thư mục> hoặc --provinces=<slug,slug>');
 const readCache = async (name) => JSON.parse(await readFile(join(cache, name), 'utf8'));
@@ -98,8 +99,15 @@ function plausiblePin(p) {
   return (byStreet.get(streetOf(p.address)) ?? []).some((r) => r.id !== p.key && Math.abs(r.lat - p.lat) < 0.006 && Math.abs(r.lon - p.lon) < 0.006 && km(r, p) < 0.6);
 }
 
-// shortcut: giới hạn mỗi tỉnh vì API còn nạp mọi địa điểm vào bộ nhớ; bỏ khi tìm kiếm chuyển sang SQL.
-const CAP = { food: 40, cafe: 20, stay: 25, sight: 25, fun: 6 };
+// Bù cho đủ --target địa điểm mỗi tỉnh; điểm tham quan đã duyệt được tính trước, phần thiếu chia cho quán ăn, cà phê, chỗ ở.
+// Điểm tham quan chưa duyệt chỉ liệt kê tối đa SIGHTS_TO_REVIEW mục mỗi tỉnh để xem.
+const SHARE = { food: 0.45, cafe: 0.2, stay: 0.35 };
+const SIGHTS_TO_REVIEW = 40;
+const reviewedNew = new Set(Object.keys(excluded.reviewed));
+for (const p of places) for (const ref of p.providerRefs) reviewedNew.delete(ref.providerPlaceId);
+const need = Object.fromEntries([...wanted].map((slug) => [slug, target - places.filter((p) => p.provinceSlug === slug).length]));
+for (const r of rows) if (reviewedNew.has(r.id)) need[provinceFor(boundaries, r.lon, r.lat)] -= 1;
+const capOf = (p) => (SHARE[p.category] ? Math.max(0, Math.round(need[p.provinceSlug] * SHARE[p.category])) : SIGHTS_TO_REVIEW);
 const kept = places.map(spotOf);
 const known = new Set(places.flatMap((p) => p.providerRefs.map((r) => r.providerPlaceId)));
 const count = {};
@@ -112,7 +120,7 @@ for (const p of rows.map(toPlace).filter(Boolean).sort((a, b) => b.score - a.sco
   if (!wanted.has(p.provinceSlug) || !plausiblePin(p)) continue;
   const slot = `${p.provinceSlug}/${p.category}`;
   const brand = `${slot}/${core(p.name).split(' ').slice(0, 2).join(' ')}`;
-  if (!(p.key in excluded.reviewed) && ((count[slot] ?? 0) >= CAP[p.category] || (chain[brand] ?? 0) >= 2 || kept.some((k) => sameSpot(k, p)))) continue;
+  if (!(p.key in excluded.reviewed) && ((count[slot] ?? 0) >= capOf(p) || (chain[brand] ?? 0) >= 2 || kept.some((k) => sameSpot(k, p)))) continue;
   const same = `${slot}/${core(p.name)}/${norm(p.address ?? '')}`;
   if (seen.has(same)) continue;
   seen.add(same);

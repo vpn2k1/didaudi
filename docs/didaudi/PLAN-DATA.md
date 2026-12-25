@@ -117,7 +117,7 @@ Quy tắc:
 ### Bước 3. Đổi cách tìm kiếm trước khi tăng dữ liệu
 - API đang nạp toàn bộ địa điểm vào bộ nhớ; với 3.525 điểm, vài lần gọi thử đã mất gần 2 giây.
 - Lọc tỉnh, loại, từ khóa bằng SQL và chỉ mục trong D1; chuyển ảnh từ `photos.json` trong mã Worker vào D1.
-- **Kết quả (25/12/2026):** đã làm xong trên máy. Với 6.150 điểm, 95% lần gọi dưới 30 ms (chưa tính đường truyền). Bản thật trước khi đổi: 95% lần gọi dưới 930 ms; cần đo lại sau khi deploy.
+- **Kết quả (25/12/2026):** đã lên bản thật. Với 3.679 điểm, 95% lần gọi dưới 0,35 giây (trước là 0,93), tính cả đường truyền. Mức 6.150 điểm mới đo trên máy (dưới 0,03 giây), cần đo lại trên bản thật khi dữ liệu tăng.
 - **Xong khi:** với 6.150 điểm, tìm kiếm dưới 500 ms ở 95% lần gọi.
 
 ### Bước 4. Chạy theo đợt 1, 2, 3
@@ -126,6 +126,13 @@ Mỗi tỉnh làm đủ bốn việc:
 2. Lập bảng giá vé từ biểu phí chính thức; đọc giá, giờ mở cửa trên website cơ sở.
 3. Chọn điểm chụp ảnh: `tourism=viewpoint` trên OSM, nơi có nhiều ảnh Commons, rồi biên tập tay.
 4. Tìm ảnh thật có giấy phép; xem từng ảnh trước khi dùng.
+
+**Kết quả đợt 1 (25/12/2026):** thêm 1.212 nơi ở 9 tỉnh, thành; cả 10 nơi của đợt 1 có từ 298 đến 329 điểm.
+- **Quán và chỗ ở (1.107 nơi):** đọc hết tên, loại 88 mục sai hoặc trùng. Chưa kiểm tra từng nơi có còn mở cửa không.
+- **Điểm tham quan (105 nơi):** duyệt tay từ danh sách ứng viên; chưa xem hết phần còn lại.
+- **Giá:** 41 nơi có giá kèm nguồn (25 nơi mới). Chưa đạt mức 60%. Còn thiếu: vé lẻ di tích Huế, Tam Cốc, Fansipan, Cát Cát, các thác ở Đà Lạt, Củ Chi, Bảo tàng Chứng tích Chiến tranh (trang chính thức lỗi hoặc không ghi giá, các nguồn khác không thống nhất).
+- **Chụp ảnh:** mỗi tỉnh có ít nhất 8 điểm.
+- **Ảnh thật:** mới thêm 5 ảnh đúng địa điểm, đã xem từng ảnh. Wikimedia Commons quá tải nên phần lớn điểm tham quan mới chưa tìm được; cần chạy lại.
 
 **Xong mỗi đợt khi:** đạt số điểm mục tiêu, hoặc ghi rõ vì sao nguồn không đủ; ít nhất 60% điểm có bán vé ở đợt 1 có giá kèm nguồn; mỗi tỉnh có ít nhất 5 điểm chụp ảnh.
 
@@ -148,7 +155,7 @@ Mỗi lần đưa lên bản thật: sao lưu D1, triển khai API, nạp dữ l
 
 ## 7. Cần bạn quyết
 
-1. Bước 0 đến 3 đã làm. Tiếp theo là bước 4 (chạy theo đợt)?
+1. Bước 0 đến 3 và đợt 1 của bước 4 đã làm. Tiếp theo là đợt 2?
 2. Có đăng ký đối tác Agoda, Booking không? Nếu chưa, chỉ dẫn link.
 3. Có bật Google Places trả phí không? Đề xuất: chưa, chỉ dùng nút mở Google Maps.
 
