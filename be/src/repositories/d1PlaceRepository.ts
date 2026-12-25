@@ -1,5 +1,5 @@
-import { photoSchema, placeRecordSchema, type Category, type Photo } from '../domain/schemas.js';
-import type { PlaceFilter, PlaceName, PlaceRepository, StoredPlace } from './placeRepository.js';
+import { openingHoursSchema, photoSchema, placeRecordSchema, type Category, type Photo } from '../domain/schemas.js';
+import type { Candidate, PlaceFilter, PlaceName, PlaceRepository, StoredPlace } from './placeRepository.js';
 
 const CACHE_MS = 5 * 60_000;
 
@@ -54,6 +54,38 @@ export class D1PlaceRepository implements PlaceRepository {
       .bind(...w.args, ...(page ? [page.limit, page.offset] : []))
       .all<Row>();
     return results.map(toPlace);
+  }
+
+  async candidates(filter: PlaceFilter): Promise<Candidate[]> {
+    const w = where(filter);
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, data ->> '$.name' AS name, tags, search_text, latitude, longitude, data ->> '$.verificationStatus' AS status, data ->> '$.editorPick' AS pick, data -> '$.openingHours' AS hours
+         FROM place WHERE ${w.sql} ORDER BY rowid`,
+      )
+      .bind(...w.args)
+      .all<{ id: string; name: string; tags: string; search_text: string; latitude: number; longitude: number; status: Candidate['verificationStatus']; pick: number; hours: string | null }>();
+    return results.map((r) => {
+      const [name = '', label = '', other = ''] = r.search_text.split('\n');
+      return {
+        id: r.id,
+        name: r.name,
+        tags: r.tags.split('|').filter(Boolean),
+        latitude: r.latitude,
+        longitude: r.longitude,
+        verificationStatus: r.status,
+        editorPick: r.pick === 1,
+        openingHours: openingHoursSchema.nullable().parse(JSON.parse(r.hours ?? 'null')),
+        text: { name, label, other },
+      };
+    });
+  }
+
+  async findByIds(ids: string[]) {
+    if (!ids.length) return [];
+    const { results } = await this.db.prepare(`SELECT data, photo FROM place WHERE id IN (${ids.map(() => '?').join(', ')})`).bind(...ids).all<Row>();
+    const byId = new Map(results.map((r) => toPlace(r)).map((p) => [p.id, p]));
+    return ids.flatMap((id) => byId.get(id) ?? []);
   }
 
   async count(filter: PlaceFilter) {

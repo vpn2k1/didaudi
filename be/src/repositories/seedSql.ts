@@ -1,6 +1,9 @@
 import type { Photo, PlaceRecord } from '../domain/schemas.js';
 import { compareRelevance, isCheap, placeText, type Taxonomy } from '../services/search.js';
 
+/** normalize() gộp mọi khoảng trắng nên xuống dòng không thể có trong từng phần. */
+export const joinText = (t: { name: string; label: string; other: string }) => [t.name, t.label, t.other].join('\n');
+
 const sql = (v: string | number | null | undefined) => (v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${v.replaceAll("'", "''")}'`);
 
 /** Câu lệnh nạp lại bảng place, gồm các cột tính sẵn mà D1PlaceRepository dùng để lọc và xếp hạng. */
@@ -21,7 +24,7 @@ export function seedSql(places: PlaceRecord[], photos: Record<string, Photo>, ta
         latitude: p.latitude,
         longitude: p.longitude,
         tags: `|${p.tags.join('|')}|`,
-        search_text: Object.values(placeText(p, taxonomy)).join(' | '),
+        search_text: joinText(placeText(p, taxonomy)),
         cheap: Number(isCheap(p)),
         has_price: Number(p.priceMax != null || p.priceLevel != null),
         hours_verified_at: p.openingHours?.verifiedAt,

@@ -15,6 +15,11 @@ export interface PlaceFilter {
   box?: Box;
 }
 
+/** Phần đủ để chấm điểm một địa điểm, nhẹ hơn nhiều so với bản ghi đầy đủ kèm ảnh. */
+export type Candidate = Pick<PlaceRecord, 'id' | 'name' | 'tags' | 'latitude' | 'longitude' | 'verificationStatus' | 'editorPick' | 'openingHours'> & {
+  text: { name: string; label: string; other: string };
+};
+
 export interface ScopeStats {
   provinceSlug: string;
   category: Category;
@@ -29,6 +34,10 @@ export type PlaceName = Pick<PlaceRecord, 'name' | 'area' | 'provinceSlug' | 'la
 export interface PlaceRepository {
   /** Có page: một trang theo thứ tự phù hợp nhất. Không có: mọi bản ghi khớp. */
   find(filter: PlaceFilter, page?: { limit: number; offset: number }): Promise<StoredPlace[]>;
+  /** Mọi bản ghi khớp, chỉ gồm phần để chấm điểm; lấy đầy đủ bằng findByIds. */
+  candidates(filter: PlaceFilter): Promise<Candidate[]>;
+  /** Trả theo đúng thứ tự ids. */
+  findByIds(ids: string[]): Promise<StoredPlace[]>;
   count(filter: PlaceFilter): Promise<number>;
   findBySlug(slug: string): Promise<StoredPlace | undefined>;
   photosBySlug(slugs: string[]): Promise<Record<string, Photo>>;

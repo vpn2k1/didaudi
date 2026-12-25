@@ -3,7 +3,7 @@ import { boxAround, coarsen, COARSE_PRECISION_KM, haversineKm } from '../lib/geo
 import { isHoursFresh, openStatus } from '../lib/hours.js';
 import { normalize } from '../lib/text.js';
 import type { PlaceDetail, PlaceSummary, SearchResult } from '../providers/PlaceProvider.js';
-import type { PlaceFilter, PlaceRepository, StoredPlace } from '../repositories/placeRepository.js';
+import type { Candidate, PlaceFilter, PlaceRepository, ScopeStats, StoredPlace } from '../repositories/placeRepository.js';
 
 export const DEFAULT_RADIUS_KM = 5;
 /** Ngưỡng "Giá rẻ": giá tối đa mỗi người ≤ 60.000đ. */
@@ -52,18 +52,20 @@ export function placeText(p: PlaceRecord, taxonomy: Taxonomy) {
 }
 
 /** Điểm không phụ thuộc truy vấn: độ tin cậy và lựa chọn biên tập. */
-function baseScore(p: PlaceRecord): number {
+function baseScore(p: Pick<PlaceRecord, 'verificationStatus' | 'editorPick'>): number {
   const verified = p.verificationStatus === 'verified' ? 1 : p.verificationStatus === 'coordinates_checked' ? 0.5 : 0;
   return verified + (p.editorPick ? 0.5 : 0);
 }
 
-const byName = (a: PlaceRecord, b: PlaceRecord) => a.name.localeCompare(b.name, 'vi');
+const pickReasons = (p: Pick<PlaceRecord, 'editorPick'>) => (p.editorPick ? ['Được biên tập chọn'] : []);
+
+const byName = (a: Pick<PlaceRecord, 'name'>, b: Pick<PlaceRecord, 'name'>) => a.name.localeCompare(b.name, 'vi');
 /** Thứ tự khi không có từ khóa hay vị trí; seed lưu sẵn vào cột sort_rank. */
 export const compareRelevance = (a: PlaceRecord, b: PlaceRecord) => baseScore(b) - baseScore(a) || byName(a, b);
 
-function textScore(p: PlaceRecord, tokens: string[], phrase: string, ctx: SearchContext, rawTokens: string[]): number {
+function textScore(p: Candidate, tokens: string[], phrase: string, ctx: SearchContext, rawTokens: string[]): number {
   if (!tokens.length) return 0;
-  const { name, label, other } = placeText(p, ctx.taxonomy);
+  const { name, label, other } = p.text;
   const accentedName = p.name.toLowerCase();
   const tagWords = new Set(p.tags.flatMap((t) => [t, ...normalize(ctx.taxonomy.tags[t] ?? '').split(' ')]));
   let score = name.includes(phrase) ? 3 : 0;
@@ -135,7 +137,14 @@ export function toDetail(p: StoredPlace, ctx: SearchContext): PlaceDetail {
   };
 }
 
-/** Tìm kiếm trên dữ liệu nội bộ: SQL lọc; có từ khóa, vị trí hoặc giờ mở cửa thì chấm điểm các bản ghi khớp trong bộ nhớ. */
+/** Phạm vi (tỉnh + danh mục) quyết định bật bộ lọc nào. */
+const facetsOf = (scope: ScopeStats[], ctx: SearchContext) => ({
+  hasPriceData: scope.some((s) => s.hasPrice),
+  hasOpeningHours: scope.some((s) => s.hoursVerifiedAt != null && isHoursFresh({ periods: [], verifiedAt: s.hoursVerifiedAt }, ctx.now)),
+  hasRating: false,
+});
+
+/** Tìm kiếm trên dữ liệu nội bộ: SQL lọc; có từ khóa, vị trí hoặc giờ mở cửa thì chấm điểm phần rút gọn của các bản ghi khớp rồi mới lấy đầy đủ một trang. */
 export async function searchPlaces(repo: PlaceRepository, query: SearchQuery, ctx: SearchContext): Promise<SearchResult> {
   let province = query.province;
   let phrase = '';
@@ -159,32 +168,26 @@ export async function searchPlaces(repo: PlaceRepository, query: SearchQuery, ct
     box: near && boxAround(near.lat, near.lng, radius + COARSE_PRECISION_KM),
   };
   const start = (query.page - 1) * query.limit;
+  const scopes = repo.stats().then((r) => r.scopes.filter((s) => (!province || s.provinceSlug === province) && (!query.category || query.category.includes(s.category))));
+
   // Không cần chấm điểm từng bản ghi thì SQL sắp xếp và cắt trang luôn
-  const paged = !tokens.length && !near && !query.openNow;
-  const countAll = paged && !query.tags && !filter.cheap;
+  if (!tokens.length && !near && !query.openNow) {
+    const [scope, found, total] = await Promise.all([
+      scopes,
+      repo.find(filter, { limit: query.limit, offset: start }),
+      query.tags || filter.cheap ? repo.count(filter) : scopes.then((all) => all.reduce((n, s) => n + s.count, 0)),
+    ]);
+    return { items: found.map((p) => toSummary(p, ctx, baseScore(p), pickReasons(p))), total, page: query.page, pageSize: query.limit, facets: facetsOf(scope, ctx) };
+  }
 
-  const [{ scopes }, found, counted] = await Promise.all([
-    repo.stats(),
-    repo.find(filter, paged ? { limit: query.limit, offset: start } : undefined),
-    paged && !countAll ? repo.count(filter) : undefined,
-  ]);
-  // Phạm vi (tỉnh + danh mục) dùng để quyết định bật bộ lọc nào
-  const scope = scopes.filter((s) => (!province || s.provinceSlug === province) && (!query.category || query.category.includes(s.category)));
-  const facets = {
-    hasPriceData: scope.some((s) => s.hasPrice),
-    hasOpeningHours: scope.some((s) => s.hoursVerifiedAt != null && isHoursFresh({ periods: [], verifiedAt: s.hoursVerifiedAt }, ctx.now)),
-    hasRating: false,
-  };
-
-  const scored: { p: StoredPlace; score: number; reasons: string[]; dist: number }[] = [];
-  for (const p of found) {
+  const [scope, candidates] = await Promise.all([scopes, repo.candidates(filter)]);
+  const scored: { p: Candidate; score: number; reasons: string[]; dist: number }[] = [];
+  for (const p of candidates) {
     if (query.openNow && openStatus(p.openingHours, ctx.now) !== 'open') continue;
 
     const ts = textScore(p, tokens, phrase, ctx, rawTokens);
     if (ts < 0) continue;
-    const reasons: string[] = [];
     let score = ts + baseScore(p);
-    if (ts > 0) reasons.push('Khớp tìm kiếm');
 
     let dist = 0;
     if (near) {
@@ -192,18 +195,13 @@ export async function searchPlaces(repo: PlaceRepository, query: SearchQuery, ct
       if (dist > radius + COARSE_PRECISION_KM) continue;
       score += 2 * Math.max(0, 1 - dist / (radius + COARSE_PRECISION_KM));
     }
-    if (p.editorPick) reasons.push('Được biên tập chọn');
-    scored.push({ p, score, reasons, dist });
+    scored.push({ p, score, reasons: [...(ts > 0 ? ['Khớp tìm kiếm'] : []), ...pickReasons(p)], dist });
   }
 
   if (query.sort === 'distance' && near) scored.sort((a, b) => a.dist - b.dist);
-  else if (!paged) scored.sort((a, b) => b.score - a.score || byName(a.p, b.p));
+  else scored.sort((a, b) => b.score - a.score || byName(a.p, b.p));
 
-  return {
-    items: (paged ? scored : scored.slice(start, start + query.limit)).map((s) => toSummary(s.p, ctx, s.score, s.reasons)),
-    total: countAll ? scope.reduce((n, s) => n + s.count, 0) : (counted ?? scored.length),
-    page: query.page,
-    pageSize: query.limit,
-    facets,
-  };
+  const top = new Map(scored.slice(start, start + query.limit).map((s) => [s.p.id, s]));
+  const items = (await repo.findByIds([...top.keys()])).map((p) => toSummary(p, ctx, top.get(p.id)!.score, top.get(p.id)!.reasons));
+  return { items, total: scored.length, page: query.page, pageSize: query.limit, facets: facetsOf(scope, ctx) };
 }
