@@ -133,7 +133,7 @@ Trang chủ có 5 lựa chọn lớn: **Du lịch & chụp ảnh · Hẹn hò ·
 - `PlaceProvider` (`be/src/providers/PlaceProvider.ts`) là interface để UI không phụ thuộc nguồn dữ liệu.
   - `LocalPlaceProvider`: dữ liệu nội bộ, biên tập trong `be/data/places.json`. Ở local chạy với dữ liệu minh họa nên không cần API key; đây chính là "MockPlaceProvider" trong đặc tả.
   - `GooglePlacesProvider`: Places API (New), **chỉ chạy ở server**. Lấy thông tin và ảnh đầu tiên khi tìm; ảnh đi qua endpoint server để giữ kín key, hiển thị tác giả và nguồn Google Maps. Không lấy reviews, không cache hay lưu nội dung Google. Timeout 8 giây, retry 1 lần cho tìm kiếm; báo `requiresProviderMap` và `indexable: false`. Có unit test với fetch giả lập; **chưa chạy với key thật**.
-- `PlaceRepository` (chỉ đọc): `D1PlaceRepository` đọc D1, nạp từ `be/data/places.json` bằng `scripts/seed-d1.mjs`. Không có API ghi; sửa dữ liệu bằng cách sửa JSON rồi seed lại.
+- `PlaceRepository` (chỉ đọc): `D1PlaceRepository` đọc D1, nạp từ `be/data/places.json` và `photos.json` bằng `scripts/seed-d1.ts`. Không có API ghi; sửa dữ liệu bằng cách sửa JSON rồi seed lại.
 - **Xếp hạng giải thích được:**
   - Khớp từ khóa: tên > thẻ/danh mục > địa chỉ/mô tả. Có ưu tiên khớp đúng thẻ và đúng dấu để phân biệt "phở" với "phố".
   - Cộng thêm điểm khoảng cách, trạng thái xác minh, "biên tập chọn".
@@ -185,10 +185,10 @@ Giá tham khảo tại thời điểm viết; **kiểm tra lại bảng giá hi�
 
 ```bash
 cd be
-npx wrangler d1 migrations apply didaudi --remote   # migration
-npm run seed:sql && npx wrangler d1 execute didaudi --remote --file .seed.sql   # đồng bộ D1 theo places.json (xóa rồi nạp lại)
+npx wrangler d1 migrations apply didaudi --remote   # migration; chạy trước seed, deploy Worker sau cùng
+npm run seed:sql && npx wrangler d1 execute didaudi --remote --file .seed.sql   # đồng bộ D1 theo places.json và photos.json (xóa rồi nạp lại)
 npx wrangler secret put GOOGLE_PLACES_API_KEY       # tùy chọn
 npm run deploy
 ```
 Web trỏ `BACKEND_URL` tới URL Worker (`https://didaudi-api.<subdomain>.workers.dev`). `/v1/*` là bí danh của `/api/*` cho app mobile.
-Giới hạn: rate limit đếm theo từng isolate (không chia sẻ toàn cầu); D1 lưu địa điểm dạng JSON và lọc trong bộ nhớ (đủ cho vài nghìn điểm).
+Giới hạn: rate limit đếm theo từng isolate (không chia sẻ toàn cầu); tìm từ khóa trên cả nước quét hết bảng trong D1 (tính vào hạn mức số dòng đọc); đổi sang FTS5 khi vượt vài chục nghìn điểm.

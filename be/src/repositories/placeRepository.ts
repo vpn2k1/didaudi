@@ -1,18 +1,38 @@
-import type { PlaceRecord } from '../domain/schemas.js';
+import type { Category, Photo, PlaceRecord } from '../domain/schemas.js';
+import type { Box } from '../lib/geo.js';
 
-/** Nguồn địa điểm nội bộ (chỉ đọc). Runtime: D1, seed từ data/places.json. */
-export interface PlaceRepository {
-  list(): Promise<PlaceRecord[]>;
-  findBySlug(slug: string): Promise<PlaceRecord | undefined>;
+export type StoredPlace = PlaceRecord & { photo?: Photo };
+
+/** Mọi điều kiện đều phải khớp; riêng tags chỉ cần khớp một thẻ. */
+export interface PlaceFilter {
+  province?: string;
+  category?: Category[];
+  tags?: string[];
+  /** Từ khóa đã chuẩn hóa không dấu; mỗi từ phải có trong tên, thẻ, địa chỉ hoặc mô tả. */
+  words?: string[];
+  cheap?: boolean;
+  hasHours?: boolean;
+  box?: Box;
 }
 
-export class InMemoryPlaceRepository implements PlaceRepository {
-  constructor(private readonly items: PlaceRecord[] = []) {}
+export interface ScopeStats {
+  provinceSlug: string;
+  category: Category;
+  count: number;
+  hasPrice: boolean;
+  hoursVerifiedAt: string | null;
+}
 
-  async list() {
-    return this.items;
-  }
-  async findBySlug(slug: string) {
-    return this.items.find((p) => p.slug === slug);
-  }
+export type PlaceName = Pick<PlaceRecord, 'name' | 'area' | 'provinceSlug' | 'latitude' | 'longitude'>;
+
+/** Nguồn địa điểm nội bộ (chỉ đọc, chỉ bản đã công bố). Runtime: D1, seed từ data/places.json. */
+export interface PlaceRepository {
+  /** Có page: một trang theo thứ tự phù hợp nhất. Không có: mọi bản ghi khớp. */
+  find(filter: PlaceFilter, page?: { limit: number; offset: number }): Promise<StoredPlace[]>;
+  count(filter: PlaceFilter): Promise<number>;
+  findBySlug(slug: string): Promise<StoredPlace | undefined>;
+  photosBySlug(slugs: string[]): Promise<Record<string, Photo>>;
+  /** Số lượng theo tỉnh và danh mục, ảnh bìa mỗi tỉnh. */
+  stats(): Promise<{ scopes: ScopeStats[]; covers: Record<string, Photo> }>;
+  names(): Promise<PlaceName[]>;
 }

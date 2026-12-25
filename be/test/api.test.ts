@@ -3,7 +3,7 @@ import { createApp } from '../src/app.js';
 import type { Photo } from '../src/domain/schemas.js';
 import { LocalPlaceProvider } from '../src/providers/localPlaceProvider.js';
 import type { PlaceProvider } from '../src/providers/PlaceProvider.js';
-import { InMemoryPlaceRepository } from '../src/repositories/placeRepository.js';
+import { seededRepo } from './db.js';
 import { places, provinces, taxonomy } from './fixtures.js';
 
 // Gọi app Hono như supertest (chỉ GET).
@@ -18,14 +18,15 @@ function request(app: ReturnType<typeof createApp>) {
   };
 }
 
-function makeApp(photos: Record<string, Photo> = {}, googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }) {
-  const repo = new InMemoryPlaceRepository(places);
+async function makeApp(photos: Record<string, Photo> = {}, googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }) {
+  const repo = await seededRepo(places, taxonomy, photos);
   const provider = new LocalPlaceProvider(repo, () => ({ provinces, taxonomy }));
-  return { app: createApp({ provider, googleProvider, repo, provinces, taxonomy, photos, log: () => {} }), repo };
+  return { app: createApp({ provider, googleProvider, repo, provinces, taxonomy, log: () => {} }), repo };
 }
 
+const { app } = await makeApp();
+
 describe('public API', () => {
-  const { app } = makeApp();
 
   it('search + validation', async () => {
     const ok = await request(app).get('/api/places/search?q=pho');
@@ -58,7 +59,7 @@ describe('public API', () => {
       countByProvince: async () => ({}),
       photoUri: async () => 'https://lh3.googleusercontent.com/example',
     };
-    const { app: withGoogle } = makeApp({}, googleProvider);
+    const { app: withGoogle } = await makeApp({}, googleProvider);
     const r = await request(withGoogle).get('/api/google/places/search?q=pho&province=ha-noi');
     expect(r.status).toBe(200);
     expect(r.headers.get('cache-control')).toBe('private, no-store');
@@ -77,12 +78,15 @@ describe('public API', () => {
       file: 'File:Van Mieu.jpg', pageUrl: 'https://commons.wikimedia.org/wiki/File:Van_Mieu.jpg',
       thumbUrl: 'https://upload.wikimedia.org/example.jpg', author: 'Tác giả', license: 'CC BY 4.0', match: 'place', source: 'wikimedia',
     };
-    const { app: withPhotos } = makeApp({ p3: photo, p5: photo });
+    const { app: withPhotos } = await makeApp({ p3: photo, p5: photo });
     const list = await request(withPhotos).get('/api/provinces');
     const hanoi = list.body.items.find((p: { slug: string }) => p.slug === 'ha-noi');
     expect(hanoi.coverPhoto).toMatchObject({ url: photo.thumbUrl, author: photo.author, license: photo.license, pageUrl: photo.pageUrl });
     expect((await request(withPhotos).get('/api/provinces/ha-noi')).body.coverPhoto.url).toBe(photo.thumbUrl);
     expect(list.body.items.find((p: { slug: string }) => p.slug === 'tp-ho-chi-minh').coverPhoto).toBeNull();
+    // Bản nháp (p5) có ảnh nhưng không được lộ ra
+    expect(Object.keys((await request(withPhotos).get('/api/photos?slugs=van-mieu,nhap')).body.photos)).toEqual(['van-mieu']);
+    expect((await request(withPhotos).get('/api/places/van-mieu')).body.place.photo.url).toBe(photo.thumbUrl);
   });
 
   it('không còn API quản trị', async () => {
@@ -96,8 +100,6 @@ describe('public API', () => {
 });
 
 describe('gợi ý theo nhu cầu', () => {
-  const { app } = makeApp();
-
   it('plan: validate + trả lịch trình', async () => {
     expect((await request(app).get('/api/plan?intent=date')).status).toBe(400);
     expect((await request(app).get('/api/plan?intent=date&province=khong-co')).status).toBe(404);

@@ -23,22 +23,17 @@ export class LocalPlaceProvider implements PlaceProvider {
   ) {}
 
   async search(query: SearchQuery) {
-    return searchPlaces(await this.repo.list(), query, this.ctx());
+    return searchPlaces(this.repo, query, this.ctx());
   }
 
   async getBySlug(slug: string) {
     const p = await this.repo.findBySlug(slug);
-    if (!p || p.publicationStatus !== 'published') return null;
-    return toDetail(p, this.ctx());
+    return p ? toDetail(p, this.ctx()) : null;
   }
 
   async countByProvince() {
     const counts: Record<string, Partial<Record<Category, number>>> = {};
-    for (const p of await this.repo.list()) {
-      if (p.publicationStatus !== 'published') continue;
-      const c = (counts[p.provinceSlug] ??= {});
-      c[p.category] = (c[p.category] ?? 0) + 1;
-    }
+    for (const s of (await this.repo.stats()).scopes) (counts[s.provinceSlug] ??= {})[s.category] = s.count;
     return counts;
   }
 }

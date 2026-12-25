@@ -13,7 +13,7 @@ Trình duyệt → web/ (Next.js, cổng 3000)
                                                    │                  └─ GooglePlacesProvider → Places API (New)
 ```
 
-`be/src/worker.ts` đọc cấu hình từ bindings, đóng gói `provinces.json`, `taxonomy.json`, `photos.json`, đọc địa điểm từ D1 rồi lắp app. `be/src/app.ts` lắp middleware và route công khai (chỉ đọc). `web/next.config.ts` rewrite `/api/:path*`; `web/src/lib/api.ts` là client API chung. Server Components dùng `web/src/lib/server.ts` và `BACKEND_URL`, còn thành phần client dùng `/api` cùng origin.
+`be/src/worker.ts` đọc cấu hình từ bindings, đóng gói `provinces.json`, `taxonomy.json`, đọc địa điểm và ảnh từ D1 rồi lắp app. `be/src/app.ts` lắp middleware và route công khai (chỉ đọc). `web/next.config.ts` rewrite `/api/:path*`; `web/src/lib/api.ts` là client API chung. Server Components dùng `web/src/lib/server.ts` và `BACKEND_URL`, còn thành phần client dùng `/api` cùng origin.
 
 ## Bản đồ trách nhiệm
 
@@ -22,14 +22,14 @@ Trình duyệt → web/ (Next.js, cổng 3000)
 | Trường hoặc validation địa điểm | `be/src/domain/schemas.ts` | `be/src/providers/PlaceProvider.ts`, `web/src/lib/types.ts`, dữ liệu JSON |
 | Tìm kiếm, lọc và xếp hạng | `be/src/services/search.ts` | `be/src/routes/public.ts`, `web/src/components/ExploreView.tsx`, `be/test/search.test.ts` |
 | Gợi ý lịch trình | `be/src/services/planner.ts` | `be/src/routes/public.ts`, `web/src/components/planner/PlannerView.tsx`, `be/test/planner.test.ts` |
-| Dữ liệu local | `be/data/places.json`, `be/scripts/seed-d1.mjs`, `be/src/repositories/d1PlaceRepository.ts` | `be/migrations/`, `be/test/api.test.ts` |
+| Dữ liệu local | `be/data/places.json`, `be/scripts/seed-d1.ts`, `be/src/repositories/` (`seedSql.ts`, `d1PlaceRepository.ts`) | `be/migrations/`, `be/test/api.test.ts` |
 | Nguồn Google Places | `be/src/providers/googlePlacesProvider.ts` | `PlaceProvider` capabilities, hiển thị bản đồ, `be/test/google.test.ts` |
 | Trang, SEO và điều hướng | `web/src/app/` | `web/src/lib/format.ts`, `web/src/app/sitemap.ts`, `web/src/app/robots.ts` |
 | Bản đồ và vị trí người dùng | `web/src/components/MapView.tsx`, `useUserLocation.ts` | `web/src/lib/geo.ts`, `be/src/lib/geo.ts` |
 
 ## Hợp đồng dữ liệu
 
-`PlaceRepository` lưu bản ghi nội bộ; `D1PlaceRepository` lưu mỗi địa điểm là một dòng JSON trong D1 (cache 30 giây/isolate); `be/data/places.json` chỉ là nguồn seed. `PlaceProvider` chuyển nguồn dữ liệu thành `PlaceSummary`/`PlaceDetail` cho API. Route công khai lấy kết quả qua provider, trừ `/plan`, `/suggest` và `/photos` dựa trên dữ liệu nội bộ. `/plan` trả 501 khi provider không phải `local`.
+`PlaceRepository` lưu bản ghi nội bộ; `D1PlaceRepository` lưu mỗi địa điểm là một dòng JSON trong D1, kèm ảnh và các cột tính sẵn khi seed (chữ tìm kiếm không dấu, thẻ, giá rẻ, thứ hạng). SQL lọc theo tỉnh, danh mục, thẻ, từ khóa và khung tọa độ; không có từ khóa hay vị trí thì SQL cắt trang luôn, còn lại `search.ts` chấm điểm các bản ghi khớp. Số lượng theo tỉnh, ảnh bìa và danh sách tên cho ô gợi ý được cache 5 phút/isolate. Sửa cách tính chữ tìm kiếm, giá rẻ hoặc thứ hạng thì phải seed lại. `be/data/places.json` và `photos.json` chỉ là nguồn seed. `PlaceProvider` chuyển nguồn dữ liệu thành `PlaceSummary`/`PlaceDetail` cho API. Route công khai lấy kết quả qua provider, trừ `/plan`, `/suggest` và `/photos` dựa trên dữ liệu nội bộ. `/plan` trả 501 khi provider không phải `local`.
 
 Các endpoint công khai chính ở `be/src/routes/public.ts`: `/api/health`, `/meta`, `/provinces`, `/provinces/:slug`, `/provinces/:slug/places`, `/places/search`, `/google/places/search`, `/google/photo`, `/places/:slug`, `/plan`, `/suggest`, `/photos`. Endpoint Google chỉ bật khi server có key, không cache và có rate limit riêng; ảnh được tải qua server theo yêu cầu và không lưu trong `photos.json`. Dữ liệu local vẫn là nguồn mặc định. Schema Zod tại `be/src/domain/schemas.ts` và `be/src/services/planner.ts` là nguồn tham chiếu cho query và dữ liệu ghi.
 

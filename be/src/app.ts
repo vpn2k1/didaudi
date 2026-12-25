@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
 import { ZodError } from 'zod';
-import type { Photo, Province } from './domain/schemas.js';
+import type { Province } from './domain/schemas.js';
 import { ProviderError, type PlaceProvider } from './providers/PlaceProvider.js';
 import type { PlaceRepository } from './repositories/placeRepository.js';
 import { publicRoutes } from './routes/public.js';
@@ -13,7 +13,6 @@ export interface AppDeps {
   repo: PlaceRepository;
   provinces: Province[];
   taxonomy: Taxonomy;
-  photos?: Record<string, Photo>;
   log?: (line: string) => void;
 }
 
@@ -31,7 +30,7 @@ export function createApp(deps: AppDeps) {
 
   const provinces = () => deps.provinces;
   const taxonomy = () => deps.taxonomy;
-  const pub = publicRoutes({ provider: deps.provider, googleProvider: deps.googleProvider, repo: deps.repo, provinces, taxonomy, photos: deps.photos ?? {} });
+  const pub = publicRoutes({ provider: deps.provider, googleProvider: deps.googleProvider, repo: deps.repo, provinces, taxonomy });
   // /v1 là bí danh cho client mới (app)
   app.route('/api', pub);
   app.route('/v1', pub);

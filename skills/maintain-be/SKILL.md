@@ -11,12 +11,12 @@ description: Sửa hoặc mở rộng backend Cloudflare Workers (Hono) TypeScri
 
 - Hợp đồng dữ liệu, query và validation: `be/src/domain/schemas.ts`; đối chiếu `be/src/providers/PlaceProvider.ts` và `web/src/lib/types.ts` khi đổi response.
 - Endpoint công khai và cache header: `be/src/routes/public.ts`. Xếp hạng, bộ lọc, gợi ý vị trí và lịch trình: `be/src/services/`.
-- API chỉ đọc, không có admin hay đăng nhập. Sửa dữ liệu trong `be/data/places.json` rồi `npm --prefix be run db:local` (local) hoặc seed `--remote`.
+- API chỉ đọc, không có admin hay đăng nhập. Sửa dữ liệu trong `be/data/places.json` hoặc `photos.json` rồi `npm --prefix be run db:local` (local) hoặc seed `--remote`.
 - Lưu trữ hiện tại: `be/src/repositories/d1PlaceRepository.ts` (D1, migration ở `be/migrations/`). `be/db/schema.sql` chưa được kết nối runtime.
 - Tích hợp Google: `be/src/providers/googlePlacesProvider.ts`. Key chỉ ở server; giữ attribution, `requiresProviderMap`, `indexable=false` và không lưu nội dung Google vào repository.
 
 ## Kiểm tra thay đổi
 
-Chạy `npm --prefix be run typecheck` và `npm --prefix be test`. Với API mới hoặc thay đổi response, kiểm tra tác động tới client trong `web/src/lib/api.ts`, các type của web và các bài test API liên quan. Test hiện dùng Vitest/Supertest và có thể tạo app với repository trong bộ nhớ từ `be/test/fixtures.ts`, không cần ghi dữ liệu thật.
+Chạy `npm --prefix be run typecheck` và `npm --prefix be test`. Với API mới hoặc thay đổi response, kiểm tra tác động tới client trong `web/src/lib/api.ts`, các type của web và các bài test API liên quan. Test dùng Vitest; `be/test/db.ts` tạo D1 thật trong bộ nhớ từ `be/test/fixtures.ts`, không ghi dữ liệu thật.
 
 Nếu công việc là thêm/sửa bản ghi trong `be/data/`, đọc thêm [skill biên tập địa điểm](../curate-places/SKILL.md).

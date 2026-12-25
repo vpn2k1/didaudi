@@ -9,6 +9,20 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
+export interface Box {
+  south: number;
+  north: number;
+  west: number;
+  east: number;
+}
+
+/** Khung chữ nhật chứa trọn hình tròn bán kính km (dư 5%), để lọc thô bằng SQL trước khi tính haversineKm. */
+export function boxAround(lat: number, lng: number, km: number): Box {
+  const dLat = (km / 111) * 1.05;
+  const dLng = Math.min(360, dLat / Math.cos(toRad(lat)));
+  return { south: lat - dLat, north: lat + dLat, west: lng - dLng, east: lng + dLng };
+}
+
 /**
  * Làm tròn tọa độ user còn 2 chữ số thập phân (~1,1 km) trước khi dùng ở server,
  * để server không xử lý vị trí chính xác. Sai số tối đa ~0,8 km.

@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { searchQuerySchema, type Photo, type Province } from '../domain/schemas.js';
+import { searchQuerySchema, type Province } from '../domain/schemas.js';
 import { rateLimit } from '../lib/rateLimit.js';
 import type { PlaceProvider } from '../providers/PlaceProvider.js';
 import type { PlaceRepository } from '../repositories/placeRepository.js';
-import { buildPlan, PlanError, planQuerySchema } from '../services/planner.js';
+import { buildPlan, PlanError, planFilter, planQuerySchema } from '../services/planner.js';
 import { CHEAP_MAX_VND, DEFAULT_RADIUS_KM, type Taxonomy } from '../services/search.js';
 import { suggestLocations } from '../services/suggest.js';
 
@@ -12,7 +12,7 @@ const placeSlug = z.string().regex(/^[A-Za-z0-9_-]{2,320}$/);
 const NOT_FOUND = { error: 'NOT_FOUND', message: 'Không tìm thấy tỉnh/thành' };
 const TOO_FAST = 'Bạn thao tác quá nhanh, thử lại sau ít phút.';
 
-export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }; repo: PlaceRepository; provinces: () => Province[]; taxonomy: () => Taxonomy; photos: Record<string, Photo> }) {
+export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }; repo: PlaceRepository; provinces: () => Province[]; taxonomy: () => Taxonomy }) {
   const r = new Hono();
   const { provider } = deps;
   // Dữ liệu provider bên ngoài không được cache ở CDN; dữ liệu nội bộ cache ngắn
@@ -30,7 +30,7 @@ export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: P
     if (provider.info.id !== 'local') return c.json({ error: 'NOT_SUPPORTED', message: 'Gợi ý theo nhu cầu chỉ hỗ trợ dữ liệu nội bộ.' }, 501);
     try {
       const query = planQuerySchema.parse(c.req.query());
-      const plan = buildPlan(await deps.repo.list(), query, { provinces: deps.provinces(), taxonomy: deps.taxonomy(), photos: deps.photos });
+      const plan = buildPlan(await deps.repo.find(planFilter(query, deps.provinces())), query, { provinces: deps.provinces(), taxonomy: deps.taxonomy() });
       c.header('Cache-Control', 'private, no-store');
       return c.json({ plan, provider: provider.info });
     } catch (e) {
@@ -42,17 +42,16 @@ export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: P
   r.get('/suggest', async (c) => {
     const q = z.string().trim().min(1).max(60).parse(c.req.query('q'));
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ items: suggestLocations(q, await deps.repo.list(), deps.provinces()) });
+    return c.json({ items: suggestLocations(q, await deps.repo.names(), deps.provinces()) });
   });
 
   // Ảnh đại diện theo slug (dùng cho thẻ lựa chọn ở trang chủ)
   r.get('/photos', async (c) => {
     const slugs = z.string().max(400).parse(c.req.query('slugs') ?? '').split(',').filter(Boolean).slice(0, 20);
-    const records = await deps.repo.list();
+    const photos = await deps.repo.photosBySlug(slugs);
     const out: Record<string, { url: string; pageUrl: string; author: string; license: string }> = {};
     for (const slug of slugs) {
-      const rec = records.find((x) => x.slug === slug && x.publicationStatus === 'published');
-      const ph = rec && deps.photos[rec.id];
+      const ph = photos[slug];
       if (ph) out[slug] = { url: ph.thumbUrl, pageUrl: ph.pageUrl, author: ph.author, license: ph.license };
     }
     c.header('Cache-Control', 'public, max-age=300');
@@ -76,9 +75,7 @@ export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: P
   // Tỉnh/thành kèm số lượng và ảnh bìa
   async function describeProvince(p: Province) {
     const byCategory = (await provider.countByProvince())[p.slug] ?? {};
-    const records = provider.info.id === 'local' ? await deps.repo.list() : [];
-    const coverRecord = records.find((place) => place.provinceSlug === p.slug && place.publicationStatus === 'published' && deps.photos[place.id]?.match === 'place');
-    const cover = coverRecord && deps.photos[coverRecord.id];
+    const cover = provider.info.id === 'local' ? (await deps.repo.stats()).covers[p.slug] : undefined;
     return {
       ...p,
       placeCount: Object.values(byCategory).reduce((a, b) => a + (b ?? 0), 0),

@@ -117,6 +117,7 @@ Quy tắc:
 ### Bước 3. Đổi cách tìm kiếm trước khi tăng dữ liệu
 - API đang nạp toàn bộ địa điểm vào bộ nhớ; với 3.525 điểm, vài lần gọi thử đã mất gần 2 giây.
 - Lọc tỉnh, loại, từ khóa bằng SQL và chỉ mục trong D1; chuyển ảnh từ `photos.json` trong mã Worker vào D1.
+- **Kết quả (25/12/2026):** đã làm xong trên máy. Với 6.150 điểm, 95% lần gọi dưới 30 ms (chưa tính đường truyền). Bản thật trước khi đổi: 95% lần gọi dưới 930 ms; cần đo lại sau khi deploy.
 - **Xong khi:** với 6.150 điểm, tìm kiếm dưới 500 ms ở 95% lần gọi.
 
 ### Bước 4. Chạy theo đợt 1, 2, 3
@@ -147,7 +148,7 @@ Mỗi lần đưa lên bản thật: sao lưu D1, triển khai API, nạp dữ l
 
 ## 7. Cần bạn quyết
 
-1. Bước 0, 1, 2 đã làm. Tiếp theo là bước 3 (đổi cách tìm kiếm)?
+1. Bước 0 đến 3 đã làm. Tiếp theo là bước 4 (chạy theo đợt)?
 2. Có đăng ký đối tác Agoda, Booking không? Nếu chưa, chỉ dẫn link.
 3. Có bật Google Places trả phí không? Đề xuất: chưa, chỉ dùng nút mở Google Maps.
 

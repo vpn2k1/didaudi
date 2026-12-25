@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import type { Category, PlaceRecord } from '../domain/schemas.js';
-import { coarsen, haversineKm } from '../lib/geo.js';
+import type { Category, PlaceRecord, Province } from '../domain/schemas.js';
+import { boxAround, coarsen, COARSE_PRECISION_KM, haversineKm } from '../lib/geo.js';
 import type { PlaceSummary } from '../providers/PlaceProvider.js';
+import type { PlaceFilter, StoredPlace } from '../repositories/placeRepository.js';
 import { toSummary, type SearchContext } from './search.js';
 
 /**
@@ -183,7 +184,7 @@ const STOPS_BY_DURATION: Record<Duration, number> = { short: 2, halfday: 3, day:
 // ---------- Engine ----------
 
 interface Candidate {
-  p: PlaceRecord;
+  p: StoredPlace;
   dist: number;
   base: number;
   reasons: string[];
@@ -203,8 +204,8 @@ function timeFit(p: PlaceRecord, time?: TimeOfDay): number | null {
 
 const tagMatches = (p: PlaceRecord, tags: string[]) => p.tags.filter((t) => tags.includes(t)).length;
 
-export function buildPlan(records: PlaceRecord[], q: PlanQuery, ctx: SearchContext): PlanResult {
-  const province = q.province ? ctx.provinces.find((p) => p.slug === q.province) : undefined;
+function planArea(q: PlanQuery, provinces: Province[]) {
+  const province = q.province ? provinces.find((p) => p.slug === q.province) : undefined;
   if (q.province && !province) throw new PlanError('Không tìm thấy tỉnh/thành', 404);
 
   // Điểm xuất phát: điểm người dùng chọn > GPS (làm tròn) > trung tâm tỉnh
@@ -216,6 +217,20 @@ export function buildPlan(records: PlaceRecord[], q: PlanQuery, ctx: SearchConte
 
   // Chọn tỉnh mà không có vị trí → tìm trong cả tỉnh, không giới hạn bán kính
   const radius = anchor.precision === 'province' && !q.radius ? null : (q.radius ?? DEFAULT_RADIUS[q.intent]);
+  return { province, anchor, radius };
+}
+
+/** Phạm vi cần đọc từ kho dữ liệu; buildPlan tự lọc chính xác lại. */
+export function planFilter(q: PlanQuery, provinces: Province[]): PlaceFilter {
+  const { province, anchor, radius } = planArea(q, provinces);
+  return {
+    province: anchor.precision === 'province' ? province!.slug : undefined,
+    box: radius == null ? undefined : boxAround(anchor.lat, anchor.lng, radius + COARSE_PRECISION_KM),
+  };
+}
+
+export function buildPlan(records: StoredPlace[], q: PlanQuery, ctx: SearchContext): PlanResult {
+  const { province, anchor, radius } = planArea(q, ctx.provinces);
   const prefTags = [...new Set(q.prefs.flatMap((p) => PREF_TAGS[p] ?? [p]))];
   // Lịch trình cả ngày trải qua nhiều buổi → không lọc theo một thời điểm
   const time = q.duration === 'day' || q.duration === 'multiday' ? undefined : q.time;
@@ -227,7 +242,7 @@ export function buildPlan(records: PlaceRecord[], q: PlanQuery, ctx: SearchConte
     if (p.publicationStatus !== 'published') continue;
     if (province && anchor.precision === 'province' && p.provinceSlug !== province.slug) continue;
     const dist = haversineKm(anchor.lat, anchor.lng, p.latitude, p.longitude);
-    if (radius != null && dist > radius + (anchor.precision === 'coarse' ? 0.8 : 0)) continue;
+    if (radius != null && dist > radius + (anchor.precision === 'coarse' ? COARSE_PRECISION_KM : 0)) continue;
     const tf = timeFit(p, time);
     if (tf == null) continue;
     if (q.budget != null && p.priceLevel != null && p.priceLevel > q.budget) continue;

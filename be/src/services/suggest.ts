@@ -1,5 +1,6 @@
-import type { PlaceRecord, Province } from '../domain/schemas.js';
+import type { Province } from '../domain/schemas.js';
 import { normalize } from '../lib/text.js';
+import type { PlaceName } from '../repositories/placeRepository.js';
 
 export interface LocationSuggestion {
   type: 'province' | 'area' | 'place';
@@ -14,10 +15,9 @@ export interface LocationSuggestion {
  * Gợi ý điểm xuất phát cho ô "Nhập địa điểm": tỉnh/thành, khu vực (vd. "Phố cổ", "Hồ Tây")
  * và địa điểm đã có. Không gọi dịch vụ geocoding bên ngoài.
  */
-export function suggestLocations(q: string, records: PlaceRecord[], provinces: Province[], limit = 8): LocationSuggestion[] {
+export function suggestLocations(q: string, records: PlaceName[], provinces: Province[], limit = 8): LocationSuggestion[] {
   const nq = normalize(q);
   if (nq.length < 1) return [];
-  const published = records.filter((p) => p.publicationStatus === 'published');
   const provinceName = (slug: string) => provinces.find((p) => p.slug === slug)?.name ?? '';
   const out: (LocationSuggestion & { rank: number })[] = [];
   const rankOf = (text: string) => {
@@ -37,7 +37,7 @@ export function suggestLocations(q: string, records: PlaceRecord[], provinces: P
 
   // Khu vực = nhóm địa điểm cùng "area" trong 1 tỉnh, lấy tâm trung bình
   const areas = new Map<string, { area: string; provinceSlug: string; lat: number; lng: number; n: number }>();
-  for (const p of published) {
+  for (const p of records) {
     if (!p.area) continue;
     const key = `${p.provinceSlug}|${p.area}`;
     const a = areas.get(key) ?? { area: p.area, provinceSlug: p.provinceSlug, lat: 0, lng: 0, n: 0 };
@@ -51,7 +51,7 @@ export function suggestLocations(q: string, records: PlaceRecord[], provinces: P
     if (r >= 0) out.push({ type: 'area', label: a.area, sublabel: `Khu vực · ${provinceName(a.provinceSlug)}`, lat: a.lat / a.n, lng: a.lng / a.n, provinceSlug: a.provinceSlug, rank: r + 0.5 });
   }
 
-  for (const p of published) {
+  for (const p of records) {
     const r = rankOf(p.name);
     if (r >= 0) out.push({ type: 'place', label: p.name, sublabel: [p.area, provinceName(p.provinceSlug)].filter(Boolean).join(' · '), lat: p.latitude, lng: p.longitude, provinceSlug: p.provinceSlug, rank: r + 1 });
   }

@@ -11,7 +11,7 @@
     "verify": "node scripts/verify-osm.mjs",
     "verify:apply": "node scripts/verify-osm.mjs --apply",
     "deploy": "wrangler deploy",
-    "seed:sql": "node scripts/seed-d1.mjs > .seed.sql",
+    "seed:sql": "tsx scripts/seed-d1.ts > .seed.sql",
     "db:local": "wrangler d1 migrations apply didaudi --local && npm run seed:sql && wrangler d1 execute didaudi --local --file .seed.sql",
     "predev": "npm run db:local"
   },
