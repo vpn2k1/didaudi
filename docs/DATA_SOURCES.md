@@ -1,6 +1,6 @@
 # Tìm và biên tập dữ liệu địa điểm
 
-Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công, 3.477 từ OSM/Wikidata và 1.823 từ Overture Maps (24, 25 và 31/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá khi chưa có nguồn chính thức (xem mục Giá), giờ mở cửa hoặc đánh giá.
+Danh bạ trong `be/data/places.json` gồm 145 địa điểm chọn thủ công, 3.578 từ OSM/Wikidata và 2.452 từ Overture Maps (24, 25 và 31/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá khi chưa có nguồn chính thức (xem mục Giá), giờ mở cửa hoặc đánh giá.
 
 ## Tìm theo tên và tỉnh
 
