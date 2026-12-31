@@ -1,0 +1,7 @@
+{
+  // Dự án Cloudflare Pages "didaudi" (didaudi.pages.dev), tự phát hành khi push main. Web và API có cấu hình riêng ở web/ và be/.
+  "name": "didaudi",
+  "pages_build_output_dir": "./pages",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "WEB", "service": "didaudi-web-dev" }]
+}
