@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FreeDayView } from '@/components/trip/FreeDayView';
 import { Notice } from '@/components/ui';
 import { FREE_DAY_PATH, FREE_ROUTES, freeDayEnded } from '@/lib/freeDay';
+import { memo } from '@/lib/memo';
 import { api } from '@/lib/server';
 import { toTripPlace } from '@/lib/trip';
 
@@ -9,6 +10,9 @@ const title = '17 điểm miễn phí ở Hà Nội ngày 1/1/2027';
 const description = 'Danh sách 17 di tích, bảo tàng ở Hà Nội miễn phí vé vào cổng ngày 1/1/2027 và 5 lộ trình đi trong ngày.';
 export const metadata: Metadata = { title, description, alternates: { canonical: FREE_DAY_PATH }, openGraph: { title, description, url: FREE_DAY_PATH } };
 export const dynamic = 'force-dynamic';
+
+// Mỗi lượt xem cần 17 điểm mà API giới hạn 120 lượt/phút: nhớ 5 phút. Chỉ giữ dữ liệu nội bộ, không giữ dữ liệu Google.
+const loadPlace = memo((slug) => api().place(slug).then((r) => ({ value: toTripPlace(r.place), keep: r.provider.id === 'local' })).catch(() => null), 5 * 60_000);
 
 const SOURCES = [
   ['Danh sách và phạm vi miễn vé (Bnews)', 'https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html'],
@@ -20,9 +24,8 @@ const SOURCES = [
 
 export default async function FreeDayPage() {
   const ended = freeDayEnded();
-  const client = api();
   // Thiếu địa điểm nào thì trang vẫn hiện tên và địa chỉ của điểm đó
-  const places = await Promise.all(FREE_ROUTES.flatMap((r) => r.stops).map((s) => client.place(s.slug).then((r) => toTripPlace(r.place)).catch(() => null)));
+  const places = await Promise.all(FREE_ROUTES.flatMap((r) => r.stops).map((s) => loadPlace(s.slug)));
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-10 pt-6 md:pt-8">
