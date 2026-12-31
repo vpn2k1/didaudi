@@ -100,13 +100,13 @@ describe('public API', () => {
 });
 
 describe('gợi ý theo nhu cầu', () => {
-  it('plan: validate + trả lịch trình', async () => {
+  it('plan: validate + trả các cụm điểm', async () => {
     expect((await request(app).get('/api/plan?intent=date')).status).toBe(400);
     expect((await request(app).get('/api/plan?intent=date&province=khong-co')).status).toBe(404);
     const r = await request(app).get('/api/plan?intent=food&near=21.03,105.85&radius=5');
     expect(r.status).toBe(200);
     expect(r.headers.get('cache-control')).toContain('no-store');
-    expect(r.body.plan.stops.length).toBeGreaterThan(0);
+    expect(r.body.plan.options.length).toBeGreaterThan(0);
     expect(r.body.plan.anchor.precision).toBe('coarse');
   });
 

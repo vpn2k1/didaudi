@@ -13,7 +13,7 @@ export function IntentGrid({ province, photos = {} }: { province?: string; photo
         return (
           <Link
             key={it.id}
-            href={`/goi-y/${it.slug}${province ? `?province=${province}` : ''}`}
+            href={`/goi-y?intent=${it.id}${province ? `&province=${province}` : ''}`}
             className="group flex items-center gap-3 rounded-[20px] border border-line bg-surface p-3 text-ink transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-900/10 focus-visible:ring-4 focus-visible:ring-gold-400 lg:flex-col lg:items-stretch lg:gap-3.5 lg:p-4"
           >
             <div className="relative size-[72px] shrink-0 overflow-hidden rounded-xl lg:h-36 lg:w-full lg:rounded-2xl">

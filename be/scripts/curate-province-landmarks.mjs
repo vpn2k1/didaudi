@@ -45,7 +45,7 @@ const reviewed = [
 const titles = reviewed.map((row) => `File:${row.file}`);
 const url = new URL('https://commons.wikimedia.org/w/api.php');
 url.search = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|extmetadata|mime|size', iiurlwidth: '1000', titles: titles.join('|') }).toString();
-const response = await fetch(url, { headers: { 'User-Agent': 'DiDauVietNam/0.3 (photo attribution review)' }, signal: AbortSignal.timeout(20000) });
+const response = await fetch(url, { headers: { 'User-Agent': 'open-place-data-script/1.0' }, signal: AbortSignal.timeout(20000) });
 if (!response.ok) throw new Error(`Commons HTTP ${response.status}`);
 const result = await response.json();
 const pages = Object.values(result.query?.pages ?? {});

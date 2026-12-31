@@ -38,53 +38,48 @@ describe('planQuerySchema', () => {
   });
 });
 
-describe('buildPlan – hẹn hò', () => {
-  it('buổi tối: ăn tối → dạo → tráng miệng, tôn trọng ngân sách, bỏ bảo tàng', () => {
-    const r = plan({ intent: 'date', near: '21.0287,105.8524', time: 'evening', duration: 'halfday', budget: '2' });
-    expect(r.stops.map((s) => s.slotKey)).toEqual(['dinner', 'walk', 'dessert']);
-    const ids = r.stops.map((s) => s.place.id);
-    expect(ids).not.toContain('nha-hang-dat'); // vượt ngân sách
-    expect(ids).not.toContain('bao-tang'); // buổi tối thường đóng cửa
+const ids = (q: Record<string, string>) => plan(q).options.map((o) => o.places.map((p) => p.id));
+
+describe('buildPlan', () => {
+  it('hẹn hò buổi tối: ăn tối → dạo → tráng miệng, tôn trọng ngân sách, bỏ bảo tàng', () => {
+    const r = plan({ intent: 'date', near: '21.0287,105.8524', time: 'evening', budget: '2' });
     expect(r.anchor.precision).toBe('coarse');
-    expect(r.showRoute).toBe(true);
-    expect(r.stops[0]!.legKm).toBeGreaterThanOrEqual(0);
+    expect(r.options[0]!.places.map((p) => p.id)).toEqual(['bun-cha', 'ho', 'kem']);
+    const all = r.options.flatMap((o) => o.places.map((p) => p.id));
+    expect(all).not.toContain('nha-hang-dat'); // vượt ngân sách
+    expect(all).not.toContain('bao-tang'); // buổi tối thường đóng cửa
   });
 
-  it('không có ứng viên cho một mục → ghi chú, không bịa', () => {
-    const r = plan({ intent: 'date', province: 'da-nang', time: 'evening' });
-    expect(r.notes.some((n) => n.includes('Chưa tìm thấy'))).toBe(true);
+  it('không có ứng viên cho điểm chính → không bịa cụm', () => {
+    expect(ids({ intent: 'date', province: 'da-nang', time: 'evening' })).toEqual([]);
   });
-});
 
-describe('buildPlan – du lịch', () => {
-  it('chọn tỉnh: chỉ lấy điểm trong tỉnh, sắp từ gần đến xa so với trung tâm tỉnh', () => {
-    const r = plan({ intent: 'travel', province: 'da-nang', duration: 'day' });
+  it('du lịch: chọn tỉnh chỉ lấy điểm trong tỉnh, ghé điểm gần trước', () => {
+    const r = plan({ intent: 'travel', province: 'da-nang' });
     expect(r.anchor.precision).toBe('province');
-    expect(r.radiusKm).toBeNull();
-    expect(r.stops.map((s) => s.place.id).sort()).toEqual(['bien', 'nui']);
-    const d = r.stops.map((s) => s.distanceKm);
-    expect([...d].sort((a, b) => a - b)).toEqual(d);
-    expect(r.stops.every((s) => s.tip)).toBe(true);
+    expect(r.options.flatMap((o) => o.places.map((p) => p.id)).sort()).toEqual(['bien', 'nui']);
   });
 
-  it('nhiều ngày: gán số ngày cho từng điểm', () => {
-    const r = plan({ intent: 'travel', near: '21.0287,105.8524', duration: 'multiday', radius: '10' });
-    expect(r.stops[0]!.day).toBe(1);
+  it('tối đa 4 cụm mỗi vòng, không trùng điểm, có cụm một điểm và điểm trong cụm ở gần nhau', () => {
+    // 3 vòng: ~5 km, ~30 km, ~90 km về phía bắc; mỗi vòng 6 nhóm 3 điểm
+    const many = [5, 30, 90].flatMap((d) => [...Array(18).keys()].map((i) => mk({ id: `p${d}-${i}`, name: `P${d}-${i}`, category: 'sight', latitude: 21.0287 + d / 111, longitude: 105.8524 + Math.floor(i / 3) * 0.05 + i * 0.001, tags: ['nui'] })));
+    const { options } = buildPlan(many, planQuerySchema.parse({ intent: 'travel', from: '21.0287,105.8524' }), ctx);
+    expect(options).toHaveLength(12);
+    const all = options.flatMap((o) => o.places.map((p) => p.id));
+    expect(new Set(all).size).toBe(all.length);
+    expect(options.filter((o) => o.places.length === 1).length).toBeGreaterThanOrEqual(3);
+    for (const o of options) expect(new Set(o.places.map((p) => p.id.split('-')[0])).size).toBe(1);
   });
-});
 
-describe('buildPlan – ăn uống / cà phê', () => {
-  it('ăn uống: lọc theo món & ngân sách, không vẽ lộ trình', () => {
+  it('ăn uống: lọc theo ngân sách, điểm chính là quán ăn', () => {
     const r = plan({ intent: 'food', from: '21.03,105.852', fromLabel: 'Phố cổ', budget: '1' });
     expect(r.anchor).toMatchObject({ precision: 'exact', label: 'Phố cổ' });
-    expect(r.showRoute).toBe(false);
-    expect(r.stops.every((s) => s.place.category === 'food')).toBe(true);
-    expect(r.stops.map((s) => s.place.id)).not.toContain('nha-hang-dat');
+    expect(r.options.every((o) => o.places[0]!.category === 'food')).toBe(true);
+    expect(r.options.flatMap((o) => o.places.map((p) => p.id))).not.toContain('nha-hang-dat');
   });
 
   it('cà phê theo sở thích view đẹp', () => {
-    const r = plan({ intent: 'cafe', near: '21.0287,105.8524', prefs: 'view-dep' });
-    expect(r.stops[0]?.place.id).toBe('cafe');
+    expect(ids({ intent: 'cafe', near: '21.0287,105.8524', prefs: 'view-dep' })[0]![0]).toBe('cafe');
   });
 });
 

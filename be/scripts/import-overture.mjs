@@ -21,6 +21,8 @@ const SIGHT_TYPES = /^(historic_site|monument|palace|castle|fort|lighthouse|shri
 const FUN_TYPES = /^(amusement_park|water_park|movie_theater|theatre_venue|aquarium|zoo|bowling_alley)$/;
 // Overture gộp cả trang Facebook của doanh nghiệp khác ngành vào nhóm ăn uống, lưu trú
 const NOT_VENUE = /áo cưới|studio|phòng vé|máy bay|xưởng|xuong san xuat|siêu thị|thư viện|karaoke|kraoke|shisha|massage|spa$|wedding|tiệc|sự kiện|event|nội thất|bất động sản|cho thuê|for rent|tuyển dụng|đồ uống nhập|rượu vang|wine store|nguyên liệu|setup|đào tạo|dạy|academy|chuyên sỉ|giá sỉ|cung cấp|đồn biên phòng|group|club|\bship\b|giao hàng|delivery|đặt tiệc|suất ăn|catering|food ?truck|giá rẻ|bãi đỗ xe|tower$|^thành phố|cầu vượt|chung cư|\bshop\b|bakery|tiệm bánh|bánh sinh nhật|hoa quả/iu;
+// Chủ trang hay chèn số di động vào tên hoặc địa chỉ: "0905.359.351", "0936 6..."
+const PHONE = /(?:\+?84|0)(?:[ .-]?\d){8,}|\d{9}/;
 
 function classify(r) {
   const types = r.types ?? [];
@@ -41,8 +43,8 @@ function classify(r) {
     return { category: 'stay', tags: [byName?.[1] ?? STAY.find(([t]) => t === type)?.[1] ?? 'khach-san'] };
   }
   if (FUN_TYPES.test(type) && FUN_NAME.test(r.name)) return { category: 'fun', tags: type === 'theatre_venue' ? ['nghe-thuat'] : ['giai-tri'] };
-  // Điểm tham quan trên Overture lẫn nhiều nơi không liên quan: chỉ nhận khi tên cũng đúng dạng
-  if (SIGHT_TYPES.test(type) && SIGHT_NAME.test(r.name)) return { category: 'sight', tags: SIGHT_TAG.filter(([re]) => re.test(r.name)).map(([, t]) => t) };
+  // Điểm tham quan trên Overture lẫn nhiều nơi không liên quan: chỉ nhận khi tên cũng đúng dạng hoặc đã duyệt tay
+  if (SIGHT_TYPES.test(type) && (SIGHT_NAME.test(r.name) || r.id in excluded.reviewed)) return { category: 'sight', tags: SIGHT_TAG.filter(([re]) => re.test(r.name)).map(([, t]) => t) };
   return null;
 }
 
@@ -57,13 +59,16 @@ const url = (list, name) => (list ?? []).map((u) => u.trim()).find((u) => /^http
 /** Chỉ giữ số máy bàn và tổng đài; số di động có thể là số cá nhân của chủ quán. */
 const landline = (list) => (list ?? []).map((p) => p.replace(/[^\d+]/g, '').replace(/^\+?84/, '0')).find((p) => /^02\d{9}$|^1[89]00\d{4,6}$/.test(p)) ?? null;
 
+// Facebook chỉ hạ chữ ASCII của tên viết hoa: "PhỞ BÁT ĐÀN" -> "Phở Bát Đàn"
+const fixCase = (name) => (name.split(' ').some((w) => /[a-z]/.test(w) && /\p{L}(?=[^\x00-\x7f])\p{Lu}/u.test(w)) ? name.toLowerCase().replace(/(^|[\s(-])\p{L}/gu, (m) => m.toUpperCase()) : name);
+
 function toPlace(r) {
-  const name = excluded.reviewed[r.id] ?? clean(r.name ?? '');
-  if (!usableName(name) || NOT_VENUE.test(name)) return null;
+  const name = excluded.reviewed[r.id] ?? fixCase(clean(r.name ?? ''));
+  if (!usableName(name) || NOT_VENUE.test(name) || PHONE.test(name)) return null;
   const kind = classify({ ...r, name });
   if (!kind) return null;
   const address = clean(r.address ?? '');
-  const okAddress = address.length >= 6 && address.length <= 120 && !/unnamed|https?:/i.test(address);
+  const okAddress = address.length >= 6 && address.length <= 120 && !/unnamed|https?:/i.test(address) && !PHONE.test(address);
   // Quán và chỗ ở phải có địa chỉ để người dùng tự kiểm tra được
   if (/food|cafe|stay/.test(kind.category) && !(okAddress && /\d/.test(address))) return null;
   const site = url(r.websites, name);

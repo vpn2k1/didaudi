@@ -134,6 +134,23 @@ Mỗi tỉnh làm đủ bốn việc:
 - **Chụp ảnh:** mỗi tỉnh có ít nhất 8 điểm.
 - **Ảnh thật:** mới thêm 5 ảnh đúng địa điểm, đã xem từng ảnh. Wikimedia Commons quá tải nên phần lớn điểm tham quan mới chưa tìm được; cần chạy lại.
 
+**Kết quả đợt 2 (31/12/2026, chưa đưa lên bản thật):** thêm 549 nơi ở 11 tỉnh, tổng 5.440.
+- **Số điểm:** 8 tỉnh đạt mục tiêu 100; Sơn La 99, Tuyên Quang 199 (mục tiêu 200). Điện Biên 82 và Lai Châu 57 không đạt: đã dùng hết những nơi qua được bộ lọc của cả OSM và Overture.
+- **Soát:** đọc hết tên quán, chỗ ở; điểm tham quan từ Overture duyệt tay. Loại các trang Facebook ngành khác (vàng bạc, ngân hàng, trung tâm Anh ngữ…). Chưa kiểm tra từng nơi có còn mở cửa không.
+- **Giá:** thêm 5 nơi (hang Lùng Khúy, thác Tiên, Bảo tàng Tân Trào, Bảo tàng Chiến thắng Điện Biên Phủ, rừng Trần Hưng Đạo miễn phí). Còn thiếu: cột cờ Lũng Cú, Dinh Vua Mèo (có trong Nghị quyết 39/2025 của Tuyên Quang nhưng chưa mở được bảng phí gốc); thác Bản Giốc, động Ngườm Ngao (nghị quyết mới năm 2026, chưa tìm được mức); Mũi Cà Mau (chỉ có bản dự thảo); hồ Ba Bể, Tam Thanh, Nhà tù Sơn La (nguồn không thống nhất hoặc không mở được).
+- **Giờ mở cửa:** 4 điểm di tích Điện Biên Phủ.
+- **Chụp ảnh:** mỗi tỉnh có ít nhất 5 điểm.
+- **Ảnh thật:** thêm 8 ảnh đúng địa điểm, đã xem từng ảnh. Đã tìm trên Commons cho mọi điểm tham quan còn thiếu ảnh (trừ chợ) ở 11 tỉnh; 17 ảnh khớp tên nhưng sai nơi đã bỏ. Nên không chạy `fetch-photos.mjs` rồi dùng thẳng kết quả.
+
+**Kết quả đợt 3 (31/12/2026, chưa đưa lên bản thật):** thêm 730 nơi ở 13 tỉnh, thành; mỗi nơi có từ 150 đến 156 điểm.
+- **Nguồn:** 101 nơi từ OSM/Wikidata, 629 từ Overture. Quán và chỗ ở lấy từ Overture vì phần còn lại trên OSM phần lớn thiếu địa chỉ.
+- **Soát:** đọc hết tên quán, chỗ ở; điểm tham quan duyệt tay. Đã bù các điểm nổi tiếng bộ lọc bỏ sót (Gành Đá Đĩa, Kỳ Co, Eo Gió, Địa đạo Vịnh Mốc, La Vang, Đồ Sơn, Kiếp Bạc…), dùng tọa độ OSM khi Overture ghim lệch. Chưa kiểm tra từng nơi có còn mở cửa không.
+- **Chưa thêm vì các nguồn ghim khác nhau:** bãi biển Hải Tiến, Sun World Sầm Sơn, bãi biển Sa Huỳnh, Chùa Chén Kiểu, Đền Cao An Phụ, Thiền viện Trúc Lâm Hàm Rồng, Đền Chúa Thác Bờ.
+- **Giá:** thêm 16 nơi (Cát Bà, Côn Sơn – Kiếp Bạc, Phong Nha, Thiên Đường, Thành Nhà Hồ, Lam Kinh, Gành Đá Đĩa…). Còn thiếu: Núi Bà Đen (bảng giá hết hạn 31/12/2026), Yok Đôn, Tràm Chim, Tam Đảo, Đền Hùng, Lý Sơn, Bảo tàng Quang Trung, Tháp Đôi, Tháp Bánh Ít (nguồn không thống nhất, đã cũ hoặc không mở được).
+- **Giờ mở cửa:** Bảo tàng Đồng Tháp và Bảo tàng Tiền Giang.
+- **Chụp ảnh:** mỗi tỉnh có ít nhất 6 điểm.
+- **Ảnh thật:** @@ANH@@
+
 **Xong mỗi đợt khi:** đạt số điểm mục tiêu, hoặc ghi rõ vì sao nguồn không đủ; ít nhất 60% điểm có bán vé ở đợt 1 có giá kèm nguồn; mỗi tỉnh có ít nhất 5 điểm chụp ảnh.
 
 ### Bước 5. Giá phòng qua đối tác (chạy song song)
@@ -155,7 +172,7 @@ Mỗi lần đưa lên bản thật: sao lưu D1, triển khai API, nạp dữ l
 
 ## 7. Cần bạn quyết
 
-1. Bước 0 đến 3 và đợt 1 của bước 4 đã làm. Tiếp theo là đợt 2?
+1. Bước 0 đến 4 đã làm (đủ ba đợt). Có đưa đợt 2 và 3 lên bản thật không?
 2. Có đăng ký đối tác Agoda, Booking không? Nếu chưa, chỉ dẫn link.
 3. Có bật Google Places trả phí không? Đề xuất: chưa, chỉ dùng nút mở Google Maps.
 

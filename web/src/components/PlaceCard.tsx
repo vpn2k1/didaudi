@@ -104,7 +104,7 @@ export function PlaceCard({ place: p, meta, provinceName, selected, onSelect, on
               onClick={onCompare}
               aria-pressed={compared}
               aria-label={`${compared ? 'Bỏ so sánh' : 'So sánh'} ${p.name}`}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${compared ? 'bg-gold-400 text-ink' : 'bg-white/90 text-brand-700 hover:bg-white'}`}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${compared ? 'bg-brand-600 text-white' : 'bg-white/90 text-brand-700 hover:bg-white'}`}
             >
               {compared ? 'Đã chọn' : 'So sánh'}
             </button>

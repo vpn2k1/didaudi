@@ -1,14 +1,8 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { TripMap } from '@/components/trip/TripMap';
+import { TripScreen } from '@/components/trip/TripScreen';
 
-export const metadata: Metadata = { title: 'Bản đồ hành trình', robots: { index: false } };
+export const metadata: Metadata = { title: 'Bản đồ chuyến đi', robots: { index: false } };
 
-export default async function TripMapPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return (
-    <Suspense>
-      <TripMap id={id} />
-    </Suspense>
-  );
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <TripScreen id={(await params).id} view="ban-do" />;
 }

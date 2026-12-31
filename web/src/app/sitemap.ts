@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { publicEnv } from '@/config/env';
 import { isIndexablePlace } from '@/lib/format';
+import { FREE_DAY_PATH, freeDayEnded } from '@/lib/freeDay';
 import { api } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${base}/tinh-thanh`, changeFrequency: 'monthly', priority: 0.5 },
+    ...(freeDayEnded() ? [] : [{ url: `${base}${FREE_DAY_PATH}`, changeFrequency: 'daily' as const, priority: 0.8 }]),
   ];
   if (!publicEnv.allowIndexing) return entries;
 

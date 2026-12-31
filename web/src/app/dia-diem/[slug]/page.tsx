@@ -7,13 +7,14 @@ import { DistanceFromUser, PlaceMap } from '@/components/PlaceDetailClient';
 import { PlaceImage } from '@/components/PlaceImage';
 import { PhotoAttribution } from '@/components/PhotoAttribution';
 import { Icon, type IconName } from '@/components/Icon';
-import { SeasonCallout, SeasonInfo } from '@/components/detail/Season';
+import { PlacePanel } from '@/components/trip/PlacePanel';
 import { DemoBadge, Pill } from '@/components/ui';
 import { publicEnv } from '@/config/env';
 import { ApiError } from '@/lib/api';
 import { directionsUrl, formatDate, formatPriceLevel, formatPriceRange, isIndexablePlace, isPriceStale, OPEN_STATUS_LABEL, VERIFICATION_LABEL, WEEKDAYS } from '@/lib/format';
 import { api } from '@/lib/server';
 import { normalizeText } from '@/lib/text';
+import { toTripPlace } from '@/lib/trip';
 
 type Params = Promise<{ slug: string }>;
 
@@ -82,6 +83,8 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
       ),
     });
   else if (p.priceLevel != null) infoRows.push({ icon: 'tag', label: 'Mức giá', value: <>{formatPriceLevel(p.priceLevel)}{p.priceLevel > 0 && ' / người'} <span className="text-muted">(ước tính, minh họa)</span></> });
+  else infoRows.push({ icon: 'tag', label: 'Giá', value: <span className="text-gold-700">Chưa rõ</span> });
+  if (!p.openingHours && !open) infoRows.push({ icon: 'clock', label: 'Giờ mở cửa', value: <span className="text-gold-700">Chưa rõ</span> });
   if (p.rating != null)
     infoRows.push({
       icon: 'star',
@@ -131,8 +134,8 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
         <nav aria-label="Breadcrumb" className="text-sm text-brand-600">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <Link href="/" className="hover:underline">
-                Khám phá
+              <Link href="/tinh-thanh" className="hover:underline">
+                Cả nước
               </Link>
             </li>
             {province && (
@@ -187,9 +190,9 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
           {p.description && <p className="mt-5 text-[17px] leading-relaxed text-ink/90">{p.description}</p>}
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <a href={p.googleMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gold-400 px-4 py-3.5 font-semibold text-ink shadow-md shadow-gold-400/30 transition hover:bg-gold-500">
+            <a href={p.googleMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-canvas px-4 py-3.5 font-semibold ring-1 ring-line transition hover:bg-brand-50 hover:text-brand-700">
               <Icon name="external" />
-              Mở trên Google Maps
+              {!p.openingHours || !price ? 'Kiểm tra giờ và giá trên Google Maps' : 'Mở trên Google Maps'}
             </a>
             {dir && (
               <a href={dir} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-canvas px-4 py-3.5 font-semibold ring-1 ring-line transition hover:bg-brand-50 hover:text-brand-700">
@@ -272,13 +275,16 @@ export default async function PlaceDetailPage({ params }: { params: Params }) {
           </footer>
         </article>
 
-        <div className="space-y-4 md:sticky md:top-20 md:self-start">
+        <div className="max-md:contents md:sticky md:top-20 md:space-y-4 md:self-start">
+          {/* Dữ liệu Google không được lưu trên máy nên không thêm vào chuyến */}
+          {p.source === 'local' && p.category !== 'stay' && (
+            <div className="max-md:order-first">
+              <PlacePanel place={toTripPlace(p)} />
+            </div>
+          )}
           <PlaceMap place={p} disabledReason={mapDisabled} />
-          <SeasonCallout />
         </div>
       </div>
-
-      <SeasonInfo updatedAt={p.updatedAt} />
 
       {nearby.length > 0 && (
         <section className="mx-auto mt-12 max-w-7xl px-4">

@@ -1,13 +1,6 @@
-import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { TripNewForm } from '@/components/trip/TripNewForm';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = { title: 'Tạo chuyến đi', robots: { index: false } };
-
+/** Form tạo chuyến cũ: nay bắt đầu từ trang Khám phá. */
 export default function NewTripPage() {
-  return (
-    <Suspense>
-      <TripNewForm />
-    </Suspense>
-  );
+  redirect('/');
 }

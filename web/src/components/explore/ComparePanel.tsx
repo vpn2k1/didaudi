@@ -32,7 +32,7 @@ export function ComparePanel({ places, meta, onBack }: { places: PlaceSummary[];
                 </div>
               ))}
             </dl>
-            <Link href={`/dia-diem/${p.slug}`} className="mt-2 flex h-12 items-center justify-center gap-2 rounded-2xl bg-gold-400 text-sm font-bold text-ink hover:bg-gold-500">
+            <Link href={`/dia-diem/${p.slug}`} className="mt-2 flex h-12 items-center justify-center gap-2 rounded-2xl bg-brand-600 text-sm font-bold text-white hover:bg-brand-700">
               Chọn {p.name} <Icon name="chevron" className="size-4" />
             </Link>
           </article>

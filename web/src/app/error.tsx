@@ -9,7 +9,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
       title="Có lỗi khi tải dữ liệu"
       role="alert"
       actions={
-        <button type="button" onClick={reset} className="inline-flex h-[54px] items-center justify-center rounded-[14px] bg-gold-400 px-8 font-bold text-brand-900 hover:bg-gold-300">
+        <button type="button" onClick={reset} className="inline-flex h-[54px] items-center justify-center rounded-[14px] bg-brand-600 px-8 font-bold text-white hover:bg-brand-700">
           Thử lại
         </button>
       }

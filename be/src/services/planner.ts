@@ -6,18 +6,15 @@ import type { PlaceFilter, StoredPlace } from '../repositories/placeRepository.j
 import { toSummary, type SearchContext } from './search.js';
 
 /**
- * Gợi ý theo nhu cầu (du lịch, hẹn hò, ăn uống, cà phê, gia đình).
- * Thuật toán dựa trên luật, giải thích được: khớp nhu cầu + sở thích + thời điểm + ngân sách,
- * trừ điểm theo khoảng cách, nối các điểm theo kiểu "điểm gần nhất tiếp theo".
+ * Gợi ý theo nhu cầu (du lịch, hẹn hò, ăn uống, cà phê, gia đình): trả các cụm điểm gần nhau, không tính giờ về.
+ * Thuật toán dựa trên luật, giải thích được: khớp nhu cầu + sở thích + thời điểm + ngân sách, trừ điểm theo khoảng cách.
+ * Giờ đi và giờ về tính trên máy người dùng (web/src/lib/trip.ts).
  */
 
 export const INTENTS = ['travel', 'date', 'food', 'cafe', 'family'] as const;
 export type Intent = (typeof INTENTS)[number];
 export const TIMES = ['morning', 'afternoon', 'evening', 'night'] as const;
 export type TimeOfDay = (typeof TIMES)[number];
-export const DURATIONS = ['short', 'halfday', 'day', 'multiday'] as const;
-export type Duration = (typeof DURATIONS)[number];
-export const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'] as const;
 
 const coord = z
   .string()
@@ -50,16 +47,12 @@ export const planQuerySchema = z
     /** Ngân sách: mức giá ước tính tối đa (0–4). */
     budget: z.coerce.number().int().min(0).max(4).optional(),
     time: z.enum(TIMES).optional(),
-    duration: z.enum(DURATIONS).optional(),
-    meal: z.enum(MEALS).optional(),
     prefs: csv,
   })
   .refine((q) => q.near || q.from || q.province, { message: 'Cần vị trí của bạn, điểm xuất phát hoặc tỉnh/thành', path: ['near'] });
 export type PlanQuery = z.infer<typeof planQuerySchema>;
 
 interface Slot {
-  key: string;
-  label: string;
   categories: Category[];
   /** Thẻ phù hợp với mục này (khớp càng nhiều càng tốt). */
   tags: string[];
@@ -69,32 +62,16 @@ interface Slot {
   excludeTags?: string[];
 }
 
-export interface PlanStop {
-  order: number;
-  slotKey: string;
-  slotLabel: string;
-  day?: number;
-  place: PlaceSummary;
-  /** Khoảng cách từ điểm xuất phát (km, xấp xỉ nếu dùng GPS đã làm tròn). */
-  distanceKm: number;
-  /** Quãng đường chim bay từ điểm trước (km). */
-  legKm: number;
-  reasons: string[];
-  tip?: string;
+/** Một cụm điểm gần nhau, theo thứ tự ghé. */
+export interface PlanOption {
+  score: number;
+  places: PlaceSummary[];
 }
 
 export interface PlanResult {
   intent: Intent;
-  title: string;
   anchor: { lat: number; lng: number; label: string; precision: 'coarse' | 'exact' | 'province' };
-  radiusKm: number | null;
-  stops: PlanStop[];
-  /** Phương án thay thế cho từng mục. */
-  alternatives: Record<string, PlaceSummary[]>;
-  /** Các địa điểm phù hợp khác, sắp từ gần đến xa. */
-  more: (PlaceSummary & { distanceKm: number })[];
-  notes: string[];
-  showRoute: boolean;
+  options: PlanOption[];
 }
 
 // ---------- Luật biên tập ----------
@@ -104,11 +81,10 @@ const PHOTO_TAGS = ['view-dep', 'song-ao', 'ho', 'bien', 'nui', 'kien-truc', 'di
 const DAYTIME_ONLY = ['bao-tang', 'lich-su', 'tam-linh', 'lang-nghe', 'hang-dong', 'thuyen'];
 const NIGHT_FRIENDLY = ['an-vat', 'bia', 'khu-am-thuc', 'pho-di-bo', 'view-dep', 'kien-truc', 'ho', 'che', 'kem', 'nha-hang', 'cho'];
 
-const MEAL_TAGS: Record<(typeof MEALS)[number], string[]> = {
+const MEAL_TAGS = {
   breakfast: ['pho', 'bun', 'banh-cuon', 'xoi', 'banh-mi', 'mien', 'mi-quang'],
   lunch: ['bun-cha', 'cha-ca', 'bun', 'mien', 'pho', 'bun-dau', 'nha-hang', 'banh-xeo', 'mi-quang'],
   dinner: ['nha-hang', 'cha-ca', 'bun-cha', 'bia', 'khu-am-thuc', 'an-vat', 'banh-xeo', 'mi-quang'],
-  snack: ['an-vat', 'che', 'kem', 'banh-mi', 'xoi', 'bia'],
 };
 
 /** Sở thích người dùng chọn → các thẻ tương ứng. */
@@ -131,62 +107,52 @@ export const PREF_TAGS: Record<string, string[]> = {
   'yen-tinh': ['ca-phe-co', 'view-ho'],
 };
 
-const TIPS: [string, string][] = [
-  ['ho', 'Ánh sáng đẹp lúc bình minh và hoàng hôn, có mặt nước phản chiếu.'],
-  ['bien', 'Chụp ngược sáng lúc sáng sớm; tránh nắng gắt giữa trưa.'],
-  ['thuyen', 'Mang túi chống nước cho điện thoại/máy ảnh khi đi thuyền.'],
-  ['nui', 'Đi sớm để tránh nắng gắt và đông người.'],
-  ['lang-co', 'Đẹp nhất lúc lên đèn chiều tối; dạo các con hẻm nhỏ.'],
-  ['di-san', 'Đi sớm để có khung hình vắng người.'],
-  ['tam-linh', 'Ăn mặc kín đáo; hỏi trước khi chụp ở khu thờ tự.'],
-  ['kien-truc', 'Chụp góc rộng từ xa để thấy toàn bộ công trình.'],
-  ['bao-tang', 'Một số khu trong nhà có thể hạn chế chụp ảnh – xem biển báo.'],
-  ['view-dep', 'Hoàng hôn và lúc lên đèn thường cho khung hình đẹp nhất.'],
-];
-
-function slotsFor(q: PlanQuery): { title: string; slots: Slot[]; route: boolean } {
-  const dur = q.duration ?? 'halfday';
-  const cafe: Slot = { key: 'cafe', label: 'Cà phê', categories: ['cafe'], tags: ['view-ho', 'ca-phe-trung', 'ca-phe-co'] };
-  const dessert: Slot = { key: 'dessert', label: 'Tráng miệng / cà phê', categories: ['food', 'cafe'], tags: ['che', 'kem', 'view-ho', 'ca-phe-trung'], requireTag: true };
-  const walk: Slot = { key: 'walk', label: 'Dạo bộ & ngắm cảnh', categories: ['sight', 'fun'], tags: ['ho', 'view-dep', 'pho-di-bo', 'kien-truc', 'cong-vien', 'bien'], requireTag: true };
+function slotsFor(q: PlanQuery): Slot[] {
+  const cafe: Slot = { categories: ['cafe'], tags: ['view-ho', 'ca-phe-trung', 'ca-phe-co'] };
+  const dessert: Slot = { categories: ['food', 'cafe'], tags: ['che', 'kem', 'view-ho', 'ca-phe-trung'], requireTag: true };
+  const walk: Slot = { categories: ['sight', 'fun'], tags: ['ho', 'view-dep', 'pho-di-bo', 'kien-truc', 'cong-vien', 'bien'], requireTag: true };
   // Bữa ăn phải khớp món của bữa đó (không chọn quán chè làm bữa tối)
-  const meal = (key: string, label: string, tags: string[]): Slot => ({ key, label, categories: ['food'], tags, requireTag: true, excludeTags: ['che', 'kem'] });
-  const sight: Slot = { key: 'sight', label: 'Tham quan', categories: ['sight'], tags: ['lich-su', 'van-hoa', 'kien-truc', 'di-san', 'bao-tang'] };
-  const photo: Slot = { key: 'photo', label: 'Chụp ảnh', categories: ['sight', 'fun'], tags: PHOTO_TAGS, requireTag: true };
+  const meal = (tags: string[]): Slot => ({ categories: ['food'], tags, requireTag: true, excludeTags: ['che', 'kem'] });
+  const photo: Slot = { categories: ['sight', 'fun'], tags: PHOTO_TAGS, requireTag: true };
+  const evening = q.time === 'evening' || q.time === 'night';
 
   switch (q.intent) {
-    case 'date': {
-      if (dur === 'short') return { title: 'Hẹn hò ngắn', slots: q.time === 'evening' || q.time === 'night' ? [walk, dessert] : [cafe, walk], route: true };
-      if (dur === 'day' || dur === 'multiday')
-        return { title: 'Hẹn hò cả ngày', slots: [cafe, sight, meal('lunch', 'Ăn trưa', MEAL_TAGS.lunch), photo, meal('dinner', 'Ăn tối', MEAL_TAGS.dinner)], route: true };
-      return q.time === 'morning' || q.time === 'afternoon'
-        ? { title: 'Hẹn hò nửa ngày', slots: [cafe, photo, dessert], route: true }
-        : { title: 'Hẹn hò buổi tối', slots: [meal('dinner', 'Ăn tối', MEAL_TAGS.dinner), walk, dessert], route: true };
-    }
+    case 'travel':
+      return [photo, photo, photo];
+    case 'date':
+      return evening ? [meal(MEAL_TAGS.dinner), walk, dessert] : [walk, cafe, photo];
     case 'family':
-      return {
-        title: 'Đi chơi cùng gia đình',
-        slots: [
-          { key: 'play', label: 'Vui chơi', categories: ['fun', 'sight'], tags: ['giai-tri', 'gia-dinh', 'cong-vien', 'thien-nhien'], requireTag: true },
-          meal('lunch', 'Ăn uống', [...MEAL_TAGS.lunch, 'kem', 'che']),
-          { key: 'learn', label: 'Khám phá', categories: ['sight'], tags: ['bao-tang', 'ho', 'cong-vien', 'van-hoa', 'lang-nghe'] },
-        ],
-        route: true,
-      };
-    default:
-      return { title: '', slots: [], route: q.intent === 'travel' };
+      return [
+        { categories: ['fun', 'sight'], tags: ['giai-tri', 'gia-dinh', 'cong-vien', 'thien-nhien'], requireTag: true },
+        meal(evening ? MEAL_TAGS.dinner : MEAL_TAGS.lunch),
+        { categories: ['sight'], tags: ['bao-tang', 'ho', 'cong-vien', 'van-hoa', 'lang-nghe'] },
+      ];
+    case 'food':
+      return [{ categories: ['food'], tags: evening ? MEAL_TAGS.dinner : q.time === 'morning' ? MEAL_TAGS.breakfast : MEAL_TAGS.lunch }, cafe];
+    case 'cafe':
+      return [cafe, walk];
   }
 }
 
-const DEFAULT_RADIUS: Record<Intent, number> = { travel: 50, date: 5, food: 3, cafe: 3, family: 15 };
-const STOPS_BY_DURATION: Record<Duration, number> = { short: 2, halfday: 3, day: 5, multiday: 9 };
+const DEFAULT_RADIUS: Record<Intent, number> = { travel: 150, date: 50, food: 15, cafe: 15, family: 50 };
+
+/** Vòng cách nơi đi (km chim bay) và độ rộng một cụm trong vòng đó. */
+const RINGS = [
+  { from: 0, to: 15, spread: 3 },
+  { from: 15, to: 50, spread: 8 },
+  { from: 50, to: Infinity, spread: 12 },
+];
+/** Số điểm của 4 cụm trong mỗi vòng: có cụm ngắn để người ít thời gian vẫn đi được. */
+const SIZES = [3, 2, 2, 1];
 
 // ---------- Engine ----------
 
 interface Candidate {
   p: StoredPlace;
   dist: number;
+  /** Điểm chung, đã trừ theo khoảng cách. */
   base: number;
+  prefHits: number;
   reasons: string[];
 }
 
@@ -215,8 +181,8 @@ function planArea(q: PlanQuery, provinces: Province[]) {
   else if (province?.centerLatitude != null) anchor = { lat: province.centerLatitude, lng: province.centerLongitude!, label: `Trung tâm ${province.name}`, precision: 'province' };
   else throw new PlanError('Tỉnh/thành này chưa có tọa độ trung tâm', 400);
 
-  // Chọn tỉnh mà không có vị trí → tìm trong cả tỉnh, không giới hạn bán kính
-  const radius = anchor.precision === 'province' && !q.radius ? null : (q.radius ?? DEFAULT_RADIUS[q.intent]);
+  // Chọn tỉnh mà không có vị trí → tìm trong cả tỉnh, không giới hạn bán kính. GPS đã làm tròn → nới bán kính cho đủ
+  const radius = anchor.precision === 'province' && !q.radius ? null : (q.radius ?? DEFAULT_RADIUS[q.intent]) + (anchor.precision === 'coarse' ? COARSE_PRECISION_KM : 0);
   return { province, anchor, radius };
 }
 
@@ -225,25 +191,23 @@ export function planFilter(q: PlanQuery, provinces: Province[]): PlaceFilter {
   const { province, anchor, radius } = planArea(q, provinces);
   return {
     province: anchor.precision === 'province' ? province!.slug : undefined,
-    box: radius == null ? undefined : boxAround(anchor.lat, anchor.lng, radius + COARSE_PRECISION_KM),
+    box: radius == null ? undefined : boxAround(anchor.lat, anchor.lng, radius),
+    category: [...new Set(slotsFor(q).flatMap((s) => s.categories))],
   };
 }
 
 export function buildPlan(records: StoredPlace[], q: PlanQuery, ctx: SearchContext): PlanResult {
   const { province, anchor, radius } = planArea(q, ctx.provinces);
   const prefTags = [...new Set(q.prefs.flatMap((p) => PREF_TAGS[p] ?? [p]))];
-  // Lịch trình cả ngày trải qua nhiều buổi → không lọc theo một thời điểm
-  const time = q.duration === 'day' || q.duration === 'multiday' ? undefined : q.time;
-  const notes: string[] = [];
 
   const candidates: Candidate[] = [];
-  let unknownPrice = 0;
   for (const p of records) {
     if (p.publicationStatus !== 'published') continue;
     if (province && anchor.precision === 'province' && p.provinceSlug !== province.slug) continue;
     const dist = haversineKm(anchor.lat, anchor.lng, p.latitude, p.longitude);
-    if (radius != null && dist > radius + (anchor.precision === 'coarse' ? COARSE_PRECISION_KM : 0)) continue;
-    const tf = timeFit(p, time);
+    if (radius != null && dist > radius) continue;
+    if (anchor.precision === 'exact' && dist < 0.1) continue; // chính là nơi xuất phát
+    const tf = timeFit(p, q.time);
     if (tf == null) continue;
     if (q.budget != null && p.priceLevel != null && p.priceLevel > q.budget) continue;
 
@@ -256,13 +220,11 @@ export function buildPlan(records: StoredPlace[], q: PlanQuery, ctx: SearchConte
     }
     if (tf > 0) {
       base += 1;
-      reasons.push(time === 'morning' ? 'Hợp buổi sáng' : 'Hợp buổi tối');
+      reasons.push(q.time === 'morning' ? 'Hợp buổi sáng' : 'Hợp buổi tối');
     }
     if (q.budget != null) {
-      if (p.priceLevel == null) {
-        base -= 0.5;
-        unknownPrice++;
-      } else reasons.push('Trong ngân sách');
+      if (p.priceLevel == null) base -= 0.5;
+      else reasons.push('Trong ngân sách');
     }
     if (p.editorPick) {
       base += 0.5;
@@ -270,129 +232,78 @@ export function buildPlan(records: StoredPlace[], q: PlanQuery, ctx: SearchConte
     }
     if (p.verificationStatus === 'verified') base += 0.5;
     else if (p.verificationStatus === 'coordinates_checked') base += 0.25;
-    candidates.push({ p, dist, base, reasons });
+    candidates.push({ p, dist, base, prefHits, reasons });
   }
 
+  // Xa hơn thì trừ tối đa 1 điểm: đủ để ưu tiên gần, không đủ để loại hết nơi đáng đi xa
   const scale = radius ?? Math.max(10, ...candidates.map((c) => c.dist));
-  const distPenalty = (d: number) => (d / scale) * 2;
-  const summary = (c: Candidate, extra: string[] = []) => toSummary(c.p, ctx, c.base, [...new Set([...c.reasons, ...extra])]);
-  const tipFor = (p: PlaceRecord) => TIPS.find(([t]) => p.tags.includes(t))?.[1];
+  for (const c of candidates) c.base -= c.dist / scale;
 
-  const stops: PlanStop[] = [];
-  const alternatives: Record<string, PlaceSummary[]> = {};
+  const slots = slotsFor(q);
+  const slotScore = (c: Candidate, slot: Slot): number | null => {
+    if (!slot.categories.includes(c.p.category)) return null;
+    const hits = tagMatches(c.p, slot.tags);
+    if (slot.requireTag && !hits) return null;
+    if (slot.excludeTags && tagMatches(c.p, slot.excludeTags)) return null;
+    return c.base + Math.min(hits, 3);
+  };
+
   const used = new Set<string>();
-  let { title, slots, route } = slotsFor(q);
-
-  if (q.intent === 'travel') {
-    title = province && anchor.precision === 'province' ? `Điểm chụp ảnh ở ${province.name}` : 'Điểm du lịch & chụp ảnh quanh bạn';
-    const photoScore = (p: PlaceRecord) => Math.min(tagMatches(p, PHOTO_TAGS), 3);
-    const pool = candidates
-      .filter((c) => (c.p.category === 'sight' || c.p.category === 'fun') && (photoScore(c.p) > 0 || tagMatches(c.p, prefTags) > 0))
-      .filter((c) => !prefTags.length || tagMatches(c.p, prefTags) > 0)
-      .map((c) => ({ ...c, base: c.base + photoScore(c.p) }));
-    const n = STOPS_BY_DURATION[q.duration ?? 'day'];
-    // Lấy các điểm nổi bật nhất trong vùng rồi sắp từ gần đến xa
-    const top = [...pool].sort((a, b) => b.base - distPenalty(b.dist) - (a.base - distPenalty(a.dist))).slice(0, n);
-    top.sort((a, b) => a.dist - b.dist);
-    const perDay = q.duration === 'multiday' ? 3 : undefined;
-    let prev = anchor;
-    top.forEach((c, i) => {
-      used.add(c.p.id);
-      stops.push({
-        order: i + 1,
-        slotKey: `stop-${i + 1}`,
-        slotLabel: perDay ? `Ngày ${Math.floor(i / perDay) + 1}` : 'Điểm chụp ảnh',
-        day: perDay ? Math.floor(i / perDay) + 1 : undefined,
-        place: summary(c),
-        distanceKm: round(c.dist),
-        legKm: round(haversineKm(prev.lat, prev.lng, c.p.latitude, c.p.longitude)),
-        reasons: c.reasons,
-        tip: tipFor(c.p),
-      });
-      prev = { ...prev, lat: c.p.latitude, lng: c.p.longitude };
-    });
-    if (q.time === 'evening' || q.time === 'night') notes.push('Buổi tối nhiều điểm tham quan trong nhà đã đóng cửa – chỉ gợi ý điểm ngoài trời.');
-    return finish(pool);
-  }
-
-  if (q.intent === 'food' || q.intent === 'cafe') {
-    route = false;
-    title = q.intent === 'food' ? 'Quán ăn phù hợp' : 'Quán cà phê phù hợp';
-    const wantTags = [...prefTags, ...(q.meal ? MEAL_TAGS[q.meal] : [])];
-    const pool = candidates
-      .filter((c) => c.p.category === (q.intent === 'food' ? 'food' : 'cafe'))
-      .filter((c) => !q.prefs.length || tagMatches(c.p, prefTags) > 0)
-      .map((c) => {
-        const hits = tagMatches(c.p, wantTags);
-        return { ...c, base: c.base + hits, reasons: q.meal && tagMatches(c.p, MEAL_TAGS[q.meal]) ? [...c.reasons, 'Hợp bữa đã chọn'] : c.reasons };
-      });
-    const top = [...pool].sort((a, b) => b.base - distPenalty(b.dist) - (a.base - distPenalty(a.dist))).slice(0, 3);
-    top.forEach((c, i) => {
-      used.add(c.p.id);
-      stops.push({ order: i + 1, slotKey: `top-${i + 1}`, slotLabel: 'Gợi ý hàng đầu', place: summary(c), distanceKm: round(c.dist), legKm: round(c.dist), reasons: c.reasons });
-    });
-    return finish(pool);
-  }
-
-  // Lịch trình nhiều mục (hẹn hò, gia đình): mỗi mục chọn điểm tốt nhất, ưu tiên gần điểm trước
-  let prev = { lat: anchor.lat, lng: anchor.lng };
-  for (const slot of slots) {
-    const scored = candidates
-      .filter((c) => !used.has(c.p.id) && slot.categories.includes(c.p.category))
-      .map((c) => {
-        const hits = tagMatches(c.p, slot.tags);
-        if (slot.requireTag && !hits) return null;
-        if (slot.excludeTags && tagMatches(c.p, slot.excludeTags)) return null;
-        const leg = haversineKm(prev.lat, prev.lng, c.p.latitude, c.p.longitude);
-        return { c, leg, score: c.base + Math.min(hits, 2) * 1.5 - distPenalty(c.dist) - (leg / scale) * 3 };
+  const options: PlanOption[] = [];
+  for (const ring of RINGS) {
+    // Điểm chính của cụm phải khớp sở thích đã chọn
+    const seeds = candidates
+      .filter((c) => c.dist >= ring.from && c.dist < ring.to && (!prefTags.length || c.prefHits > 0))
+      .flatMap((c) => {
+        const score = slotScore(c, slots[0]!);
+        return score == null ? [] : [{ c, score }];
       })
-      .filter((x): x is { c: Candidate; leg: number; score: number } => !!x)
-      .sort((a, b) => b.score - a.score);
-    const best = scored[0];
-    if (!best) {
-      notes.push(`Chưa tìm thấy địa điểm phù hợp cho mục “${slot.label}” trong khu vực này.`);
-      continue;
+      .sort((a, b) => b.score - a.score || a.c.dist - b.c.dist);
+    let made = 0;
+    for (const seed of seeds) {
+      if (made === SIZES.length) break;
+      if (used.has(seed.c.p.id)) continue;
+      const picked = [seed];
+      used.add(seed.c.p.id);
+      for (const slot of slots.slice(1, SIZES[made])) {
+        let best: { c: Candidate; score: number } | undefined;
+        for (const c of candidates) {
+          if (used.has(c.p.id)) continue;
+          const own = slotScore(c, slot);
+          if (own == null) continue;
+          const gap = Math.min(...picked.map((x) => km(x.c.p, c.p)));
+          if (gap > ring.spread) continue;
+          const score = own - gap / ring.spread;
+          if (!best || score > best.score) best = { c, score };
+        }
+        if (!best) continue;
+        used.add(best.c.p.id);
+        picked.push(best);
+      }
+      made++;
+      options.push({
+        score: round(picked.reduce((sum, x) => sum + x.score, 0) / picked.length),
+        places: (q.intent === 'travel' ? byNearest(anchor, picked) : picked).map(({ c }) => toSummary(c.p, ctx, c.base, c.reasons)),
+      });
     }
-    used.add(best.c.p.id);
-    stops.push({
-      order: stops.length + 1,
-      slotKey: slot.key,
-      slotLabel: slot.label,
-      place: summary(best.c),
-      distanceKm: round(best.c.dist),
-      legKm: round(best.leg),
-      reasons: best.c.reasons,
-      tip: tipFor(best.c.p),
-    });
-    alternatives[slot.key] = scored
-      .slice(1)
-      .filter((x) => !used.has(x.c.p.id))
-      .slice(0, 3)
-      .map((x) => summary(x.c));
-    prev = { lat: best.c.p.latitude, lng: best.c.p.longitude };
   }
-  return finish(candidates);
+  return { intent: q.intent, anchor, options: options.sort((a, b) => b.score - a.score) };
+}
 
-  function finish(pool: Candidate[]): PlanResult {
-    if (q.budget != null && unknownPrice) notes.push('Một số địa điểm chưa có thông tin giá nên vẫn được hiển thị.');
-    if (pool.length === 0 || stops.length === 0) notes.push('Không có địa điểm phù hợp. Thử tăng bán kính, nới ngân sách hoặc bỏ bớt sở thích.');
-    notes.push('Mức giá là ước tính minh họa; khoảng cách là đường chim bay.');
-    return {
-      intent: q.intent,
-      title,
-      anchor,
-      radiusKm: radius,
-      stops,
-      alternatives,
-      more: pool
-        .filter((c) => !used.has(c.p.id))
-        .sort((a, b) => a.dist - b.dist)
-        .slice(0, 30)
-        .map((c) => ({ ...summary(c), distanceKm: round(c.dist) })),
-      notes,
-      showRoute: route && stops.length > 1,
-    };
+const km = (a: PlaceRecord, b: PlaceRecord) => haversineKm(a.latitude, a.longitude, b.latitude, b.longitude);
+
+/** Từ nơi đi, mỗi lần ghé điểm gần nhất tiếp theo. */
+function byNearest<T extends { c: Candidate }>(from: { lat: number; lng: number }, items: T[]): T[] {
+  const left = [...items];
+  const out: T[] = [];
+  let at = { latitude: from.lat, longitude: from.lng };
+  while (left.length) {
+    left.sort((a, b) => haversineKm(at.latitude, at.longitude, a.c.p.latitude, a.c.p.longitude) - haversineKm(at.latitude, at.longitude, b.c.p.latitude, b.c.p.longitude));
+    const next = left.shift()!;
+    out.push(next);
+    at = next.c.p;
   }
+  return out;
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;

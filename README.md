@@ -1,6 +1,6 @@
-# Đi Đâu Việt Nam – MVP bản đồ khám phá
+# ĐiĐâuĐi – xếp chuyến đi trong ngày về kịp giờ
 
-Website giúp trả lời **"Gần tôi có gì hay?"** và **"Hôm nay nên đi đâu?"**: quán ăn, cà phê, điểm du lịch, vui chơi theo vị trí người dùng hoặc theo tỉnh/thành.
+Cho biết bạn rảnh từ mấy giờ đến mấy giờ, website xếp một chuyến về kịp. Vẫn tìm được quán ăn, cà phê, điểm du lịch, vui chơi theo vị trí người dùng hoặc theo tỉnh/thành.
 
 Cho người bảo trì: [sơ đồ kiến trúc](docs/ARCHITECTURE.md), [hướng dẫn cho agent](AGENTS.md), [skill backend](skills/maintain-be/SKILL.md) và [skill biên tập địa điểm](skills/curate-places/SKILL.md).
 
@@ -21,9 +21,9 @@ vn-food-travel-map/
 │   │   └── routes/        API công khai (chỉ đọc)
 │   └── test/              Vitest + Supertest
 ├── web/                   Frontend – Next.js 15 (App Router) + React 19 + Tailwind 4 (port 3000)
-│   ├── src/app/           Trang: / · /[tinh] · /dia-diem/[slug] · /tinh-thanh · sitemap · robots
-│   ├── src/components/    ExploreView, MapView (MapLibre/Mapbox), PlaceCard, planner/…
-│   ├── src/lib/           api, geo, format, types
+│   ├── src/app/           Trang: / · /goi-y · /chuyen-di · /da-luu · /[tinh] · /dia-diem/[slug] · /tinh-thanh · /mien-phi-1-1 · sitemap · robots
+│   ├── src/components/    ExploreView, MapView (MapLibre/Mapbox), PlaceCard, trip/…
+│   ├── src/lib/           api, trip (tính giờ), tripStore (lưu trên máy), geo, format, types
 │   └── test/              Vitest
 └── app/                   App mobile – Expo (React Native) + Expo Router, gọi chung API be/ (`npm run dev:app`)
 ```
@@ -45,7 +45,7 @@ Mở http://localhost:3000. API ở http://localhost:4000/api (`wrangler dev`, D
 |---|---|
 | `npm run dev` | Chạy backend + web |
 | `npm run check` | typecheck → lint → test → build (chạy trước khi deploy) |
-| `npm test` | Test backend (36) + web (9) |
+| `npm test` | Test backend + web |
 | `npm run verify` | Báo cáo đối chiếu tọa độ với OpenStreetMap |
 | `node be/scripts/fetch-photos.mjs` | Lấy ảnh Wikimedia Commons (có ghi công) |
 | `node be/scripts/import-province-landmarks.mjs` | Xem trước gợi ý địa danh/ảnh cho các tỉnh còn trống; chỉ ghi khi thêm `--apply` sau khi duyệt |
@@ -75,32 +75,34 @@ Khi đặt `GOOGLE_PLACES_API_KEY` nhưng giữ `PLACES_PROVIDER=local`, trang t
 
 ## Tính năng đã có
 
-### Gợi ý theo nhu cầu (`/goi-y/...`)
-Trang chủ có 5 lựa chọn lớn: **Du lịch & chụp ảnh · Hẹn hò · Ăn uống · Cà phê · Gia đình**. Bấm vào sẽ mở form riêng:
+### Xếp chuyến trong ngày
+Trang chủ hỏi giờ đi và giờ phải về, rồi xếp chuyến kịp giờ. Đặc tả: [SPEC-V2.md](docs/didaudi/SPEC-V2.md); đã làm pha 1, **chưa làm** pha 2 (màn "Đang đi" và chia sẻ).
 
-| Nhu cầu | Thông tin hỏi | Kết quả |
+| Màn | Route | Việc |
 |---|---|---|
-| Du lịch (`/goi-y/du-lich`) | Vị trí của tôi / chọn tỉnh (34 tỉnh sau sáp nhập) / nhập địa điểm · phong cách · thời gian · khoảng cách | Điểm chụp ảnh **sắp từ gần đến xa**, chia theo ngày nếu đi 2–3 ngày, có gợi ý chụp ảnh |
-| Hẹn hò (`/goi-y/hen-ho`) | Khu vực · ngân sách cho 2 người · buổi · thời lượng · không khí · bán kính | Lịch trình đánh số (vd. ăn tối → dạo hồ → cà phê), **đổi được từng điểm** |
-| Ăn uống / Cà phê | Khu vực · bữa / món / phong cách · ngân sách · bán kính | 3 gợi ý hàng đầu + các quán khác theo khoảng cách |
-| Gia đình | Khu vực · buổi · ngân sách | Vui chơi → ăn uống → khám phá |
+| Khám phá | `/` | Chọn ngày, giờ đi, giờ phải về, nhu cầu, nơi đi, phương tiện, số người |
+| Chọn chuyến | `/goi-y?intent=…` | Tối đa 3 chuyến kèm giờ về; không có thì gợi ý giờ về sớm nhất |
+| Lịch | `/chuyen-di/[id]` | Sửa điểm, giờ hẹn, số phút đi đường; gợi ý cách về kịp |
+| Thêm điểm | `/chuyen-di/[id]/them-diem` | Xem giờ về mới trước khi xác nhận |
+| Bản đồ, Chi phí | `/chuyen-di/[id]/ban-do`, `/chi-phi` | Ghim ghi giờ tới; tiền mỗi người góp theo giá người dùng nhập |
+| Miễn phí 1/1/2027 | `/mien-phi-1-1` | 17 điểm miễn vé ở Hà Nội, 5 lộ trình tạo thành chuyến; banner và nút tạo chuyến tự ẩn sau ngày này |
+| Chuyến đi, Đã lưu | `/chuyen-di`, `/da-luu` | Chỉ lưu trên máy (`localStorage`), không có tài khoản |
 
-- Bản đồ hiện marker đánh số và đường nối lộ trình. Nút "Mở lộ trình trên Google Maps" mở deep link chỉ đường qua các điểm (miễn phí).
-- Ô "Nhập địa điểm" gợi ý tỉnh/thành, khu vực (Phố cổ, Hồ Tây…) và địa điểm có trong dữ liệu. Không gọi dịch vụ geocoding bên ngoài.
-- Link có thể chia sẻ: thông tin form nằm trên URL (không chứa tọa độ GPS).
-- Thuật toán ở `be/src/services/planner.ts`, dựa trên quy tắc và giải thích được: khớp nhu cầu, sở thích, thời điểm (buổi tối bỏ bảo tàng/điểm trong nhà), ngân sách, khoảng cách, điểm tiếp theo gần nhất.
-- **Ngân sách dùng "mức giá ước tính" (`priceLevel` 0–4)** do mình tự ước lượng cho dữ liệu demo. Giao diện luôn ghi "ước tính". Cần thay bằng giá đã kiểm chứng trước khi public.
+- API (`be/src/services/planner.ts`) chọn các cụm địa điểm; **giờ về tính trên máy** ở `web/src/lib/trip.ts`.
+- Thời gian đi là ước tính từ khoảng cách và tốc độ **giả định, chưa đo**. Phải đối chiếu chặng thật trước khi phát hành (mục 6.1 của đặc tả).
+- Ô nhập nơi đi gợi ý tỉnh/thành, khu vực và địa điểm có trong dữ liệu. Không gọi dịch vụ geocoding bên ngoài.
+- **Mức giá (`priceLevel` 0–4)** là ước lượng cho dữ liệu demo, chỉ dùng để lọc và luôn ghi "ước tính".
 
 ### Ảnh địa điểm
 - Ảnh thật lấy từ **Wikimedia Commons** (giấy phép tự do) qua API chính thức, bằng script `be/scripts/fetch-photos.mjs`. Kết quả lưu ở `be/data/photos.json` kèm **tác giả + giấy phép**, hiển thị ghi công trên từng ảnh.
-- Hiện có 2.127/4.891 địa điểm có ảnh: 383 ảnh đúng địa điểm, 1.744 ảnh **món ăn/chủ đề**, được ghi rõ "ảnh minh họa" và không trình bày như ảnh của quán. Các điểm chưa có ảnh (nơi lưu trú, quán không rõ món) dùng ảnh vẽ dự phòng (`web/public/illustrations`), có ghi "Ảnh vẽ". Trang tỉnh/thành và các thẻ địa điểm hiển thị tác giả, giấy phép, liên kết nguồn ngay dưới ảnh.
+- Hiện có 2.358/5.440 địa điểm có ảnh: 391 ảnh đúng địa điểm, 1.967 ảnh **món ăn/chủ đề**, được ghi rõ "ảnh minh họa" và không trình bày như ảnh của quán. Các điểm chưa có ảnh (nơi lưu trú, quán không rõ món) dùng ảnh vẽ dự phòng (`web/public/illustrations`), có ghi "Ảnh vẽ". Trang tỉnh/thành và các thẻ địa điểm hiển thị tác giả, giấy phép, liên kết nguồn ngay dưới ảnh.
 - Nguồn địa danh, tọa độ và ảnh của 66 điểm mới được lưu riêng tại `be/data/place-sources.json`. Ảnh dùng URL thumbnail của Commons, không tải về kho dữ liệu. Một số tọa độ là tâm địa danh rộng (đảo, hồ, vườn quốc gia), cần kiểm tra lối vào trước khi đi. Xem [quy trình mở rộng dữ liệu](docs/DATA_SOURCES.md) để tìm theo tên/tỉnh và rà ảnh/giấy phép trước khi thêm.
 - **Không** lấy ảnh từ Google Maps bằng cách tải/cào (vi phạm điều khoản, ảnh thuộc bản quyền người đăng). Muốn dùng ảnh Google: tích hợp **Places API (New) – Place Photos** ở server (cần key, tính phí theo lượt, phải hiển thị tên tác giả theo `authorAttributions`, không lưu ảnh), và lưu ý điều khoản không cho hiển thị nội dung Places cạnh bản đồ không phải Google.
 - Duyệt ảnh: chạy `node be/scripts/fetch-photos.mjs`, xem bảng báo cáo, sửa hoặc xóa mục sai trong `photos.json`. Đặt `"locked": true` để giữ ảnh đã duyệt. `--force` lấy lại tất cả, `--only=id1,id2` chỉ lấy các điểm chỉ định.
 
 ### Khám phá
 
-- **Khám phá:**
+- **Tìm kiếm cả nước (`/tinh-thanh`):**
   - Tìm theo tên, món, thẻ, tỉnh/thành, gõ không dấu được ("bien da nang" ra "Bãi biển Mỹ Khê"). Có debounce, từ khóa giữ trên URL.
   - 5 danh mục: Ăn uống, Cà phê, Du lịch, Vui chơi, Lưu trú.
   - Bộ lọc nhanh "Gần tôi". Các chip "Đánh giá cao", "Giá rẻ", "Đang mở cửa" **chỉ hiện khi dữ liệu có**.

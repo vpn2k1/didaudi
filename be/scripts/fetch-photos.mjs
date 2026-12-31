@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const PLACES = fileURLToPath(new URL('../data/places.json', import.meta.url));
 const PROVINCES = fileURLToPath(new URL('../data/provinces.json', import.meta.url));
 const OUT = fileURLToPath(new URL('../data/photos.json', import.meta.url));
-const UA = 'DiDauVietNam/0.2 (MVP; photo attribution script)';
+const UA = 'open-place-data-script/1.0';
 const force = process.argv.includes('--force');
 const only = process.argv.find((a) => a.startsWith('--only='))?.split('=')[1]?.split(',');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

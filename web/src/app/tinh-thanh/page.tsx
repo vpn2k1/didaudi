@@ -1,30 +1,34 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ExploreView } from '@/components/ExploreView';
 import { Hero } from '@/components/Hero';
 import { Icon } from '@/components/Icon';
 import { PhotoAttribution } from '@/components/PhotoAttribution';
-import { api } from '@/lib/server';
+import { api, readExploreQuery } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: '34 tỉnh, thành phố',
-  description: 'Chọn tỉnh/thành để khám phá quán ăn, cà phê, điểm du lịch và vui chơi.',
+  title: 'Tìm địa điểm cả nước',
+  description: 'Tìm theo tên, món hoặc chọn 1 trong 34 tỉnh/thành để xem quán ăn, cà phê, điểm du lịch và vui chơi.',
   alternates: { canonical: '/tinh-thanh' },
 };
 
-export default async function ProvincesPage() {
-  const provinces = await api().provinces();
+export default async function ProvincesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = readExploreQuery(await searchParams);
+  const client = api();
+  const [meta, provinces, initial] = await Promise.all([client.meta(), client.provinces(), client.search({ ...query, limit: 24 })]);
   const groups = [
     { title: 'Thành phố trực thuộc Trung ương', items: provinces.filter((p) => p.type === 'city') },
     { title: 'Tỉnh', items: provinces.filter((p) => p.type === 'province').sort((a, b) => a.name.localeCompare(b.name, 'vi')) },
   ];
   return (
     <>
-      <Hero eyebrow="Đơn vị hành chính từ 01/07/2025" title="34 tỉnh, thành phố" subtitle="Chọn nơi bạn đang ở hoặc sắp đến để xem quán ăn, cà phê, điểm du lịch và vui chơi." />
-      <div className="mx-auto -mt-10 max-w-7xl space-y-6 px-4">
+      <Hero title="Tìm địa điểm cả nước" subtitle="Quán ăn, cà phê, điểm du lịch, vui chơi và lưu trú ở 34 tỉnh, thành phố." />
+      <ExploreView meta={meta} provinces={provinces} province={null} initial={initial} initialQuery={query} />
+      <div className="mx-auto mt-12 max-w-7xl space-y-6 px-4">
         {groups.map((g) => (
-          <section key={g.title} className="rounded-3xl bg-surface p-5 shadow-xl shadow-ink/5 ring-1 ring-line md:p-6">
+          <section key={g.title} className="rounded-3xl bg-surface p-5 ring-1 ring-line md:p-6">
             <h2 className="text-lg font-bold tracking-tight">{g.title}</h2>
             <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => (
