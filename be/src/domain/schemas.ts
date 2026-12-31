@@ -177,11 +177,16 @@ export const searchQuerySchema = z.object({
 });
 export type SearchQuery = z.infer<typeof searchQuerySchema>;
 
+/** Tên file là mã băm nội dung nên cache được mãi. */
+export const MEDIA_KEY = /^[0-9a-f]{32}\.(jpg|png|webp)$/;
+
 /** Ảnh có giấy phép tự do (Wikimedia Commons) – lưu kèm tác giả/giấy phép để ghi công. */
 export const photoSchema = z.object({
   file: z.string(),
   pageUrl: z.string().url(),
   thumbUrl: z.string().url(),
+  /** Tên file trong R2 (scripts/upload-media.mjs). Chưa có thì dùng thumbUrl. */
+  mediaKey: z.string().regex(MEDIA_KEY).optional(),
   width: z.number().optional(),
   height: z.number().optional(),
   author: z.string(),

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { searchQuerySchema, type Province } from '../domain/schemas.js';
+import { MEDIA_KEY, searchQuerySchema, type Province } from '../domain/schemas.js';
 import { rateLimit } from '../lib/rateLimit.js';
 import type { PlaceProvider } from '../providers/PlaceProvider.js';
 import type { PlaceRepository } from '../repositories/placeRepository.js';
@@ -12,7 +12,7 @@ const placeSlug = z.string().regex(/^[A-Za-z0-9_-]{2,320}$/);
 const NOT_FOUND = { error: 'NOT_FOUND', message: 'Không tìm thấy tỉnh/thành' };
 const TOO_FAST = 'Bạn thao tác quá nhanh, thử lại sau ít phút.';
 
-export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }; repo: PlaceRepository; provinces: () => Province[]; taxonomy: () => Taxonomy }) {
+export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> }; repo: PlaceRepository; media?: Pick<R2Bucket, 'get'>; provinces: () => Province[]; taxonomy: () => Taxonomy }) {
   const r = new Hono();
   const { provider } = deps;
   // Dữ liệu provider bên ngoài không được cache ở CDN; dữ liệu nội bộ cache ngắn
@@ -56,6 +56,18 @@ export function publicRoutes(deps: { provider: PlaceProvider; googleProvider?: P
     }
     c.header('Cache-Control', 'public, max-age=300');
     return c.json({ photos: out });
+  });
+
+  // Ảnh trong R2
+  r.get('/media/:key', async (c) => {
+    const key = c.req.param('key');
+    const object = MEDIA_KEY.test(key) ? await deps.media?.get(key) : null;
+    if (!object) return c.json({ error: 'NOT_FOUND', message: 'Không tìm thấy ảnh' }, 404);
+    return c.body(object.body, 200, {
+      'Content-Type': `image/${key.endsWith('.jpg') ? 'jpeg' : key.split('.')[1]}`,
+      'Content-Length': String(object.size),
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    });
   });
 
   r.get('/health', (c) => c.json({ ok: true }));

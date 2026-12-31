@@ -16,7 +16,7 @@ const migrations = readdirSync(dir)
 await env.DB.batch(migrations.map((s) => env.DB.prepare(s)));
 
 /** D1 thật chạy trong bộ nhớ, qua đúng migration và câu lệnh seed của bản thật. Mỗi lần gọi thay toàn bộ dữ liệu. */
-export async function seededRepo(places: PlaceRecord[], taxonomy: Taxonomy, photos: Record<string, Photo> = {}) {
+export async function seededRepo(places: PlaceRecord[], taxonomy: Taxonomy, photos: Record<string, Photo> = {}, mediaBase?: string) {
   await env.DB.batch(seedSql(places, photos, taxonomy).map((s) => env.DB.prepare(s)));
-  return new D1PlaceRepository(env.DB);
+  return new D1PlaceRepository(env.DB, mediaBase);
 }

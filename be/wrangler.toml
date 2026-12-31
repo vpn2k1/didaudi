@@ -7,6 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 NODE_ENV = "production"
 PLACES_PROVIDER = "local"
+MEDIA_BASE_URL = "https://didaudi-api.love-days.workers.dev/api/media"
 
 # database_id và bucket được tạo bằng wrangler (xem README, mục Cloudflare)
 [[d1_databases]]

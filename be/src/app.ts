@@ -11,6 +11,7 @@ export interface AppDeps {
   provider: PlaceProvider;
   googleProvider?: PlaceProvider & { photoUri(name: string, maxWidthPx?: number): Promise<string> };
   repo: PlaceRepository;
+  media?: Pick<R2Bucket, 'get'>;
   provinces: Province[];
   taxonomy: Taxonomy;
   log?: (line: string) => void;
@@ -18,6 +19,11 @@ export interface AppDeps {
 
 export function createApp(deps: AppDeps) {
   const app = new Hono();
+  // Web ở tên miền khác phải nhúng được ảnh; đặt trước secureHeaders để ghi đè same-origin
+  app.use('/api/media/*', async (c, next) => {
+    await next();
+    c.header('Cross-Origin-Resource-Policy', 'cross-origin');
+  });
   app.use(secureHeaders());
 
   // Log tối giản: KHÔNG ghi query string để không lưu tọa độ người dùng
@@ -30,7 +36,7 @@ export function createApp(deps: AppDeps) {
 
   const provinces = () => deps.provinces;
   const taxonomy = () => deps.taxonomy;
-  const pub = publicRoutes({ provider: deps.provider, googleProvider: deps.googleProvider, repo: deps.repo, provinces, taxonomy });
+  const pub = publicRoutes({ provider: deps.provider, googleProvider: deps.googleProvider, repo: deps.repo, media: deps.media, provinces, taxonomy });
   // /v1 là bí danh cho client mới (app)
   app.route('/api', pub);
   app.route('/v1', pub);

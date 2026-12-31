@@ -5,6 +5,7 @@ const envSchema = z
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
     PLACES_PROVIDER: z.enum(['local', 'google']).default('local'),
     GOOGLE_PLACES_API_KEY: z.string().min(10).optional(),
+    MEDIA_BASE_URL: z.string().url().optional(),
   })
   .refine((e) => e.PLACES_PROVIDER !== 'google' || e.GOOGLE_PLACES_API_KEY, {
     message: 'PLACES_PROVIDER=google cần GOOGLE_PLACES_API_KEY',

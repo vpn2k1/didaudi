@@ -21,9 +21,6 @@ interface Row {
   data: string;
   photo: string | null;
 }
-const toPhoto = (json: string) => photoSchema.parse(JSON.parse(json));
-const toPlace = (r: Row): StoredPlace => ({ ...placeRecordSchema.parse(JSON.parse(r.data)), photo: r.photo ? toPhoto(r.photo) : undefined });
-
 // shortcut: tìm từ khóa trên cả nước quét hết bảng (D1 tính lượt đọc theo dòng); chuyển sang FTS5 khi vượt vài chục nghìn điểm.
 function where(f: PlaceFilter) {
   const sql = ["publication_status = 'published'"];
@@ -44,7 +41,20 @@ function where(f: PlaceFilter) {
 
 /** Đọc địa điểm từ D1 (migrations/). Dữ liệu và các cột tính sẵn nạp bằng scripts/seed-d1.ts. */
 export class D1PlaceRepository implements PlaceRepository {
-  constructor(private readonly db: D1Database) {}
+  constructor(
+    private readonly db: D1Database,
+    private readonly mediaBase?: string,
+  ) {}
+
+  /** Ảnh đã có trong R2 thì trỏ sang đó, không thì dùng link Wikimedia. */
+  private toPhoto(json: string): Photo {
+    const photo = photoSchema.parse(JSON.parse(json));
+    return this.mediaBase && photo.mediaKey ? { ...photo, thumbUrl: `${this.mediaBase}/${photo.mediaKey}` } : photo;
+  }
+
+  private toPlace(r: Row): StoredPlace {
+    return { ...placeRecordSchema.parse(JSON.parse(r.data)), photo: r.photo ? this.toPhoto(r.photo) : undefined };
+  }
 
   async find(filter: PlaceFilter, page?: { limit: number; offset: number }) {
     const w = where(filter);
@@ -53,7 +63,7 @@ export class D1PlaceRepository implements PlaceRepository {
       .prepare(`SELECT data, photo FROM place WHERE ${w.sql} ORDER BY ${order}`)
       .bind(...w.args, ...(page ? [page.limit, page.offset] : []))
       .all<Row>();
-    return results.map(toPlace);
+    return results.map((r) => this.toPlace(r));
   }
 
   async candidates(filter: PlaceFilter): Promise<Candidate[]> {
@@ -84,7 +94,7 @@ export class D1PlaceRepository implements PlaceRepository {
   async findByIds(ids: string[]) {
     if (!ids.length) return [];
     const { results } = await this.db.prepare(`SELECT data, photo FROM place WHERE id IN (${ids.map(() => '?').join(', ')})`).bind(...ids).all<Row>();
-    const byId = new Map(results.map((r) => toPlace(r)).map((p) => [p.id, p]));
+    const byId = new Map(results.map((r) => this.toPlace(r)).map((p) => [p.id, p]));
     return ids.flatMap((id) => byId.get(id) ?? []);
   }
 
@@ -95,7 +105,7 @@ export class D1PlaceRepository implements PlaceRepository {
 
   async findBySlug(slug: string) {
     const row = await this.db.prepare("SELECT data, photo FROM place WHERE slug = ? AND publication_status = 'published'").bind(slug).first<Row>();
-    return row ? toPlace(row) : undefined;
+    return row ? this.toPlace(row) : undefined;
   }
 
   async photosBySlug(slugs: string[]) {
@@ -104,7 +114,7 @@ export class D1PlaceRepository implements PlaceRepository {
       .prepare(`SELECT slug, photo FROM place WHERE slug IN (${slugs.map(() => '?').join(', ')}) AND publication_status = 'published' AND photo IS NOT NULL`)
       .bind(...slugs)
       .all<{ slug: string; photo: string }>();
-    return Object.fromEntries(results.map((r) => [r.slug, toPhoto(r.photo)]));
+    return Object.fromEntries(results.map((r) => [r.slug, this.toPhoto(r.photo)]));
   }
 
   readonly stats = cached(async () => {
@@ -119,7 +129,7 @@ export class D1PlaceRepository implements PlaceRepository {
     ]);
     return {
       scopes: scopes.results.map((r) => ({ provinceSlug: r.province_slug, category: r.category, count: r.n, hasPrice: r.has_price === 1, hoursVerifiedAt: r.hours })),
-      covers: Object.fromEntries(covers.results.map((r): [string, Photo] => [r.province_slug, toPhoto(r.photo)])),
+      covers: Object.fromEntries(covers.results.map((r): [string, Photo] => [r.province_slug, this.toPhoto(r.photo)])),
     };
   });
 

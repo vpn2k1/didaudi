@@ -183,14 +183,16 @@ Giá tham khảo tại thời điểm viết; **kiểm tra lại bảng giá hi�
 
 ## Cloudflare (be/)
 
-Đã tạo trên account `didaudi`: Worker `didaudi-api`, D1 `didaudi`, R2 `didaudi-media` (binding `MEDIA`, chưa có code dùng). `be/wrangler.toml` chứa `account_id` và `database_id`.
+Đã tạo trên account `didaudi`: Worker `didaudi-api`, D1 `didaudi`, R2 `didaudi-media` (binding `MEDIA`), chứa bản sao ảnh Wikimedia, phục vụ qua `/api/media/<tên file>`. `be/wrangler.toml` chứa `account_id` và `database_id`.
 
 ```bash
 cd be
 npx wrangler d1 migrations apply didaudi --remote   # migration; chạy trước seed, deploy Worker sau cùng
+node scripts/upload-media.mjs --cache=<thư mục> --apply   # khi có ảnh mới: chép sang R2, ghi mediaKey vào photos.json
 npm run seed:sql && npx wrangler d1 execute didaudi --remote --file .seed.sql   # đồng bộ D1 theo places.json và photos.json (xóa rồi nạp lại)
 npx wrangler secret put GOOGLE_PLACES_API_KEY       # tùy chọn
 npm run deploy
 ```
 Web trỏ `BACKEND_URL` tới URL Worker (`https://didaudi-api.<subdomain>.workers.dev`). `/v1/*` là bí danh của `/api/*` cho app mobile.
+Ảnh có `mediaKey` lấy từ `MEDIA_BASE_URL` (`be/wrangler.toml`); ảnh chưa có thì dùng link Wikimedia. Mỗi ảnh tải lần đầu tính một lượt gọi Worker.
 Giới hạn: rate limit đếm theo từng isolate (không chia sẻ toàn cầu); tìm từ khóa trên cả nước quét hết bảng trong D1 (tính vào hạn mức số dòng đọc); đổi sang FTS5 khi vượt vài chục nghìn điểm.
