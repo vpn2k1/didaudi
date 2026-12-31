@@ -1,6 +1,6 @@
 # Tìm và biên tập dữ liệu địa điểm
 
-Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công, 3.374 từ OSM/Wikidata và 1.377 từ Overture Maps (24 và 25/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá khi chưa có nguồn chính thức (xem mục Giá), giờ mở cửa hoặc đánh giá.
+Danh bạ trong `be/data/places.json` gồm 140 địa điểm chọn thủ công, 3.477 từ OSM/Wikidata và 1.823 từ Overture Maps (24, 25 và 31/12/2026), thuộc 34 tỉnh/thành (địa giới sau sáp nhập năm 2025). Tất cả **chưa kiểm chứng thực địa**. Tên, tọa độ và ảnh có thể đến từ nhiều nguồn; địa điểm mới giữ `unverified` và `isDemo: true` cho đến khi có quy trình kiểm chứng. Không tự thêm giá khi chưa có nguồn chính thức (xem mục Giá), giờ mở cửa hoặc đánh giá.
 
 ## Tìm theo tên và tỉnh
 
@@ -26,7 +26,7 @@ node be/scripts/assign-topic-photos.mjs --cache=/tmp/didaudi-import --apply  # �
 npm --prefix be run db:local                                                # nạp D1 trên máy
 ```
 
-Script lấy quán ăn, cà phê, lưu trú, điểm tham quan và vui chơi có tên trên OSM, giữ nơi nhiều thông tin nhất theo giới hạn mỗi tỉnh, bỏ trùng và tên chung chung. Ảnh chỉ lấy từ file Commons gắn với chính địa điểm đó. Trước `--apply`, xem ảnh và tên trong `selected.json`, ghi mục sai vào `be/data/import-exclusions.json`. Script chỉ thêm mới, không sửa bản ghi cũ, không nhập giá và giờ mở cửa.
+Thêm `--provinces=slug,slug` để chỉ nhập một số tỉnh, `--categories=sight,fun` để chỉ nhập một số nhóm. Script lấy quán ăn, cà phê, lưu trú, điểm tham quan và vui chơi có tên trên OSM, giữ nơi nhiều thông tin nhất theo giới hạn mỗi tỉnh, bỏ trùng và tên chung chung. Ảnh chỉ lấy từ file Commons gắn với chính địa điểm đó. Trước `--apply`, xem ảnh và tên trong `selected.json`, ghi mục sai vào `be/data/import-exclusions.json`. Script chỉ thêm mới, không sửa bản ghi cũ, không nhập giá và giờ mở cửa.
 
 Ảnh món lấy từ bộ đã duyệt tay `be/data/topic-photos.json` (156 ảnh, 29 nhóm món và đồ uống), lưu với `match: topic` và giao diện ghi "Ảnh minh họa món". Quán không rõ món giữ ảnh vẽ.
 
@@ -43,6 +43,10 @@ node be/scripts/import-overture.mjs --cache=/tmp/didaudi-import --provinces=hue,
 ## Giá
 
 `priceMin`/`priceMax` chỉ được điền kèm `priceInfo`: `unit` (`person`, `ticket`, `night`), `sourceUrl` (trang của đơn vị quản lý, hoặc báo dẫn nghị quyết về mức phí) và `checkedAt`. Test chặn giá thiếu nguồn; web báo "giá có thể đã đổi" sau 180 ngày. Không ghi giá từ blog, Booking, Agoda hay Google Maps.
+
+## Giờ mở cửa
+
+Mới có 6 điểm. Bốn điểm thuộc di tích Chiến trường Điện Biên Phủ (đồi A1, D1, Him Lam, Độc Lập), theo [thông báo của Ban Quản lý di tích tỉnh](https://baolaocai.vn/thay-doi-gio-mo-cua-phuc-vu-du-khach-tai-cac-diem-di-tich-chien-truong-dien-bien-phu-post896616.html). Bảo tàng Đồng Tháp và Bảo tàng Tiền Giang theo [thông báo thu phí từ 1/8/2026](https://baocantho.com.vn/bao-tang-tinh-dong-thap-thu-phi-tham-quan-a211423.html). `openingHours` chưa phân biệt theo mùa nên lưu giờ mùa thu đông (7:00–11:00, 13:30–17:30); từ 1/3 đến 30/9 nơi này đóng muộn hơn 30 phút.
 
 Dữ liệu OSM theo giấy phép [ODbL](https://opendatacommons.org/licenses/odbl/): phải ghi công, và nếu phân phối công khai bộ dữ liệu này thì phần lấy từ OSM cũng phải theo ODbL.
 

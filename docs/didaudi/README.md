@@ -2,6 +2,8 @@
 
 ## Bản hiện hành: v2 (đề xuất, 24/12/2026)
 
+Web đã làm pha 1 (31/12/2026). Pha 2 và app mobile chưa làm.
+
 - [Đặc tả v2](./SPEC-V2.md): phạm vi, màn hình, cách tính giờ về, dữ liệu, bộ test và bảng chuyển từ v1.
 - [Plan dữ liệu](./PLAN-DATA.md): 34 tỉnh, thành, nguồn được phép dùng, cách lấy giá và các bước.
 - [Thiết kế v2](./design/DiDauDi-v2.pen): 10 màn mobile (390px), 3 màn desktop (1440px), 1 bảng trạng thái. Chỉ có giao diện sáng.

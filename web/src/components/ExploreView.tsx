@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, clientApi } from '@/lib/api';
 import { applyUserLocation, coarse } from '@/lib/geo';
 import type { Category, LatLng, Meta, Province, SearchResponse, SortMode } from '@/lib/types';
@@ -12,6 +12,7 @@ import { PlaceImage } from './PlaceImage';
 import { PhotoAttribution } from './PhotoAttribution';
 import { SelectedPlaceCard } from './SelectedPlaceCard';
 import { Chip, Notice, PlaceCardSkeleton } from './ui';
+import { useIsDesktop } from './useMediaQuery';
 import { useUserLocation, type LocationStatus } from './useUserLocation';
 
 const RADII = [1, 2, 5, 10, 20];
@@ -35,19 +36,6 @@ function useDebounced<T>(value: T, ms: number): T {
     return () => clearTimeout(t);
   }, [value, ms]);
   return v;
-}
-
-/** Bản đồ chỉ khởi tạo khi thực sự hiển thị (desktop, hoặc mobile ở chế độ Bản đồ). */
-function useIsDesktop() {
-  return useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia('(min-width: 1024px)');
-      mq.addEventListener('change', cb);
-      return () => mq.removeEventListener('change', cb);
-    },
-    () => window.matchMedia('(min-width: 1024px)').matches,
-    () => false,
-  );
 }
 
 const LOCATION_MESSAGE: Partial<Record<LocationStatus, { tone: 'info' | 'warn'; text: string }>> = {
@@ -244,7 +232,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
               <select
                 ref={provinceSelect}
                 value={province?.slug ?? ''}
-                onChange={(e) => router.push(e.target.value ? `/${e.target.value}` : '/')}
+                onChange={(e) => router.push(e.target.value ? `/${e.target.value}` : '/tinh-thanh')}
                 className="h-12 w-full appearance-none rounded-2xl bg-canvas pl-10 pr-8 text-[15px] font-medium ring-1 ring-line focus:ring-2 focus:ring-brand-500 md:bg-transparent md:ring-0"
               >
                 <option value="">Cả nước</option>
@@ -491,7 +479,7 @@ export function ExploreView({ meta, provinces, province, initial, initialQuery }
                     </button>
                   )}
                   {(nearActive || province) && (
-                    <button type="button" onClick={() => (nearActive ? location.clear() : router.push('/'))} className="rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-line hover:bg-canvas">
+                    <button type="button" onClick={() => (nearActive ? location.clear() : router.push('/tinh-thanh'))} className="rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-line hover:bg-canvas">
                       Xem cả nước
                     </button>
                   )}

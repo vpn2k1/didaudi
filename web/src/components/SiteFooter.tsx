@@ -4,7 +4,7 @@ import { Logo } from './SiteHeader';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 bg-brand-900 text-gold-100/80">
+    <footer className="mt-16 bg-brand-900 text-gold-100/80 [main:has([data-trip])+&]:max-lg:hidden">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2.5 text-base font-bold text-white">

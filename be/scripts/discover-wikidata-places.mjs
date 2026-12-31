@@ -29,13 +29,13 @@ const query = `SELECT ?item ?itemLabel ?coord ?image ?typeLabel WHERE {
 const url = new URL('https://query.wikidata.org/sparql');
 url.searchParams.set('query', query);
 url.searchParams.set('format', 'json');
-const response = await fetch(url, { headers: { 'User-Agent': 'DiDauVietNam/0.4 (province discovery; contact: project maintainers)', Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(60000) });
+const response = await fetch(url, { headers: { 'User-Agent': 'open-place-data-script/1.0', Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(60000) });
 if (!response.ok) throw new Error(`Wikidata HTTP ${response.status}: ${(await response.text()).slice(0, 150)}`);
 const rows = (await response.json()).results.bindings;
 
 // MIT-licensed province polygons, derived from Vietnam's administrative reference map.
 const directoryUrl = 'https://api.github.com/repos/thanglequoc/vietnamese-provinces-database/contents/json/geojson';
-const directoryResponse = await fetch(directoryUrl, { headers: { 'User-Agent': 'DiDauVietNam/0.4' }, signal: AbortSignal.timeout(15000) });
+const directoryResponse = await fetch(directoryUrl, { headers: { 'User-Agent': 'open-place-data-script/1.0' }, signal: AbortSignal.timeout(15000) });
 if (!directoryResponse.ok) throw new Error(`Province boundary index HTTP ${directoryResponse.status}`);
 const directories = (await directoryResponse.json()).filter((entry) => entry.type === 'dir');
 const slugOf = (folder) => folder.replace(/^\d+_/, '').replaceAll('_', '-').replace(/^ho-chi-minh$/, 'tp-ho-chi-minh');

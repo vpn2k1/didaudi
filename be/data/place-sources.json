@@ -1384,5 +1384,89 @@
     "coordinates": "https://www.wikidata.org/wiki/Q7188263#P625",
     "photo": "https://commons.wikimedia.org/wiki/File:Pusilung_summit.jpg",
     "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-thai-binh": {
+    "place": "https://www.wikidata.org/wiki/Q16480550",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480550#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nha_tho_chinh_toa_Thai_Binh.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-xa-doai": {
+    "place": "https://www.wikidata.org/wiki/Q18460005",
+    "coordinates": "https://www.wikidata.org/wiki/Q18460005#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%C3%ADnh_t%C3%B2a_X%C3%A3_%C4%90o%C3%A0i_-_Gi%C3%A1o_ph%E1%BA%ADn_Vinh.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-van-hanh": {
+    "place": "https://www.wikidata.org/wiki/Q61133365",
+    "coordinates": "https://www.wikidata.org/wiki/Q61133365#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:VanHanh.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-kon-tum": {
+    "place": "https://www.wikidata.org/wiki/Q10800901",
+    "coordinates": "https://www.wikidata.org/wiki/Q10800901#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_g%E1%BB%97_Kon_Tum.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-hai-phong": {
+    "place": "https://www.wikidata.org/wiki/Q16480521",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480521#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Hai_Phong_Cathedral_(2007).jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-qui-nhon": {
+    "place": "https://www.wikidata.org/wiki/Q16480544",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480544#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%C3%ADnh_t%C3%B2a_Qui_Nh%C6%A1n_-_n%C4%83m_2021.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-thanh-hoa": {
+    "place": "https://www.wikidata.org/wiki/Q16480554",
+    "coordinates": "https://www.wikidata.org/wiki/Q16480554#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%C3%ADnh_t%C3%B2a_Gi%C3%A1o_ph%E1%BA%ADn_Thanh_H%C3%B3a.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-my-tho": {
+    "place": "https://www.wikidata.org/wiki/Q18460004",
+    "coordinates": "https://www.wikidata.org/wiki/Q18460004#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Cathedral_My_Tho.jpg",
+    "reviewedAt": null
+  },
+  "nha-tho-chinh-toa-xuan-loc": {
+    "place": "https://www.wikidata.org/wiki/Q86010738",
+    "coordinates": "https://www.wikidata.org/wiki/Q86010738#P625",
+    "photo": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%C3%ADnh_t%C3%B2a_Gi%C3%A1o_ph%E1%BA%ADn_Xu%C3%A2n_L%E1%BB%99c.jpg",
+    "reviewedAt": null
+  },
+  "trung-tam-van-hoa-nghe-thuat-22-hang-buom": {
+    "place": "https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html",
+    "coordinates": "https://www.openstreetmap.org/way/700840704",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "den-quan-de": {
+    "place": "https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html",
+    "coordinates": "https://www.openstreetmap.org/way/1510732443",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "dinh-kim-ngan": {
+    "place": "https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html",
+    "coordinates": "https://www.openstreetmap.org/way/700840685",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "trung-tam-giao-luu-van-hoa-pho-co": {
+    "place": "https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html",
+    "coordinates": "https://www.openstreetmap.org/node/4548834591",
+    "photo": null,
+    "reviewedAt": null
+  },
+  "chua-huong": {
+    "place": "https://bnews.vn/tet-duong-lich-2027-17-diem-tham-quan-mien-phi-tai-ha-noi-ngay-1-1/469223.html",
+    "coordinates": "https://www.openstreetmap.org/node/7173617332",
+    "photo": null,
+    "reviewedAt": null
   }
 }

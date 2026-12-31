@@ -92,28 +92,16 @@ export interface LatLng {
 
 export type Intent = 'travel' | 'date' | 'food' | 'cafe' | 'family';
 
-export interface PlanStop {
-  order: number;
-  slotKey: string;
-  slotLabel: string;
-  day?: number;
-  place: PlaceSummary;
-  distanceKm: number;
-  legKm: number;
-  reasons: string[];
-  tip?: string;
+/** Một cụm điểm gần nhau, theo thứ tự ghé. Giờ đi và giờ về tính ở client (lib/trip.ts). */
+export interface PlanOption {
+  score: number;
+  places: PlaceSummary[];
 }
 
 export interface PlanResult {
   intent: Intent;
-  title: string;
   anchor: { lat: number; lng: number; label: string; precision: 'coarse' | 'exact' | 'province' };
-  radiusKm: number | null;
-  stops: PlanStop[];
-  alternatives: Record<string, PlaceSummary[]>;
-  more: (PlaceSummary & { distanceKm: number })[];
-  notes: string[];
-  showRoute: boolean;
+  options: PlanOption[];
 }
 
 export interface LocationSuggestion {

@@ -14,7 +14,7 @@ const apply = process.argv.includes('--apply');
 const wikiOnly = process.argv.includes('--wiki-only');
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',');
 const date = new Date().toISOString();
-const ua = 'DiDauVietNam/0.3 (province data research; Wikimedia Commons attribution)';
+const ua = 'open-place-data-script/1.0';
 let lastRequest = 0;
 
 async function json(url) {

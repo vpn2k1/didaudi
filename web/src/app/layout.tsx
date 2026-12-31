@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Be_Vietnam_Pro } from 'next/font/google';
 import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
+import { BottomNav, SiteHeader } from '@/components/SiteHeader';
 import { brand } from '@/config/brand';
 import { publicEnv } from '@/config/env';
 import './globals.css';
 
-const font = Inter({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-be-vietnam', display: 'swap' });
+const font = Be_Vietnam_Pro({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-be-vietnam', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
-  title: { default: `${brand.name} – Khám phá quán ăn, cà phê, điểm du lịch`, template: `%s · ${brand.name}` },
+  title: { default: `${brand.name} – Xếp chuyến đi trong ngày về kịp giờ`, template: `%s · ${brand.name}` },
   description: brand.description,
   applicationName: brand.name,
   openGraph: { siteName: brand.name, locale: brand.locale, type: 'website' },
   robots: publicEnv.allowIndexing ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#0f1f5c', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f2f5fc', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <BottomNav />
       </body>
     </html>
   );

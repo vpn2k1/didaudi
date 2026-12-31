@@ -1,14 +1,9 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { TripAddStop } from '@/components/trip/TripAddStop';
+import { TripScreen } from '@/components/trip/TripScreen';
 
-export const metadata: Metadata = { title: 'Thêm điểm dừng', robots: { index: false } };
+export const metadata: Metadata = { title: 'Thêm điểm', robots: { index: false } };
 
-export default async function AddStopPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return (
-    <Suspense>
-      <TripAddStop id={id} />
-    </Suspense>
-  );
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <Suspense><TripScreen id={(await params).id} view="them-diem" /></Suspense>;
 }

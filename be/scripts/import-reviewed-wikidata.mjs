@@ -61,7 +61,7 @@ for (let i = 0; i < selected.length; i += 15) {
   const batch = selected.slice(i, i + 15);
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   url.search = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|extmetadata|mime|size', iiurlwidth: '1000', titles: batch.map((item) => `File:${item.image}`).join('|') }).toString();
-  const response = await fetch(url, { headers: { 'User-Agent': 'DiDauVietNam/0.4 (photo attribution review)' }, signal: AbortSignal.timeout(30000) });
+  const response = await fetch(url, { headers: { 'User-Agent': 'open-place-data-script/1.0' }, signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`Commons HTTP ${response.status}`);
   const result = await response.json();
   for (const page of Object.values(result.query?.pages ?? {})) infoByTitle.set(page.title.replaceAll('_', ' '), page);

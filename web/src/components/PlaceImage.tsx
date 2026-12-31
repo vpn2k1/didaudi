@@ -8,8 +8,8 @@ interface Props {
   /** Ảnh vẽ dự phòng khi chưa có ảnh thật. */
   illustration?: Illustration;
   className?: string;
-  /** Mức hiển thị ghi công: full = dòng chữ, compact = nút ©, none = ẩn (chỉ dùng khi ghi công ở chỗ khác). */
-  credit?: 'full' | 'compact' | 'none';
+  /** Mức hiển thị ghi công: full = dòng chữ, compact = nút © kèm giấy phép, icon = chỉ nút © (ảnh nhỏ), none = ẩn (chỉ dùng khi ghi công ở chỗ khác). */
+  credit?: 'full' | 'compact' | 'icon' | 'none';
   priority?: boolean;
 }
 
@@ -50,7 +50,7 @@ export function PlaceImage({ place, photo, illustration, className = '', credit 
           )}
         </p>
       )}
-      {credit === 'compact' &&
+      {(credit === 'compact' || credit === 'icon') &&
         (real ? (
           <a
             href={real.pageUrl}
@@ -60,11 +60,11 @@ export function PlaceImage({ place, photo, illustration, className = '', credit 
             aria-label={creditText}
             className="absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/50 px-1.5 py-0.5 text-[9px] font-semibold text-white/90 backdrop-blur-sm hover:bg-black/70"
           >
-            © {real.match === 'topic' ? 'minh họa' : real.source === 'google' ? 'Google Maps' : real.license}
+            ©{credit === 'compact' && ` ${real.match === 'topic' ? 'minh họa' : real.source === 'google' ? 'Google Maps' : real.license}`}
           </a>
         ) : (
           <span title={creditText} className="absolute bottom-1.5 right-1.5 rounded-full bg-black/45 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wide text-white/90 backdrop-blur-sm">
-            Ảnh vẽ
+            {credit === 'icon' ? 'Vẽ' : 'Ảnh vẽ'}
           </span>
         ))}
     </div>

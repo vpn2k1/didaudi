@@ -1,5 +1,6 @@
 // Nhập địa điểm (ăn uống, cà phê, lưu trú, tham quan, vui chơi) từ OpenStreetMap (ODbL) và Wikidata (CC0), ảnh từ Wikimedia Commons.
 //   node be/scripts/import-open-data.mjs --cache=<thư mục>                 -> tải, chọn lọc, ghi <cache>/selected.json để duyệt
+//   Thêm --provinces=cao-bang,son-la để chỉ nhập các tỉnh đó, --categories=sight,fun để chỉ nhập các loại đó.
 //   node be/scripts/import-open-data.mjs --cache=<thư mục> --apply         -> ghi places.json, photos.json, place-sources.json
 // Duyệt ảnh và tên trước khi --apply, ghi mục sai vào data/import-exclusions.json. Chỉ thêm mới, không sửa bản ghi cũ. Tải lại từ đầu: xóa thư mục cache.
 // Không nhập giá và giờ mở cửa: hai nguồn này không đủ để coi là đã kiểm chứng.
@@ -10,10 +11,12 @@ import { assignIds, clean, core, dataUrl, FUN_NAME, provinceFor, readData, sameS
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const cache = arg('cache');
 if (!cache) throw new Error('Thiếu --cache=<thư mục>');
+const wanted = arg('provinces') && new Set(arg('provinces').split(','));
+const categories = arg('categories') && new Set(arg('categories').split(','));
 const apply = process.argv.includes('--apply');
 await mkdir(cache, { recursive: true });
 
-const UA = 'DiDauVietNam/0.5 (open data import)';
+const UA = 'open-place-data-script/1.0';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url, init = {}, tries = 4) {
   for (let i = 1; ; i++) {
@@ -182,12 +185,13 @@ const wdAll = [...wd.values()]
 const CAP = { food: 30, cafe: 14, stay: 24, sight: 32, fun: 6 };
 const BIG = new Set(['ha-noi', 'tp-ho-chi-minh', 'da-nang', 'khanh-hoa', 'hue', 'lam-dong', 'quang-ninh']);
 const count = {};
+for (const p of places) if (p.tags.includes('cho')) count[`${p.provinceSlug}/cho`] = (count[`${p.provinceSlug}/cho`] ?? 0) + 1;
 const chain = {};
 const selected = [];
 for (const p of [...osmAll, ...wdAll].sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : 1))) {
   p.provinceSlug = provinceFor(boundaries, p.lon, p.lat);
   // Đảo và bãi đá xa bờ (Hoàng Sa, Trường Sa): chưa có thông tin để người dùng tự đi
-  if (!p.provinceSlug || p.key in excluded.places || p.lon > 110 || !worthKeeping(p)) continue;
+  if (!p.provinceSlug || (wanted && !wanted.has(p.provinceSlug)) || (categories && !categories.has(p.category)) || p.key in excluded.places || p.lon > 110 || !worthKeeping(p)) continue;
   const slot = `${p.provinceSlug}/${p.category}`;
   const brand = `${p.provinceSlug}/${core(p.name).split(' ').slice(0, 2).join(' ')}/${p.category}`;
   if ((count[slot] ?? 0) >= CAP[p.category] * (BIG.has(p.provinceSlug) ? 2 : 1)) continue;
@@ -223,27 +227,27 @@ function toPhoto(page) {
 }
 const found = await cached('photos-found.json', async () => {
   const title = (f) => clean(f.replace(/^File:/i, 'File:').replaceAll('_', ' '));
-  const wanted = new Map(); // key địa điểm -> { file, via }
-  for (const p of selected) if (/^File:/i.test(p.commons ?? '')) wanted.set(p.key, { file: title(p.commons), via: p.wikidata ? `wikidata:${p.wikidata}` : 'osm:wikimedia_commons' });
+  const files = new Map(); // key địa điểm -> { file, via }
+  for (const p of selected) if (/^File:/i.test(p.commons ?? '')) files.set(p.key, { file: title(p.commons), via: p.wikidata ? `wikidata:${p.wikidata}` : 'osm:wikimedia_commons' });
   // Có mã Wikidata nhưng ảnh chưa nằm trong truy vấn đầu: hỏi P18 theo lô 50 mã
-  const linked = selected.filter((p) => !wanted.has(p.key) && p.wikidata);
+  const linked = selected.filter((p) => !files.has(p.key) && p.wikidata);
   for (let i = 0; i < linked.length; i += 50) {
     const batch = linked.slice(i, i + 50);
     const d = await getJson(`https://www.wikidata.org/w/api.php?${new URLSearchParams({ format: 'json', action: 'wbgetentities', props: 'claims', ids: [...new Set(batch.map((p) => p.wikidata))].join('|') })}`);
     for (const p of batch) {
       const image = d.entities?.[p.wikidata]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-      if (image) wanted.set(p.key, { file: title(`File:${image}`), via: `wikidata:${p.wikidata}` });
+      if (image) files.set(p.key, { file: title(`File:${image}`), via: `wikidata:${p.wikidata}` });
     }
   }
   // OSM gắn cả danh mục Commons của địa điểm: lấy ảnh đầu tiên
-  for (const p of selected.filter((x) => !wanted.has(x.key) && /^Category:/i.test(x.commons ?? ''))) {
+  for (const p of selected.filter((x) => !files.has(x.key) && /^Category:/i.test(x.commons ?? ''))) {
     const d = await commons({ list: 'categorymembers', cmtype: 'file', cmlimit: '20', cmtitle: p.commons });
     const file = d.query?.categorymembers.find((x) => /\.(jpe?g|png|webp)$/i.test(x.title) && !/\b(map|logo|plan|sign)\b/i.test(x.title))?.title;
-    if (file) wanted.set(p.key, { file, via: 'osm:commons-category' });
+    if (file) files.set(p.key, { file, via: 'osm:commons-category' });
     await sleep(200);
   }
   const out = {};
-  const entries = [...wanted];
+  const entries = [...files];
   for (let i = 0; i < entries.length; i += 40) {
     const batch = entries.slice(i, i + 40);
     const d = await commons({ ...INFO, titles: batch.map(([, w]) => w.file).join('|') });

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { CostView } from '@/components/trip-b/CostView';
+import { TripScreen } from '@/components/trip/TripScreen';
 
-export const metadata: Metadata = { title: 'Chi phí chuyến đi' };
+export const metadata: Metadata = { title: 'Chi phí', robots: { index: false } };
 
-export default function Page() {
-  return <Suspense><CostView /></Suspense>;
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <TripScreen id={(await params).id} view="chi-phi" />;
 }
