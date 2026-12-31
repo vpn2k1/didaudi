@@ -13,4 +13,4 @@ npm run typecheck && npm run lint && npm test && npm run build
 npm run cf:deploy  # build và đưa lên Worker didaudi-web-dev; chạy sau khi đã phát hành be/
 ```
 
-Địa chỉ chính là https://didaudi.pages.dev. Dự án Pages này (`wrangler.jsonc` ở gốc repo, `pages/_worker.js`) chỉ chuyển tiếp tới Worker trên, nên push `main` không cập nhật nội dung web.
+Địa chỉ chính là https://didaudi.pages.dev. Dự án Pages này (`wrangler.toml` ở gốc repo, `pages/_worker.js`) chỉ chuyển tiếp tới Worker trên, nên push `main` không cập nhật nội dung web.
