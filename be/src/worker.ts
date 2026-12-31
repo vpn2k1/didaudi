@@ -24,12 +24,12 @@ let cached: { env: Env; app: ReturnType<typeof createApp> } | undefined;
 function appFor(env: Env) {
   if (cached?.env === env) return cached.app;
   const config = loadConfig(env);
-  const repo = new D1PlaceRepository(env.DB);
+  const repo = new D1PlaceRepository(env.DB, config.MEDIA_BASE_URL);
   const googleProvider = config.GOOGLE_PLACES_API_KEY
     ? new GooglePlacesProvider({ apiKey: config.GOOGLE_PLACES_API_KEY, provinces: () => provinces, taxonomy: () => taxonomy })
     : undefined;
   const provider: PlaceProvider = config.PLACES_PROVIDER === 'google' ? googleProvider! : new LocalPlaceProvider(repo, () => ({ provinces, taxonomy }));
-  const app = createApp({ provider, googleProvider, repo, provinces, taxonomy });
+  const app = createApp({ provider, googleProvider, repo, media: env.MEDIA, provinces, taxonomy });
   cached = { env, app };
   return app;
 }

@@ -30,6 +30,8 @@ Thêm `--provinces=slug,slug` để chỉ nhập một số tỉnh, `--categorie
 
 Ảnh món lấy từ bộ đã duyệt tay `be/data/topic-photos.json` (156 ảnh, 29 nhóm món và đồ uống), lưu với `match: topic` và giao diện ghi "Ảnh minh họa món". Quán không rõ món giữ ảnh vẽ.
 
+Ảnh mới cần chép sang R2 trước khi seed: `node be/scripts/upload-media.mjs --cache=<thư mục> --apply`. Bản sao giữ nguyên file, tác giả, giấy phép và link nguồn.
+
 ## Nhập thêm từ Overture Maps
 
 ```bash

@@ -89,6 +89,26 @@ describe('public API', () => {
     expect((await request(withPhotos).get('/api/places/van-mieu')).body.place.photo.url).toBe(photo.thumbUrl);
   });
 
+  it('ảnh trong R2: đổi link, cho nhúng từ tên miền khác, cache lâu; tên lạ thì 404', async () => {
+    const key = `${'a'.repeat(32)}.png`;
+    const photo: Photo = {
+      file: 'File:Van Mieu.png', pageUrl: 'https://commons.wikimedia.org/wiki/File:Van_Mieu.png', mediaKey: key,
+      thumbUrl: 'https://upload.wikimedia.org/example.png', author: 'Tác giả', license: 'CC BY 4.0', match: 'place', source: 'wikimedia',
+    };
+    const repo = await seededRepo(places, taxonomy, { p3: photo }, 'https://api.test/api/media');
+    const media = { get: async (k: string) => (k === key ? { body: new Response('anh').body, size: 3 } : null) } as unknown as Pick<R2Bucket, 'get'>;
+    const withMedia = createApp({ provider: new LocalPlaceProvider(repo, () => ({ provinces, taxonomy })), repo, media, provinces, taxonomy, log: () => {} });
+    expect((await request(withMedia).get('/api/places/van-mieu')).body.place.photo.url).toBe(`https://api.test/api/media/${key}`);
+    const img = await request(withMedia).get(`/api/media/${key}`);
+    expect(img).toMatchObject({ status: 200, body: 'anh' });
+    expect(img.headers.get('content-type')).toBe('image/png');
+    expect(img.headers.get('cross-origin-resource-policy')).toBe('cross-origin');
+    expect(img.headers.get('cache-control')).toContain('immutable');
+    expect((await request(withMedia).get('/api/media/khong-hop-le.svg')).status).toBe(404);
+    expect((await request(withMedia).get(`/api/media/${'b'.repeat(32)}.jpg`)).status).toBe(404);
+    expect((await request(withMedia).get('/api/health')).headers.get('cross-origin-resource-policy')).toBe('same-origin');
+  });
+
   it('không còn API quản trị', async () => {
     expect((await request(app).get('/api/admin/session')).status).toBe(404);
   });
