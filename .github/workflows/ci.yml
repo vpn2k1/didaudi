@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm --prefix be ci
+      - run: npm --prefix web ci
+      - run: npm --prefix app ci
+      - run: npm run check
+      - run: npm --prefix be run db:local
+      - run: cd be && npx wrangler deploy --dry-run
+      - run: npm --prefix web run cf:build
