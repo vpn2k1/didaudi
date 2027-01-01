@@ -157,8 +157,7 @@ export function TripOptions({ intent, provinceNames, provinceOrigin }: { intent:
           </ul>
           <BandLegend />
           {chosen.length < 3 && <p className="mt-4 text-muted">Chỉ có {chosen.length} chuyến vừa khoảng giờ này. Nới giờ về hoặc đổi nơi đi để có thêm.</p>}
-          <p className="mt-4 flex gap-2 text-sm text-muted">
-            <Icon name="info" className="mt-0.5 size-4 shrink-0" />
+          <p className="mt-4 text-sm text-muted">
             Thời gian đi là ước tính từ khoảng cách, chưa tính kẹt xe. Phần lớn địa điểm chưa rõ giờ mở cửa, hãy kiểm tra trước khi đi.
           </p>
         </>
